@@ -35,5 +35,11 @@ Pulled from the Figma file on 2026-12-08. Everything in brackets on a live page 
 - Garden planner: hero caption and credit; figure 02 caption.
 - About strip: built automatically from case study photos (project names come from the pages).
 
+## Found while building
+- Further reading links: the publisher URLs for the five Generative Design books and the Video Prototyping book aren't in Figma. Add a `url:` to each entry in `src/content/case-studies/*.yaml` and they become links.
+- Cue My Picnic, "The Prototype" section: "I find it in the and tap it" is missing a word.
+- Teaching intro: "undestanding" is misspelled (left as in Figma).
+
 ## Still open
-- CV PDF and favicon.
+- CV PDF (the About page links to /adam-little-cv.pdf; put the file in `public/`) and a favicon.
+- An Open Graph preview image for link sharing.
