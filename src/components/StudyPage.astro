@@ -15,9 +15,9 @@ const hero = d.hero || {};
     <header class="page-head">
       <a class="back-link" href={url(d.back.href)}>← {d.back.label}</a>
       <div class="reading">
-        <h1 class="label">{d.label}</h1>
         <p class="question">{d.question}</p>
         <p class="lead">{plain(d.summary)}</p>
+        <h1 class="label">{d.label}</h1>
       </div>
     </header>
     <Slideshow number={hero.number} caption={hero.caption} credit={hero.credit} images={hero.images} shape="wide" label={`${d.title} photos`} eager />
