@@ -90,7 +90,7 @@ blocks:
   src: https://editor.p5js.org/alittle116/full/BVxli0lve
   title: Interactive drawing machine, a p5.js sketch. Move your mouse or press keys to draw.
   ratio: 1 / 1
-  number: 08
+  number: '08'
   caption: Interactive drawing machine · [Student]
   credit: null
 - type: p
@@ -98,7 +98,7 @@ blocks:
 - type: h3
   text: 'Concept 4: Working with data'
 - type: slideshow
-  number: 09
+  number: '09'
   caption: More posters from the final project · [Student], [Event]
   credit: Project by [Student name]
   images: []
