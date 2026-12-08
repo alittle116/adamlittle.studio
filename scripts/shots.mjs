@@ -66,6 +66,20 @@ for (const size of sizes) {
   report.push(...errors.map((e) => `ERROR strip: ${e}`));
   await ctx.close();
 }
+// Slideshow: clicking next should move to slide 2 and update the figure number and caption.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(base + '/teaching/generative-design', { waitUntil: 'networkidle' });
+  const before = await page.$eval('[data-slideshow] .fignum', (el) => el.textContent);
+  await page.click('[data-slideshow] [data-next]');
+  await page.waitForTimeout(1200);
+  const after = await page.$eval('[data-slideshow] .fignum', (el) => el.textContent);
+  const cap = await page.$eval('[data-slideshow] .figtext', (el) => el.textContent);
+  await page.screenshot({ path: 'shots/slideshow-next.desktop.jpg', type: 'jpeg', quality: 70 });
+  report.push(`slideshow next: ${before} -> ${after} (${cap})`);
+  await ctx.close();
+}
 await browser.close();
 writeFileSync('shots/report.txt', report.join('\n') + '\n');
 console.log(report.join('\n'));
