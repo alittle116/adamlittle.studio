@@ -21,7 +21,7 @@ entries:
     page: video-prototyping
     media:
       type: single
-      caption: CIID students using video to prototype a services
+      caption: CIID students using video to prototype a service
       credit: IDP 2016
       images:
         - src: /images/video-prototyping/01-wide.jpg
