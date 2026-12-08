@@ -13,7 +13,9 @@ hero:
   number: '01'
   caption: Students making a video prototype during the two week course held at CIID in Copenhagen, Denmark
   credit: null
-  images: []
+  images:
+  - src: /images/video-prototyping/01-wide.jpg
+    alt: Students in a cobblestone courtyard at CIID filming a video prototype. One holds up an empty white frame as a prop while another films from a tripod.
 blocks:
 - type: h2
   text: CIID’s Interaction Design Programme
@@ -45,7 +47,16 @@ blocks:
   number: '02'
   caption: Shots from a low-fidelity video prototype for the municipal teleportation service
   credit: Shruti KNR, Karan Mudgal and Akshay Verma (IDP 2015)
-  images: []
+  images:
+  - video: /images/video-prototyping/02a.mp4
+    poster: /images/video-prototyping/02a.jpg
+    alt: A person in a dark hat walks through a glass door in a metro station.
+  - video: /images/video-prototyping/02b.mp4
+    poster: /images/video-prototyping/02b.jpg
+    alt: A hand taps a metro map on a phone screen.
+  - video: /images/video-prototyping/02c.mp4
+    poster: /images/video-prototyping/02c.jpg
+    alt: A traveler stops at a lit post on a metro platform.
 - type: p
   text: 'The first assignment got students making video right away, using it to sketch a service with several touchpoints. So that they would focus on practicing video rather than solving a real design problem, we gave them a deliberately outlandish brief:'
 - type: quote
@@ -63,7 +74,13 @@ blocks:
   number: '03'
   caption: Shots of a low-fidelity video prototype exploring service touchpoints
   credit: Bjørn Karmann and Jivitesh Ranglani (IDP 2016)
-  images: []
+  images:
+  - video: /images/video-prototyping/03a.mp4
+    poster: /images/video-prototyping/03a.jpg
+    alt: A hand drops a ball into the slot of a parking meter.
+  - video: /images/video-prototyping/03b.mp4
+    poster: /images/video-prototyping/03b.jpg
+    alt: Two people pass a handmade paper prototype between them outdoors.
 - type: p
   text: First, a low-fidelity video to explore the overall experience and its touchpoints. The focus was on designing the key interactions and behaviors, and teams showed the video to others to collect feedback.
 - type: p
@@ -74,7 +91,16 @@ blocks:
   number: '04'
   caption: Shots of a high fidelity video prototype that shows a boyfriends’ relationship being saved by a drone powered phone charging service
   credit: Sophie Chow and Priscila Ferreira (IDP 2016)
-  images: []
+  images:
+  - video: /images/video-prototyping/04a.mp4
+    poster: /images/video-prototyping/04a.jpg
+    alt: Someone in a red and yellow jacket climbs a staircase.
+  - video: /images/video-prototyping/04b.mp4
+    poster: /images/video-prototyping/04b.jpg
+    alt: 'A phone notification reads: “Hi Kevin! Take a deep breath. Your Drone is on its way!”'
+  - video: /images/video-prototyping/04c.mp4
+    poster: /images/video-prototyping/04c.jpg
+    alt: The sign of a shop called Taeko, seen through a window.
 - type: h2
   text: Outcomes
 - type: p
@@ -93,3 +119,6 @@ blocks:
   - title: 'Design. Think. Make. Break. Repeat.: A Handbook of Methods'
     authors: Martin Tomitsch, Madeleine Borthwick, and others
     url: null
+cardImage:
+  src: /images/video-prototyping/01-card.jpg
+  alt: Students in a courtyard at CIID filming a video prototype with a tripod and a cardboard frame.

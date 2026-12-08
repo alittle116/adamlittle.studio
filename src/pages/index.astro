@@ -22,7 +22,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     <section class="home-cards" aria-label="Featured case studies">
       {cards.map((c, i) => (
         <a class="card" href={url(c.href)}>
-          <div class="media"><Photo image={c.d.featuredImage || c.d.hero?.images?.[0]} shape="card" /></div>
+          <div class="media"><Photo image={c.d.cardImage || c.d.hero?.images?.[0]} shape="card" /></div>
           <p class="num" aria-hidden="true">{pad(i)}</p>
           <p class="q">{c.d.question}</p>
           <span class="cta">Read the case study<span class="visually-hidden">: {c.d.title}</span> →</span>

@@ -13,7 +13,13 @@ entries:
     question: How can video make an idea for a new service feel real before it exists?
     description: A two-week intensive in CIID’s Interaction Design Programme where students explored the intersections of storytelling, iterative prototyping, and video production, and made short video scenarios showing concepts for new services and products.
     page: video-prototyping
-    media: { type: single, caption: "Students making a video prototype, Copenhagen, DK", credit: "IDP 2016" }
+    media:
+      type: single
+      caption: "Students making a video prototype, Copenhagen, DK"
+      credit: "IDP 2016"
+      images:
+        - src: /images/video-prototyping/01-wide.jpg
+          alt: Students in a cobblestone courtyard at CIID filming a video prototype. One holds up an empty white frame as a prop while another films from a tripod.
   - title: Translational Research
     question: How can graduate students and Boeing work together to turn research into design strategy?
     description: A master’s course at DAAP on design research methods, built around a collaboration with Boeing so MDes students could practice research on a real problem with a real partner. Students delivered an evidence-based strategy and a set of design concepts addressing one of Boeing’s key business priorities.
