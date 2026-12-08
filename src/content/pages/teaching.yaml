@@ -6,7 +6,7 @@ linkLabel: See the work →
 entries:
   - title: Generative Design
     question: What changes when designers use code to design systems instead of outputs?
-    description: An 8-week course at DAAP for second-year communication design students, none of whom had written code before. Students learned generative design in p5.js and created dynamic brand systems that they applied to a series of posters.
+    description: A seven-week course at DAAP for second-year communication design students, none of whom had written code before. Students learned generative design in p5.js and created dynamic brand systems that they applied to a series of posters.
     page: generative-design
     media: { type: carousel, fromPage: true }
   - title: Video Prototyping

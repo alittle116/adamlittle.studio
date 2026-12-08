@@ -252,8 +252,6 @@ Never invent content. Use bracketed placeholders like `[Caption]` where content 
 
 - Placeholder content still to write: covid19.ca.gov and GRID Alternatives descriptions, the GRID Alternatives guiding question, most image captions and credits, all real photos and alt text.
 - CV PDF and favicon. (Domain, email, scheduling link, and LinkedIn URL are settled.)
-- The About page closing line in "Working together" still says "Book office hours"; it should say "Schedule office hours" to match the button.
-- Generative Design is described as an 8-week course on the Teaching page and a seven-week course on its case study page. Confirm which is correct.
 - Confirm Adam's role wording on Nonlocal projects (Open Supply Hub, ClearSpend).
 - Parked ideas, not for the first build: working principles section, a "now" page, the generative pattern system, the 404 and footer wit ideas, and a print stylesheet.
 
