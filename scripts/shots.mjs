@@ -25,6 +25,13 @@ for (const size of sizes) {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${page.url()}: ${m.text()}`); });
   for (const p of pages) {
     const res = await page.goto(base + p, { waitUntil: 'networkidle' });
+    // Scroll through the page so lazy-loaded images and embeds load before the screenshot.
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+      window.scrollTo(0, 0);
+    });
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(500);
     const name = (p === '/' ? 'home' : p.slice(1).replace(/\//g, '_')) + `.${size.name}.jpg`;
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     await page.screenshot({ path: `shots/${name}`, fullPage: true, type: 'jpeg', quality: 70 });

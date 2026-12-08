@@ -7,13 +7,25 @@ back:
   href: /teaching
 label: 'Design Aesthetics 3: Generative Design · CODE 2012 · DAAP'
 question: What changes when designers use code to design systems instead of outputs?
-summary: 'A seven-week studio course at DAAP that introduces second-year communication design students to generative design: designing the systems and rules that produce visual work, rather than the work itself. Students make the systems with code in p5.js.'
+summary: 'A seven-week studio course at DAAP that introduces second-year design students to generative design: designing the systems and rules that produce visual work, rather than the work itself. Students make the systems with code in p5.js.'
 hero:
   type: carousel
   number: '01'
   caption: This system generates graphics based on the number of Spotify followers of bands performing each day of the festival.
   credit: Project by Monica Beboo
-  images: []
+  images:
+  - src: /images/generative-design/01a.jpg
+    alt: Three posters on a fence for a racing event, each filled with looping ellipses in a different set of colors and a driver’s name.
+    caption: '[Caption for 01A]'
+    credit: Project by [Student name]
+  - src: /images/generative-design/01b.jpg
+    alt: Three banners hung between stone columns for an orchestra series, each with a different arrangement of circles and short lines.
+    caption: '[Caption for 01B]'
+    credit: Project by [Student name]
+  - src: /images/generative-design/01c.jpg
+    alt: Three posters for WEBN Riverfest in Cincinnati, each showing a different generated fireworks display.
+    caption: '[Caption for 01C]'
+    credit: Project by [Student name]
 blocks:
 - type: h2
   text: 'The final project: Dynamic campaign branding'
@@ -33,7 +45,13 @@ blocks:
   number: '05'
   caption: A generative system where hand-drawn bookmarks are designed with a “cootie catcher.”
   credit: Elle Bryant, Megan Daniels, Sophia Karras (DAAP 2026)
-  images: []
+  images:
+  - src: /images/generative-design/02a.jpg
+    alt: 'A paper fortune teller labeled with drawing tools: crayon, marker, Sharpie, and colored pencil.'
+  - src: /images/generative-design/02b.jpg
+    alt: A hand colors in patterns on a hand-drawn bookmark design with colored pencils.
+  - src: /images/generative-design/02c.jpg
+    alt: A hand holds four finished bookmarks, each filled with different patterns.
 - type: p
   text: 'Working in small teams, students wrote a set of instructions that directs other people to make a drawing. The instructions were the design artifact; the drawings were the output. Teams tested and debugged their instructions in class, handed them to people outside the classroom, and brought the results back for critique: where the system worked, where it surprised them, and where it broke down.'
 - type: h3
@@ -44,7 +62,11 @@ blocks:
   number: '06'
   caption: Random sketch generator · [Student]
   credit: null
-  images: []
+  images:
+  - video: /images/generative-design/03.mp4
+    poster: /images/generative-design/03.jpg
+    ratio: 600 / 750
+    alt: A sketch that draws a new arrangement of bright circles, squares, and triangles each time.
 - type: p
   text: Students built a sketch that generates a new composition with every mouse click, using variables and the random() function. The challenge was to make the range of possible outcomes feel designed rather than arbitrary.
 - type: h3
@@ -55,27 +77,39 @@ blocks:
   number: '07'
   caption: Loop drawing · [Student]
   credit: null
-  images: []
+  images:
+  - video: /images/generative-design/04.mp4
+    poster: /images/generative-design/04.jpg
+    ratio: 730 / 580
+    alt: Hundreds of thin, overlapping ellipses repeat and rotate to form a spiral.
 - type: p
   text: Each sketch was built from a single, simple element. All of the complexity had to come from how that element repeats, using loops.
 - type: h3
   text: 'Concept 3: User input'
-- type: plate
-  photos: 1
-  orientation: landscape
-  number: 08
+- type: embed
+  src: https://editor.p5js.org/alittle116/full/BVxli0lve
+  title: Interactive drawing machine, a p5.js sketch. Move your mouse or press keys to draw.
+  ratio: 1 / 1
+  number: '08'
   caption: Interactive drawing machine · [Student]
   credit: null
-  images: []
 - type: p
   text: Students made interactive drawing machines that respond to other people’s mouse or keyboard input. Every drawing a visitor makes is different, but they all share the same visual personality.
 - type: h3
   text: 'Concept 4: Working with data'
 - type: slideshow
-  number: 09
+  number: '09'
   caption: More posters from the final project · [Student], [Event]
   credit: Project by [Student name]
-  images: []
+  images:
+  - src: /images/generative-design/05a.jpg
+    alt: Three LA28 Summer Olympics posters for the USA, China, and Japan, each with a different burst of colored strokes.
+  - src: /images/generative-design/05b.jpg
+    alt: Three posters for the South Haven Blueberry Festival with different patterns of blue circles behind the title.
+  - src: /images/generative-design/05c.jpg
+    alt: Three Las Vegas Grand Prix posters on a concrete wall, each with a different set of colorful curving stripes, as a person walks past.
+  - src: /images/generative-design/05d.jpg
+    alt: Three Rocky Horror Show posters, each featuring a different cast member surrounded by a different scatter of shapes.
 - type: p
   text: 'Working with data didn’t get its own exercise. Instead, it became the core of the final project: every poster system had to use at least one real input, such as event dates or performer names, so the data itself shapes what each poster looks like.'
 - type: h2
@@ -106,3 +140,6 @@ blocks:
   - title: The Conditional Design Workbook
     authors: Studio Moniker
     url: null
+cardImage:
+  src: /images/generative-design/card.jpg
+  alt: Billboards for the Louder Than Life festival with black and white barcode-like stripes on bright green.

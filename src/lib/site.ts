@@ -19,7 +19,7 @@ export async function allFigures() {
     const add = (images: any[] = [], count: number) => {
       for (let i = 0; i < count; i++) {
         const img = images[i] || {};
-        figs.push({ title: s.data.title, href, src: img.src, alt: img.alt });
+        figs.push({ title: s.data.title, href, src: img.src || img.poster, alt: img.alt });
       }
     };
     const heroImgs = s.data.hero?.images || [];
