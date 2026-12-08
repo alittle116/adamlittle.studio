@@ -530,16 +530,17 @@ body.menu-open {
 }
 .slideshow-foot {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
+  margin-top: 12px;
 }
 .slideshow-foot .figcap {
   flex: 1;
+  margin-top: 0;
 }
 .slide-buttons {
   display: flex;
   gap: 8px;
-  margin-top: 8px;
 }
 .slide-buttons button {
   width: 44px;

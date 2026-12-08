@@ -25,7 +25,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
           <div class="media"><Photo image={c.d.cardImage || c.d.hero?.images?.[0]} shape="card" /></div>
           <p class="num" aria-hidden="true">{pad(i)}</p>
           <p class="q">{c.d.question}</p>
-          <span class="cta">Read the case study<span class="visually-hidden">: {c.d.title}</span> →</span>
+          <span class="cta">See the work<span class="visually-hidden">: {c.d.title}</span> →</span>
         </a>
       ))}
     </section>

@@ -4,9 +4,18 @@ import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Slideshow from './Slideshow.astro';
 import { inline } from '../lib/md';
+import { getEntry } from 'astro:content';
 interface Props { data: any; current: 'teaching' | 'consulting'; base: string }
 const { data, current, base } = Astro.props;
 const pad = (i: number) => String(i + 1).padStart(2, '0');
+// An entry with media.fromPage uses the slides from its case study page's header, renumbered 1.1, 1.2...
+const entries = await Promise.all(data.entries.map(async (e: any, i: number) => {
+  if (!e.media?.fromPage || !e.page) return e;
+  const page = await getEntry('caseStudies', e.page);
+  const hero = page?.data.hero || {};
+  const images = (hero.images || []).map((img: any, k: number) => ({ ...img, number: `${i + 1}.${k + 1}` }));
+  return { ...e, media: { ...e.media, images, caption: images[0]?.caption || hero.caption, credit: images[0]?.credit || hero.credit } };
+}));
 ---
 <Base title={data.title} description={data.description} current={current}>
   <div class="container">
@@ -15,7 +24,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       <p>{data.intro}</p>
     </header>
     <div class="entries">
-      {data.entries.map((e: any, i: number) => (
+      {entries.map((e: any, i: number) => (
         <article class="entry" aria-labelledby={`entry-${i}`}>
           <Slideshow number={`${i + 1}.1`} caption={e.media?.caption} credit={e.media?.credit} images={e.media?.images} shape="wide" label={`${e.title} photos`} />
           <div class="entry-text">
