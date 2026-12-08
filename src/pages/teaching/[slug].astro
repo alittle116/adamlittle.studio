@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import StudyPage from '../../components/StudyPage.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('caseStudies', (e) => e.data.practice === 'teaching');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<StudyPage entry={entry} current="teaching" />

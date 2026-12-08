@@ -1,0 +1,55 @@
+---
+import Photo from './Photo.astro';
+import FigCaption from './FigCaption.astro';
+interface Props { number?: string; caption?: string | null; credit?: string | null; images?: any[]; shape?: 'wide' | 'landscape'; label?: string; eager?: boolean }
+const { number, caption, credit, images = [], shape = 'wide', label = 'Slideshow', eager = false } = Astro.props;
+const slides = images.length ? images : [null];
+const multi = slides.length > 1;
+---
+<figure class="slideshow" data-slideshow={multi ? '' : undefined} aria-label={multi ? label : undefined} role={multi ? 'group' : undefined}>
+  <div class="slideshow-track" tabindex={multi ? 0 : undefined}>
+    {slides.map((img, i) => (
+      <div class="slide" data-caption={img?.caption || caption || ''} data-credit={img?.credit || credit || ''}>
+        <Photo image={img} shape={shape} eager={eager && i === 0} />
+      </div>
+    ))}
+  </div>
+  <div class="slideshow-foot">
+    <FigCaption number={number} caption={caption} credit={credit} />
+    {multi && (
+      <div class="slide-buttons">
+        <button type="button" data-prev aria-label="Previous photo">←</button>
+        <button type="button" data-next aria-label="Next photo">→</button>
+      </div>
+    )}
+  </div>
+  {multi && <p class="visually-hidden" aria-live="polite" data-status></p>}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slideshow]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.slideshow-track')!;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const text = root.querySelector<HTMLElement>('.figtext');
+    const credit = root.querySelector<HTMLElement>('.credit');
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    let index = 0;
+    const update = () => {
+      index = Math.round(track.scrollLeft / track.clientWidth);
+      prev.disabled = index <= 0;
+      next.disabled = index >= slides.length - 1;
+      const s = slides[index];
+      if (text && s.dataset.caption) text.textContent = s.dataset.caption;
+      if (credit && s.dataset.credit) credit.textContent = s.dataset.credit;
+      if (status) status.textContent = `Photo ${index + 1} of ${slides.length}`;
+    };
+    const go = (d: number) => track.scrollTo({ left: (index + d) * track.clientWidth, behavior: 'smooth' });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    let t: number | undefined;
+    track.addEventListener('scroll', () => { clearTimeout(t); t = window.setTimeout(update, 80); });
+    update();
+  });
+</script>

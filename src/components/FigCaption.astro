@@ -1,0 +1,12 @@
+---
+import { inline } from '../lib/md';
+interface Props { number?: string; caption?: string | null; credit?: string | null }
+const { number, caption, credit } = Astro.props;
+---
+{(number || caption || credit) && (
+  <figcaption class="figcap">
+    {number && <span class="fignum">{number}</span>}
+    <span class="figtext" set:html={inline(caption)} />
+    {credit && <span class="credit" set:html={inline(credit)} />}
+  </figcaption>
+)}

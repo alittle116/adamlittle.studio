@@ -1,0 +1,61 @@
+---
+// Teaching and Design consulting pages: intro, numbered entries, closing module.
+import Base from '../layouts/Base.astro';
+import Slideshow from './Slideshow.astro';
+import { inline } from '../lib/md';
+interface Props { data: any; current: 'teaching' | 'consulting'; base: string }
+const { data, current, base } = Astro.props;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base title={data.title} description={data.description} current={current}>
+  <div class="container">
+    <header class="page-intro">
+      <h1 class="h1">{data.title}</h1>
+      <p>{data.intro}</p>
+    </header>
+    <div class="entries">
+      {data.entries.map((e: any, i: number) => (
+        <article class="entry" aria-labelledby={`entry-${i}`}>
+          <Slideshow number={`${i + 1}.1`} caption={e.media?.caption} credit={e.media?.credit} images={e.media?.images} shape="wide" label={`${e.title} photos`} />
+          <div class="entry-text">
+            <p class="secnum" aria-hidden="true">{pad(i)}</p>
+            <div class="txt">
+              <h2 class="h2" id={`entry-${i}`}>{e.title}</h2>
+              <p class="guiding">{e.question}</p>
+              <p set:html={inline(e.description)} />
+              {e.page && (
+                <a class="cta" href={`${base}/${e.page}`}>
+                  {data.linkLabel.replace(/\s*→$/, '')}<span class="visually-hidden">: {e.title}</span> →
+                </a>
+              )}
+            </div>
+            {e.quote && (
+              <aside class="entry-aside margin-quote">
+                <p>{e.quote.text}</p>
+                <p class="who"><strong>{e.quote.name}</strong>{e.quote.role}</p>
+              </aside>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <section class="page-module module" aria-labelledby="module-heading">
+      <h2 class="h2" id="module-heading">{data.module.heading}</h2>
+      <div class="three-up">
+        {data.module.groups.map((g: any) => (
+          <div>
+            <p class="group-label">{g.title}</p>
+            {g.items && g.items.map((c: any) => (
+              <div class="course">
+                <p class="t">{c.title}</p>
+                <p class="m">{c.institution}</p>
+                <p class="m">{c.location}</p>
+              </div>
+            ))}
+            {g.names && <p class="m">{g.names}</p>}
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

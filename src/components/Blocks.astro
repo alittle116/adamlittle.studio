@@ -1,0 +1,120 @@
+---
+// Renders a case study or Lab body from its list of blocks.
+import Plate from './Plate.astro';
+import Slideshow from './Slideshow.astro';
+import { inline, plain } from '../lib/md';
+interface Props { blocks: any[] }
+const { blocks } = Astro.props;
+const wide = (b: any) =>
+  (b.type === 'plate' && (b.photos || 1) > 1) ||
+  ['slideshow', 'stats', 'team', 'builtWith', 'furtherReading'].includes(b.type);
+const closing = (b: any) => ['team', 'builtWith', 'furtherReading'].includes(b.type);
+const slug = (s: string) => plain(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<div class="body-blocks">
+  {blocks.map((b) => (
+    <div class:list={[
+      'blk', `blk-${b.type}`,
+      { 'blk-wide': wide(b), 'blk-close': closing(b), 'blk-plate-1': b.type === 'plate' && (b.photos || 1) === 1 },
+    ]}>
+      <div class="blk-main">
+        {b.type === 'h2' && <h2 class="h2" id={slug(b.text)}>{b.text}</h2>}
+        {b.type === 'h3' && <h3 class="h3" id={slug(b.text)}>{b.text}</h3>}
+        {b.type === 'p' && <p set:html={inline(b.text)} />}
+        {b.type === 'link' && <p><a class="cta" href={b.href}>{b.text}</a></p>}
+        {b.type === 'plate' && (
+          <Plate photos={b.photos} orientation={b.orientation} number={b.number} caption={b.caption} credit={b.credit} images={b.images} />
+        )}
+        {b.type === 'slideshow' && (
+          <Slideshow number={b.number} caption={b.caption} credit={b.credit} images={b.images} shape="wide" />
+        )}
+        {b.type === 'quote' && (
+          <blockquote class="quote">
+            <p set:html={inline(b.text)} />
+            {b.cite && <footer><cite>{b.cite}</cite></footer>}
+          </blockquote>
+        )}
+        {b.type === 'list' && (
+          <ul>
+            {b.items.map((i: any) => (
+              <li>{i.lead && <><strong>{i.lead}</strong>{' '}</>}<span set:html={inline(i.text)} /></li>
+            ))}
+          </ul>
+        )}
+        {b.type === 'stats' && (
+          <div class="stats">
+            <p class="label stats-label">{b.label}</p>
+            <div class="stats-row">
+              {b.items.map((s: any) => (
+                <div>
+                  <p class="num">{s.number}</p>
+                  <p>{s.text}</p>
+                  {s.source && <p class="src">{s.source}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        {(b.type === 'team' || b.type === 'builtWith') && (
+          <section class="module" aria-labelledby={slug(b.heading)}>
+            <h2 class="h2" id={slug(b.heading)}>{b.heading}</h2>
+            <ul class="module-list">
+              {b.items.map((i: any, n: number) => (
+                <li>
+                  <span class="n">{pad(n)}</span>
+                  <div>
+                    {i.href ? (
+                      <a href={i.href} target="_blank" rel="noopener"><p class="t"><span>{i.title}</span> ↗</p></a>
+                    ) : (
+                      <p class="t">{i.title}</p>
+                    )}
+                    <p class="d" set:html={inline(i.text)} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {b.type === 'furtherReading' && (
+          <section class="module" aria-labelledby="further-reading">
+            <h2 class="h2" id="further-reading">{b.heading}</h2>
+            <ul class="module-list">
+              {b.items.map((i: any, n: number) => (
+                <li>
+                  <span class="n">{pad(n)}</span>
+                  {i.url ? (
+                    <a href={i.url} target="_blank" rel="noopener">
+                      <p class="t"><span>{i.title}</span> ↗<span class="visually-hidden"> (opens publisher site)</span></p>
+                      <p class="d">{i.authors}</p>
+                    </a>
+                  ) : (
+                    <div>
+                      <p class="t">{i.title}</p>
+                      <p class="d">{i.authors}</p>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+      {b.aside && b.aside.length > 0 && (
+        <aside class="aside">
+          {b.aside.map((a: any) =>
+            a.type === 'stat' ? (
+              <div class="stat">
+                <p class="num">{a.number}</p>
+                <p class="txt">{a.text}</p>
+                {a.source && <p class="src">{a.source}</p>}
+              </div>
+            ) : (
+              <div class="note"><p>{a.text}</p></div>
+            )
+          )}
+        </aside>
+      )}
+    </div>
+  ))}
+</div>

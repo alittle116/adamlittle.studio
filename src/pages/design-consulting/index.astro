@@ -1,0 +1,6 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import { pageData } from '../../lib/site';
+const data = await pageData('consulting');
+---
+<EntryList data={data} current="consulting" base="/design-consulting" />

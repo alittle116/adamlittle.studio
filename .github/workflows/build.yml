@@ -1,0 +1,62 @@
+name: Build check
+
+on:
+  push:
+    branches: [build/site, main]
+  pull_request:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          set -o pipefail
+          npm install --no-audit --no-fund 2>&1 | tee install.log
+      - name: Build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee build.log
+      - name: Report build log as an annotation
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import os
+          text = ''
+          for f in ['install.log', 'build.log']:
+              if os.path.exists(f):
+                  lines = open(f, errors='replace').read().splitlines()
+                  text += f'--- {f} (last 80 lines) ---\n' + '\n'.join(lines[-80:]) + '\n'
+          text = text.replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+          print(f'::error title=Build log::{text}')
+          PY
+      - name: Screenshots
+        if: github.event_name == 'push'
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          (npx astro preview --port 4321 > preview.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://localhost:4321/ > /dev/null && break; sleep 1; done
+          node scripts/shots.mjs
+      - name: Publish screenshots to the ci-screens branch
+        if: github.event_name == 'push'
+        run: |
+          cd shots
+          git init -q
+          git checkout -q -b ci-screens
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Screenshots for ${GITHUB_SHA}"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-screens

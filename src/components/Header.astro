@@ -1,0 +1,93 @@
+---
+import { site } from '../lib/site';
+interface Props { current?: string }
+const { current = '' } = Astro.props;
+const s = await site();
+const links = [
+  { key: 'teaching', label: 'Teaching & workshops', href: '/teaching' },
+  { key: 'consulting', label: 'Design consulting', href: '/design-consulting' },
+  { key: 'lab', label: 'Lab', href: '/lab' },
+  { key: 'about', label: 'About', href: '/about' },
+];
+---
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="/">Adam Little</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+        <li><a href={s.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      </ul>
+    </nav>
+    <a class="menu-button" href="#menu" aria-controls="menu" aria-expanded="false" data-menu-open>
+      Menu
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 4h16M1 9h16M1 14h16" stroke="currentColor" stroke-width="1.6" fill="none" /></svg>
+    </a>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu>
+  <div class="menu-head">
+    <div class="container">
+      <a class="wordmark" href="/">Adam Little</a>
+      <a class="menu-button" href="#" data-menu-close style="display:inline-flex">
+        Close
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.6" fill="none" /></svg>
+      </a>
+    </div>
+  </div>
+  <div class="container">
+    <ul class="menu-list">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>
+            <span>{l.label}</span>
+            {current === l.key && <span class="current">Current page</span>}
+          </a>
+        </li>
+      ))}
+      <li><a href={s.linkedin} target="_blank" rel="noopener"><span>LinkedIn ↗</span></a></li>
+    </ul>
+  </div>
+  <div class="container menu-foot">
+    <a class="button" href={s.scheduling} target="_blank" rel="noopener">{s.footer.button}</a>
+  </div>
+</div>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const openBtn = document.querySelector<HTMLAnchorElement>('[data-menu-open]');
+  const closeBtn = document.querySelector<HTMLAnchorElement>('[data-menu-close]');
+  if (menu && openBtn && closeBtn) {
+    const focusables = () =>
+      Array.from(menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+    const open = () => {
+      menu.classList.add('is-open');
+      document.body.classList.add('menu-open');
+      openBtn.setAttribute('aria-expanded', 'true');
+      closeBtn.focus();
+    };
+    const close = () => {
+      menu.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
+      openBtn.setAttribute('aria-expanded', 'false');
+      if (location.hash === '#menu') history.replaceState(null, '', location.pathname + location.search);
+      openBtn.focus();
+    };
+    openBtn.addEventListener('click', (e) => { e.preventDefault(); open(); });
+    closeBtn.addEventListener('click', (e) => { e.preventDefault(); close(); });
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      if (e.key === 'Tab') {
+        const f = focusables();
+        const first = f[0];
+        const last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    if (location.hash === '#menu') open();
+  }
+</script>

@@ -1,0 +1,24 @@
+# About page. Margin notes sit beside the paragraph they follow.
+title: Independent UX research, design and workshop facilitation.
+description: About Adam Little, an independent UX researcher, designer, and workshop facilitator based in Cincinnati, Ohio.
+paragraphs:
+  - text: I’m a designer, researcher, and facilitator with more than 20 years of experience in user experience, human-centered design, and design research. I’ve worked with global design consultancies, international NGOs, mission-driven startups, and state government.
+  - text: My work centers on qualitative research and prototyping. I’ve led projects across global development, public-sector services, education, energy, and technology, using contextual inquiry, co-design, and evaluative testing. Research shows me where the real opportunities are; prototyping is how I turn them into products and services that work.
+    note: We don’t just design; we help teams decide. Often the real problem is organizational misalignment, not user pain points.
+  - text: At the center of my practice is facilitation. I design and lead workshops for teams working through complex, unfamiliar problems, from multi-day sprints with subject-matter experts to capacity-building programs with community organizations. Much of that work involves coaching researchers, engineers, and other non-designers through the design process.
+    note: "Facilitation is a designer’s secret superpower: it’s what makes design a catalyst for collaboration and change."
+  - text: "I teach design at the undergraduate and graduate levels, and I’ve led workshops internationally, including with the Copenhagen Institute of Interaction Design. My courses follow the same thread as my client work: helping people navigate ambiguity and come out the other side with clarity and action."
+    note: "Teaching isn’t just giving back. It’s part of the practice: it makes us clearer communicators and more intentional designers."
+  - text: I hold a BS from Drexel University and a master’s-level certificate from the Copenhagen Institute of Interaction Design. I’m based in Cincinnati, OH.
+cvLabel: Download CV (PDF) ↓
+workingTogether:
+  heading: Working together
+  intro: Here are the kinds of projects I take on. If you’re working on something similar, let’s talk.
+  items:
+    - title: Design consulting
+      text: Contract or project-based UX work on products, services, and digital platforms.
+    - title: Facilitation and teaching
+      text: Workshops and capacity-building for teams, and courses for students.
+    - title: Community design in Cincinnati
+      text: Volunteer and pro-bono design work with community organizations close to home.
+  closing: Have something in mind? [Schedule office hours](https://app.reclaim.ai/m/nonlocal) or email me at [adam@adamlittle.studio](mailto:adam@adamlittle.studio).

@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import FilmStrip from '../components/FilmStrip.astro';
+import { pageData, site } from '../lib/site';
+import { inline } from '../lib/md';
+const about = await pageData('about');
+const s = await site();
+---
+<Base title="About" description={about.description} current="about">
+  <FilmStrip />
+  <div class="container">
+    <div class="about-body">
+      <h1 class="h1 reading">{about.title}</h1>
+      <div class="body-blocks about-blocks">
+        {about.paragraphs.map((p: any) => (
+          <div class="blk">
+            <div class="blk-main"><p set:html={inline(p.text)} /></div>
+            {p.note && <aside class="aside"><div class="note"><p>{p.note}</p></div></aside>}
+          </div>
+        ))}
+        <div class="blk">
+          <div class="blk-main"><p><a class="cta" href={s.cv} download>{about.cvLabel}</a></p></div>
+        </div>
+      </div>
+    </div>
+    <section class="page-module module working" aria-labelledby="working-together">
+      <h2 class="h2" id="working-together">{about.workingTogether.heading}</h2>
+      <p class="intro">{about.workingTogether.intro}</p>
+      <div class="three-up">
+        {about.workingTogether.items.map((i: any) => (
+          <div>
+            <h3 class="h3">{i.title}</h3>
+            <p>{i.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="closing" set:html={inline(about.workingTogether.closing)} />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .about-body {
+    padding-top: 72px;
+  }
+  .about-blocks {
+    margin-top: 32px;
+  }
+  .working .intro {
+    margin: -16px 0 32px;
+    max-width: 690px;
+  }
+  .working .h3 {
+    margin-bottom: 8px;
+  }
+  .working .closing {
+    margin-top: 32px;
+  }
+  .working .closing :global(a) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 999px) {
+    .about-body {
+      padding-top: 32px;
+    }
+    .about-blocks {
+      margin-top: 24px;
+    }
+  }
+</style>

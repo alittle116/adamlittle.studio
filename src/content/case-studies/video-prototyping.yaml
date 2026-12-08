@@ -1,0 +1,95 @@
+# Content for /teaching/video-prototyping. Edit text here; layout comes from the site templates.
+title: Video Prototyping
+practice: teaching
+order: 0
+back:
+  label: Teaching and workshops
+  href: /teaching
+label: Video Prototyping · Interaction Design Programme · CIID
+question: How can video make an idea for a new service feel real before it exists?
+summary: A two-week workshop in CIID’s Interaction Design Programme where students explored the intersections of storytelling, iterative prototyping, and video production, and made short video scenarios showing concepts for new services and products.
+hero:
+  type: single
+  number: '01'
+  caption: Students making a video prototype during the two week course held at CIID in Copenhagen, Denmark
+  credit: null
+  images: []
+blocks:
+- type: h2
+  text: CIID’s Interaction Design Programme
+- type: p
+  text: 'CIID emphasizes learning by doing: prototyping early, quickly, and often. The Video Prototyping course gives students a way to do that no matter what they are designing. Even when the design is a service, something you can’t hold in your hand, students can still make something, show it to people, and learn from it.'
+- type: h2
+  text: Why video?
+- type: p
+  text: 'A good prototype reveals both how a design works and why it matters. Video can do both at once: it shows actual people using a new product or service, step by step, in a real setting.'
+  aside:
+  - type: note
+    text: The prototype shows us the how. The context shows us the why.
+- type: p
+  text: 'In interaction design, that setting is the context: what people are doing, where they are doing it, and when. Video gives a prototype context.'
+- type: p
+  text: Video is especially effective when a design involves behavior over time or a service with several touchpoints. Videos are also easy to share, they can carry emotion, and can save time and money compared with other approaches.
+- type: h2
+  text: 'How we got there: Three group assignments'
+- type: p
+  text: Each assignment asked teams to make videos at a different level of fidelity, and to show both how a design works and the context it is designed for. Along the way, students learned to plan productions with storyboards, shot lists, and scripts, to shoot with DSLR cameras, to record sound, and to edit in Adobe Premiere.
+  aside:
+  - type: note
+    text: 'Just enough prototyping: the least fidelity that still does the job.'
+- type: h3
+  text: 'Assignment 1: Video as a sketching tool'
+- type: plate
+  photos: 3
+  orientation: landscape
+  number: '02'
+  caption: Shots from a low-fidelity video prototype for the municipal teleportation service
+  credit: Shruti KNR, Karan Mudgal and Akshay Verma (IDP 2015)
+  images: []
+- type: p
+  text: 'The first assignment got students making video right away, using it to sketch a service with several touchpoints. So that they would focus on practicing video rather than solving a real design problem, we gave them a deliberately outlandish brief:'
+- type: quote
+  text: Humanity has discovered how to bend time and space. Teleportation booths are replacing every metro and bus station in the city, and the technology is available to the public at very low cost. Naturally, everyone wants to use them, and nobody knows how.
+  cite: null
+- type: p
+  text: Before the end of the first week, each team made a low-fidelity video prototype of a municipal teleportation service.
+- type: h3
+  text: 'Assignments 2 and 3: Video as an iterative prototyping tool'
+- type: p
+  text: For the final two assignments, each team came up with a new service and used video to prototype it, twice.
+- type: plate
+  photos: 2
+  orientation: landscape
+  number: '03'
+  caption: Shots of a low-fidelity video prototype exploring service touchpoints
+  credit: Bjørn Karmann and Jivitesh Ranglani (IDP 2016)
+  images: []
+- type: p
+  text: First, a low-fidelity video to explore the overall experience and its touchpoints. The focus was on designing the key interactions and behaviors, and teams showed the video to others to collect feedback.
+- type: p
+  text: 'Then, based on what they learned, teams refined their concept and made a high-fidelity video. This time the focus was on storytelling: communicating why the service would be valuable to the people using it.'
+- type: plate
+  photos: 3
+  orientation: landscape
+  number: '04'
+  caption: Shots of a high fidelity video prototype that shows a boyfriends’ relationship being saved by a drone powered phone charging service
+  credit: Sophie Chow and Priscila Ferreira (IDP 2016)
+  images: []
+- type: h2
+  text: Outcomes
+- type: p
+  text: 'By the end of the course, students could:'
+- type: list
+  items:
+  - text: Shoot and edit HD video using DSLR cameras and professional software such as Adobe Premiere.
+  - text: Record sound in different settings, including interviews, outdoors, and voiceovers.
+  - text: Plan and run a video production using storyboards, shot lists, and scripts.
+  - text: Use low-fidelity video to explore product and service concepts.
+  - text: Use high-fidelity video to tell compelling stories about new products and services.
+  - text: 'Use video throughout the rest of the year at CIID: documenting process and research, and making concept videos.'
+- type: furtherReading
+  heading: Further reading
+  items:
+  - title: 'Design. Think. Make. Break. Repeat.: A Handbook of Methods'
+    authors: Martin Tomitsch, Madeleine Borthwick, and others
+    url: null

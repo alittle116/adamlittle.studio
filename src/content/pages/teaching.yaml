@@ -1,0 +1,50 @@
+# Teaching and workshops page. Entries appear in this order.
+title: Teaching and workshops
+description: Courses and workshops by Adam Little, from studio courses at DAAP to workshops for teams.
+intro: "Whether in the classroom or with clients, facilitation is at the center of my practice. I teach design at the undergraduate and graduate levels, and I design and lead workshops for teams working through complex or unfamiliar problems. Both come from the same belief: design can be a catalyst for collaboration, undestanding, and change."
+linkLabel: Read the case study →
+entries:
+  - title: Generative Design
+    question: What changes when designers use code to design systems instead of outputs?
+    description: An 8-week course at DAAP for second-year communication design students, none of whom had written code before. Students learned generative design in p5.js and created dynamic brand systems that they applied to a series of posters.
+    page: generative-design
+    media: { type: carousel, caption: "Posters from the dynamic brand systems project [placeholder]", credit: "Project by [Student name]" }
+  - title: Video Prototyping
+    question: How can video make an idea for a new service feel real before it exists?
+    description: A two-week intensive in CIID’s Interaction Design Programme where students explored the intersections of storytelling, iterative prototyping, and video production, and made short video scenarios showing concepts for new services and products.
+    page: video-prototyping
+    media: { type: single, caption: "Students making a video prototype, Copenhagen, DK", credit: "IDP 2016" }
+  - title: Translational Research
+    question: How can graduate students and Boeing work together to turn research into design strategy?
+    description: A master’s course at DAAP on design research methods, built around a collaboration with Boeing so MDes students could practice research on a real problem with a real partner. Students delivered an evidence-based strategy and a set of design concepts addressing one of Boeing’s key business priorities.
+    media: { type: single, caption: "[Placeholder caption]", credit: "Project by [Student name]" }
+    quote:
+      text: “What distinguishes Adam is his ability to bring structure to ambiguity without limiting creativity.”
+      name: Prize Thomas Matthew
+      role: MDes student, Translational Research
+  - title: Equity-Centered Design
+    question: How can we co-create a toolkit for cross-organization adoption of equity-centered design?
+    description: The team at the United Way of Asheville and Buncombe County wanted more tools for centering equity in their community-based work. I was part of a team at GRID Impact who designed and facilitated a hands-on workshop series and equity-centered design toolkit.
+    media: { type: single, caption: "[Caption: workshop series with the United Way of Asheville and Buncombe County]" }
+  - title: Colorado Education Initiative
+    question: How can educators use design research to find opportunities for innovation in their own school systems?
+    description: The Colorado Education Initiative asked GRID Impact to design and facilitate a statewide series of convenings for teachers, administrators, and students. As a design lead at GRID Impact, I designed and facilitated two in-person convenings and a series of remote touchpoints. Participants designed their own research tools, gathered insights from their communities, and turned what they learned into opportunities for innovation and plans for prototyping.
+    media: { type: carousel, caption: "[Caption: educators at a statewide convening, Colorado]" }
+module:
+  heading: Other courses and workshops
+  groups:
+    - title: Higher education
+      items:
+        - { title: Design Research Methods, institution: DAAP, location: "Cincinnati, Ohio" }
+        - { title: M-Des Thesis Studio, institution: DAAP, location: "Cincinnati, Ohio" }
+        - { title: "Capstone 1 & Capstone 2", institution: DAAP, location: "Cincinnati, Ohio" }
+    - title: Professional development
+      items:
+        - { title: Design Thinking for Services, institution: CIID, location: "Lima, Peru" }
+        - { title: People-Centered Research, institution: CIID, location: "San Juan, Costa Rica" }
+        - { title: "Design for Behavior & Impact", institution: CIID, location: "Kochi, India" }
+    - title: Team workshops
+      items:
+        - { title: Data Fellows Bootcamp, institution: "United Nations Office for the Coordination of Humanitarian Affairs (OCHA) & CIID", location: "The Hague, Netherlands" }
+        - { title: SpaceLab Design, institution: "Colorado Education Initiative & GRID Impact", location: "Denver, Colorado" }
+        - { title: Team Retreat Prototyping Session, institution: "Mercy Corps’ Technical Support Unit (TSU) & GRID Impact", location: "Portland, Oregon" }

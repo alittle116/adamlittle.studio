@@ -1,0 +1,19 @@
+# Homepage. Featured case studies are set by "featured" in each case study file.
+title: Adam Little
+description: Adam Little is a UX researcher, designer, and facilitator who helps teams design the tools, platforms and services that people use to create better futures.
+statement: I help teams design the tools, platforms and services that people use to create better futures.
+intro: I work alongside governments, nonprofits, and mission-driven startups to frame problems, learn from communities, and prototype new approaches. I also teach these methods in workshops and classrooms.
+featured:
+  - generative-design
+  - civic-design
+  - video-prototyping
+  - renewable-energy
+offerings:
+  - title: Teaching and workshops
+    text: Workshops for teams and courses for students, because design can be a catalyst for collaboration, understanding, and change in people’s communities.
+    button: Browse teaching and workshops →
+    href: /teaching
+  - title: Design consulting
+    text: Research, UX design, and prototyping that make digital products and services better for the people who use them.
+    button: Browse design consulting →
+    href: /design-consulting

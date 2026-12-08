@@ -1,0 +1,47 @@
+---
+import '@fontsource/roboto-serif/400.css';
+import '@fontsource/roboto-serif/400-italic.css';
+import '@fontsource/roboto-serif/500.css';
+import '@fontsource/roboto-serif/500-italic.css';
+import '@fontsource/schibsted-grotesk/400.css';
+import '@fontsource/schibsted-grotesk/500.css';
+import '@fontsource/schibsted-grotesk/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: 'teaching' | 'consulting' | 'lab' | 'about' | '';
+}
+const { title, description = '', current = '' } = Astro.props;
+const s = await site();
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', s.url).toString();
+const fullTitle = title === s.name ? s.name : `${title} · ${s.name}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

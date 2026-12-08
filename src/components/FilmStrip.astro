@@ -1,0 +1,209 @@
+---
+// About page strip: every case study photo, shuffled on each load, drifting slowly.
+import Photo from './Photo.astro';
+import { allFigures } from '../lib/site';
+const figs = await allFigures();
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="strip" aria-label="Selected photos" data-strip>
+  <div class="strip-viewport" tabindex="0" aria-label="Selected photos, from across the case studies">
+    <ul class="strip-track">
+      {figs.map((f, i) => (
+        <li class="strip-item">
+          <figure>
+            <Photo image={f.src ? { src: f.src, alt: f.alt } : null} shape="4x3" />
+            <figcaption class="figcap">
+              <span class="fignum" data-num>{pad(i)}</span>
+              <a class="figtext" href={f.href}>{f.title}</a>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <button class="strip-toggle" type="button" data-strip-toggle hidden aria-pressed="false">
+    <span data-label>Pause</span>
+  </button>
+</section>
+
+<style>
+  .strip {
+    position: relative;
+    padding-top: 40px;
+  }
+  .strip-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-left: max(var(--side), calc((100% - var(--container)) / 2));
+  }
+  .strip-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .strip-track {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0 24px 0 0;
+    width: max-content;
+  }
+  .strip-item {
+    width: 384px;
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .strip .figtext {
+    color: var(--cobalt);
+    text-decoration: none;
+  }
+  .strip .figtext:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .strip.is-moving .strip-viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+    padding-left: 0;
+  }
+  .strip-toggle {
+    position: absolute;
+    right: max(var(--side), calc((100% - var(--container)) / 2));
+    top: 4px;
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    background: var(--paper);
+    font: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  @media (max-width: 999px) {
+    .strip {
+      padding-top: 52px;
+    }
+    .strip-item {
+      width: 240px;
+    }
+    .strip-track {
+      gap: 12px;
+    }
+    .strip-toggle {
+      min-height: 44px;
+      top: 4px;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-strip]');
+  if (root) {
+    const viewport = root.querySelector<HTMLElement>('.strip-viewport')!;
+    const track = root.querySelector<HTMLElement>('.strip-track')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-strip-toggle]')!;
+
+    // Random order on every load, then renumber 01, 02, ...
+    const items = Array.from(track.children) as HTMLElement[];
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((el, i) => {
+      track.appendChild(el);
+      const n = el.querySelector('[data-num]');
+      if (n) n.textContent = String(i + 1).padStart(2, '0');
+    });
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      // Duplicate the set so the row loops without a visible jump.
+      items.forEach((el) => {
+        const c = el.cloneNode(true) as HTMLElement;
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+        track.appendChild(c);
+      });
+      root.classList.add('is-moving');
+      toggle.hidden = false;
+
+      const BASE = 24; // px per second, moving left to right
+      let setWidth = 0;
+      let x = 0;
+      let vel = BASE;
+      let target = BASE;
+      let paused = false; // user pressed pause
+      let hold = false; // focus or caption hover
+      let last = performance.now();
+
+      const measure = () => {
+        const gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
+        setWidth = items.reduce((w, el) => w + el.getBoundingClientRect().width + gap, 0);
+        if (!x) x = -setWidth;
+      };
+      measure();
+      window.addEventListener('resize', measure);
+
+      const wrap = () => {
+        if (!setWidth) return;
+        while (x > 0) x -= setWidth;
+        while (x < -setWidth) x += setWidth;
+      };
+
+      const frame = (now: number) => {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const goal = paused || hold ? 0 : target;
+        vel += (goal - vel) * Math.min(1, dt * 4);
+        x += vel * dt;
+        wrap();
+        track.style.transform = `translateX(${x}px)`;
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+
+      // Cursor control: left third reverses, middle third pauses, right third speeds up.
+      viewport.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = viewport.getBoundingClientRect();
+        const rel = (e.clientX - r.left) / r.width;
+        if (rel < 1 / 3) target = -BASE * (1 + 3 * ((1 / 3 - rel) * 3));
+        else if (rel > 2 / 3) target = BASE * (1 + 3 * ((rel - 2 / 3) * 3));
+        else target = 0;
+      });
+      viewport.addEventListener('pointerleave', () => { target = BASE; });
+
+      // Hovering or focusing a caption holds the strip still so links are easy to click.
+      track.addEventListener('mouseover', (e) => { hold = !!(e.target as HTMLElement).closest('figcaption'); });
+      track.addEventListener('mouseleave', () => { hold = false; });
+      viewport.addEventListener('focusin', () => { hold = true; });
+      viewport.addEventListener('focusout', () => { hold = false; });
+
+      // Keyboard: arrows move the row.
+      viewport.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { x += 160; wrap(); e.preventDefault(); }
+        if (e.key === 'ArrowLeft') { x -= 160; wrap(); e.preventDefault(); }
+      });
+
+      // Touch: a swipe nudges the row.
+      let dragX: number | null = null;
+      viewport.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') dragX = e.clientX; });
+      viewport.addEventListener('pointermove', (e) => {
+        if (dragX === null) return;
+        x += e.clientX - dragX; dragX = e.clientX; wrap();
+      });
+      const endDrag = () => { dragX = null; };
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+      viewport.style.touchAction = 'pan-y';
+
+      toggle.addEventListener('click', () => {
+        paused = !paused;
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.querySelector('[data-label]')!.textContent = paused ? 'Play' : 'Pause';
+      });
+    }
+  }
+</script>
