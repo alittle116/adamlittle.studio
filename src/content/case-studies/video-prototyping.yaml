@@ -20,7 +20,7 @@ blocks:
 - type: h2
   text: CIID’s Interaction Design Programme
 - type: p
-  text: 'CIID emphasizes learning by doing: prototyping early, quickly, and often. The Video Prototyping course gives students a way to do that no matter what they are designing. Even when the design is a service, something you can’t hold in your hand, students can still make something, show it to people, and learn from it.'
+  text: '[CIID](https://www.ciid.dk/) emphasizes learning by doing: prototyping early, quickly, and often. The Video Prototyping course gives students a way to do that no matter what they are designing. Even when the design is a service, something you can’t hold in your hand, students can still make something, show it to people, and learn from it.'
 - type: h2
   text: Why video?
 - type: p
@@ -59,7 +59,7 @@ blocks:
     alt: A traveler stops at a lit post on a metro platform.
 - type: p
   text: 'The first assignment got students making video right away, using it to sketch a service with several touchpoints. So that they would focus on practicing video rather than solving a real design problem, we gave them a deliberately outlandish brief:'
-- type: quote
+- type: excerpt
   text: Humanity has discovered how to bend time and space. Teleportation booths are replacing every metro and bus station in the city, and the technology is available to the public at very low cost. Naturally, everyone wants to use them, and nobody knows how.
   cite: null
 - type: p
@@ -118,7 +118,7 @@ blocks:
   items:
   - title: 'Design. Think. Make. Break. Repeat.: A Handbook of Methods'
     authors: Martin Tomitsch, Madeleine Borthwick, and others
-    url: null
+    url: https://designthinkmakebreakrepeat.com/toolkit/video-prototyping/
 cardImage:
   src: /images/video-prototyping/01-card.jpg
   alt: Students in a courtyard at CIID filming a video prototype with a tripod and a cardboard frame.

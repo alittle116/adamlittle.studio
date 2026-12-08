@@ -569,13 +569,13 @@ body.menu-open {
   text-decoration: none;
   margin-bottom: 32px;
 }
-.page-head h1 {
-  margin-bottom: 24px;
-}
 .page-head .question {
   margin-bottom: 24px;
 }
 .page-head .lead {
+  margin-bottom: 24px;
+}
+.page-head h1 {
   margin-bottom: 56px;
 }
 @media (max-width: 999px) {
@@ -588,11 +588,11 @@ body.menu-open {
     display: inline-flex;
     align-items: center;
   }
-  .page-head h1,
-  .page-head .question {
+  .page-head .question,
+  .page-head .lead {
     margin-bottom: 16px;
   }
-  .page-head .lead {
+  .page-head h1 {
     margin-bottom: 32px;
   }
 }
@@ -630,7 +630,7 @@ body.menu-open {
   max-width: 690px;
 }
 .blk p a:not(.cta),
-.blk li a {
+.blk ul:not(.module-list) li a {
   text-decoration: underline;
 }
 .blk ul {
@@ -1062,4 +1062,24 @@ blockquote.quote footer {
 }
 .fig-img {
   height: auto;
+}
+
+/* Excerpt: a quoted passage (such as a brief), quieter than a block quote. */
+
+.excerpt {
+  margin: 0;
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+  color: var(--ink);
+}
+.excerpt p {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 26px;
+}
+.excerpt footer {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--gray);
 }

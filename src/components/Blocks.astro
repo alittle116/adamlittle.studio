@@ -36,6 +36,12 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
             {b.cite && <footer><cite>{b.cite}</cite></footer>}
           </blockquote>
         )}
+        {b.type === 'excerpt' && (
+          <blockquote class="excerpt">
+            <p set:html={inline(b.text)} />
+            {b.cite && <footer><cite>{b.cite}</cite></footer>}
+          </blockquote>
+        )}
         {b.type === 'list' && (
           <ul>
             {b.items.map((i: any) => (
