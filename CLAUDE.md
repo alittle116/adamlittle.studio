@@ -18,7 +18,7 @@ The design is finished in Figma. Your job is to turn it into a fast, accessible,
 - **Framework:** Astro, static output only (no SSR).
 - **Content:** Astro content collections (Markdown or YAML files with schemas). Adam should be able to update content by editing small text files or by asking Claude Code in plain language.
 - **Styling:** plain CSS with custom properties generated from the tokens below. No CSS framework. Keep JavaScript to the minimum the interactions need.
-- **Hosting:** GitHub Pages, published by the "Publish to GitHub Pages" workflow (`.github/workflows/deploy.yml`) on every push to `main`. The custom domain is set in `public/CNAME`. There are no preview URLs: review changes with the screenshots the "Build check" workflow publishes to the `ci-screens` branch, then merge.
+- **Hosting:** GitHub Pages, published by the "Publish to GitHub Pages" workflow (`.github/workflows/deploy.yml`) on every push to `main`. Until the domain is connected, the site lives at https://alittle116.github.io/adamlittle.studio/ (the workflow sets `BASE_PATH`, every internal link goes through `url()` in `src/lib/url.ts`, and pages carry `noindex`). To launch: set the custom domain in Settings → Pages, then delete the `BASE_PATH` line from `deploy.yml`. There are no preview URLs: review changes with the screenshots the "Build check" workflow publishes to the `ci-screens` branch, then merge.
 - **Fonts:** self-host Roboto Serif and Schibsted Grotesk (both open source). Load only the weights and styles in use. Use `font-display: swap`.
 - **Domain:** www.adamlittle.studio (set the canonical URL and sitemap to this domain).
 - **Contact email:** adam@adamlittle.studio (use wherever the designs show "[email]").

@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
@@ -20,7 +21,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
     <section class="home-cards" aria-label="Featured case studies">
       {cards.map((c, i) => (
-        <a class="card" href={c.href}>
+        <a class="card" href={url(c.href)}>
           <div class="media"><Photo image={c.d.featuredImage || c.d.hero?.images?.[0]} shape="card" /></div>
           <p class="num" aria-hidden="true">{pad(i)}</p>
           <p class="q">{c.d.question}</p>
@@ -34,7 +35,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
         <div class="offering">
           <h2 class="h2">{o.title}</h2>
           <p>{o.text}</p>
-          <a class="button" href={o.href}>{o.button}</a>
+          <a class="button" href={url(o.href)}>{o.button}</a>
         </div>
       ))}
     </section>

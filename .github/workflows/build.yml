@@ -28,6 +28,12 @@ jobs:
         run: |
           set -o pipefail
           npm run build 2>&1 | tee build.log
+      - name: Check links work under the temporary GitHub Pages address
+        run: |
+          set -o pipefail
+          BASE_PATH=/adamlittle.studio npx astro build --outDir dist-sub 2>&1 | tee build-sub.log
+          bad=$(grep -rhoE '(href|src)="/[^"]*"' dist-sub --include=*.html | grep -v '"/adamlittle.studio' | sort -u | head -20 || true)
+          if [ -n "$bad" ]; then echo "Links missing the base path:"; echo "$bad"; echo "$bad" > build.log; exit 1; fi
       - name: Report build log as an annotation
         if: failure()
         run: |

@@ -24,6 +24,9 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm run build
+        env:
+          # Remove this line once www.adamlittle.studio is connected in Settings → Pages.
+          BASE_PATH: /adamlittle.studio
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

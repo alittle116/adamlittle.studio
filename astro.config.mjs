@@ -1,8 +1,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// While the site lives at alittle116.github.io/adamlittle.studio, the publish workflow sets
+// BASE_PATH=/adamlittle.studio. Once www.adamlittle.studio is connected, remove BASE_PATH there.
+const base = process.env.BASE_PATH || '/';
+
 export default defineConfig({
   site: 'https://www.adamlittle.studio',
+  base,
   trailingSlash: 'ignore',
   // GitHub Pages can't send real redirects, so Astro writes a small page that forwards visitors.
   redirects: {

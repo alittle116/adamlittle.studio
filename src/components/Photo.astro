@@ -1,11 +1,12 @@
 ---
+import { url } from '../lib/url';
 // One photo slot: the image if there is one, otherwise a gray placeholder of the right shape.
 interface Props { image?: { src?: string; alt?: string } | null; shape?: 'landscape' | 'portrait' | 'wide' | '4x3' | 'card'; eager?: boolean }
 const { image, shape = 'landscape', eager = false } = Astro.props;
 const ratio = { landscape: '3 / 2', portrait: '3 / 4', wide: '16 / 9', '4x3': '4 / 3', card: '3 / 4' }[shape];
 ---
 {image?.src ? (
-  <img class="fig-img" src={image.src} alt={image.alt || ''} style={`aspect-ratio:${ratio}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img class="fig-img" src={url(image.src)} alt={image.alt || ''} style={`aspect-ratio:${ratio}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 ) : (
   <div class="ph" style={`aspect-ratio:${ratio}`} aria-hidden="true"></div>
 )}

@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 // Shared template for case study and Lab project pages.
 import Base from '../layouts/Base.astro';
 import Slideshow from './Slideshow.astro';
@@ -12,7 +13,7 @@ const hero = d.hero || {};
 <Base title={d.title} description={d.description || plain(d.summary)} current={current}>
   <div class="container">
     <header class="page-head">
-      <a class="back-link" href={d.back.href}>← {d.back.label}</a>
+      <a class="back-link" href={url(d.back.href)}>← {d.back.label}</a>
       <div class="reading">
         <h1 class="label">{d.label}</h1>
         <p class="question">{d.question}</p>
