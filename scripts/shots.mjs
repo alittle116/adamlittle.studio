@@ -38,6 +38,27 @@ for (const size of sizes) {
   report.push(...errors.map((e) => `ERROR ${e}`));
   await ctx.close();
 }
+// The About strip with motion on: two frames a few seconds apart should differ.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(base + '/about', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(500);
+  const a = await page.$eval('.strip-track', (el) => getComputedStyle(el).transform);
+  await page.waitForTimeout(3000);
+  const b = await page.$eval('.strip-track', (el) => getComputedStyle(el).transform);
+  await page.screenshot({ path: 'shots/about-moving.desktop.jpg', type: 'jpeg', quality: 70 });
+  await page.mouse.move(720, 300);
+  await page.waitForTimeout(1500);
+  const c = await page.$eval('.strip-track', (el) => getComputedStyle(el).transform);
+  await page.waitForTimeout(1000);
+  const d = await page.$eval('.strip-track', (el) => getComputedStyle(el).transform);
+  report.push(`strip moving: ${a !== b} (${a} -> ${b}); paused in middle: ${c === d}`);
+  report.push(...errors.map((e) => `ERROR strip: ${e}`));
+  await ctx.close();
+}
 await browser.close();
 writeFileSync('shots/report.txt', report.join('\n') + '\n');
 console.log(report.join('\n'));
