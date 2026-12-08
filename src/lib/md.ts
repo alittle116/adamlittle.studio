@@ -11,7 +11,7 @@ export function esc(s: string = ''): string {
 
 export function inline(s?: string | null): string {
   if (!s) return '';
-  return esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, text, url) => {
+  return esc(s).replace(/\[([^\[\]]+)\]\(([^)\s]+)\)/g, (_m, text, url) => {
     const href = (u: string) => (u.startsWith('/') ? toUrl(u) : u);
     const external = /^https?:/.test(url);
     const attrs = external ? ' target="_blank" rel="noopener"' : '';
@@ -21,5 +21,5 @@ export function inline(s?: string | null): string {
 
 export function plain(s?: string | null): string {
   if (!s) return '';
-  return s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1');
+  return s.replace(/\[([^\[\]]+)\]\(([^)\s]+)\)/g, '$1');
 }

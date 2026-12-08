@@ -47,6 +47,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -1094,4 +1095,35 @@ blockquote.quote footer {
   height: 100%;
   border: 0;
   background: var(--paper);
+}
+
+/* Multi-slide slideshows run the full window width: the current slide starts at column 1,
+   the next one peeks in on the right, earlier ones show on the left. */
+.slideshow-multi {
+  --edge: max(var(--side), calc((100vw - var(--container)) / 2));
+  --content: min(calc(100vw - 2 * var(--side)), var(--container));
+}
+.slideshow-multi .slideshow-track {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-left: var(--edge);
+  padding-right: var(--edge);
+  scroll-padding-left: var(--edge);
+  gap: 24px;
+  position: relative;
+}
+.slideshow-multi .slide {
+  flex: 0 0 calc(var(--content) * 0.92);
+}
+.slideshow-multi .slide img,
+.slideshow-multi .slide video {
+  cursor: pointer;
+}
+@media (max-width: 999px) {
+  .slideshow-multi .slideshow-track {
+    gap: 12px;
+  }
+  .slideshow-multi .slide {
+    flex-basis: calc(var(--content) * 0.86);
+  }
 }

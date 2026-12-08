@@ -1,23 +1,33 @@
 ---
+// Slideshow. With several slides, the track runs the full width of the window: the current
+// slide starts at column 1, the next one peeks in on the right, and earlier ones show on the left.
+// Each slide can carry its own figure number, caption, and credit.
 import Photo from './Photo.astro';
 import FigCaption from './FigCaption.astro';
+import { inline } from '../lib/md';
 interface Props { number?: string; caption?: string | null; credit?: string | null; images?: any[]; shape?: 'wide' | 'landscape'; label?: string; eager?: boolean }
 const { number, caption, credit, images = [], shape = 'wide', label = 'Slideshow', eager = false } = Astro.props;
 const slides = images.length ? images : [null];
 const multi = slides.length > 1;
-const firstCaption = slides[0]?.caption || caption;
-const firstCredit = slides[0]?.credit || credit;
+const first = slides[0] || {};
 ---
-<figure class="slideshow" data-slideshow={multi ? '' : undefined} aria-label={multi ? label : undefined} role={multi ? 'group' : undefined}>
+<figure class:list={['slideshow', { 'slideshow-multi': multi }]} data-slideshow={multi ? '' : undefined} aria-label={multi ? label : undefined} role={multi ? 'group' : undefined}>
   <div class="slideshow-track" tabindex={multi ? 0 : undefined}>
     {slides.map((img, i) => (
-      <div class="slide" data-caption={img?.caption || caption || ''} data-credit={img?.credit || credit || ''}>
+      <div
+        class="slide"
+        data-number={img?.number || number || ''}
+        data-caption={inline(img?.caption || caption || '')}
+        data-credit={inline(img?.credit || credit || '')}
+        aria-label={multi ? `${i + 1} of ${slides.length}` : undefined}
+        role={multi ? 'group' : undefined}
+      >
         <Photo image={img} shape={shape} eager={eager && i === 0} />
       </div>
     ))}
   </div>
   <div class="slideshow-foot">
-    <FigCaption number={number} caption={firstCaption} credit={firstCredit} />
+    <FigCaption number={first.number || number} caption={first.caption || caption} credit={first.credit || credit} />
     {multi && (
       <div class="slide-buttons">
         <button type="button" data-prev aria-label="Previous photo">←</button>
@@ -34,24 +44,52 @@ const firstCredit = slides[0]?.credit || credit;
     const slides = Array.from(track.children) as HTMLElement[];
     const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
     const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const num = root.querySelector<HTMLElement>('.fignum');
     const text = root.querySelector<HTMLElement>('.figtext');
-    const credit = root.querySelector<HTMLElement>('.credit');
     const status = root.querySelector<HTMLElement>('[data-status]');
+    let credit = root.querySelector<HTMLElement>('.credit');
     let index = 0;
+    const pad = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const target = (i: number) => slides[i].offsetLeft - pad();
+    const current = () => {
+      let best = 0;
+      let dist = Infinity;
+      slides.forEach((s, i) => {
+        const d = Math.abs(target(i) - track.scrollLeft);
+        if (d < dist) { dist = d; best = i; }
+      });
+      return best;
+    };
     const update = () => {
-      index = Math.round(track.scrollLeft / track.clientWidth);
+      index = current();
       prev.disabled = index <= 0;
       next.disabled = index >= slides.length - 1;
       const s = slides[index];
-      if (text && s.dataset.caption) text.textContent = s.dataset.caption;
-      if (credit && s.dataset.credit) credit.textContent = s.dataset.credit;
+      if (num && s.dataset.number) num.textContent = s.dataset.number;
+      if (text) text.innerHTML = s.dataset.caption || '';
+      if (s.dataset.credit) {
+        if (!credit && text) {
+          credit = document.createElement('span');
+          credit.className = 'credit';
+          text.after(credit);
+        }
+        if (credit) credit.innerHTML = s.dataset.credit;
+      } else if (credit) {
+        credit.innerHTML = '';
+      }
       if (status) status.textContent = `Photo ${index + 1} of ${slides.length}`;
     };
-    const go = (d: number) => track.scrollTo({ left: (index + d) * track.clientWidth, behavior: 'smooth' });
-    prev.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
+    const go = (i: number) => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: target(Math.max(0, Math.min(slides.length - 1, i))), behavior: reduce ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => go(index - 1));
+    next.addEventListener('click', () => go(index + 1));
+    // Clicking a peeking slide brings it into view.
+    slides.forEach((s, i) => s.addEventListener('click', () => { if (i !== index) go(i); }));
     let t: number | undefined;
-    track.addEventListener('scroll', () => { clearTimeout(t); t = window.setTimeout(update, 80); });
+    track.addEventListener('scroll', () => { clearTimeout(t); t = window.setTimeout(update, 60); });
+    window.addEventListener('resize', () => go(index));
     update();
   });
 </script>
