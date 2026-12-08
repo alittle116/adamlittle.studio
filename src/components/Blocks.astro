@@ -3,6 +3,7 @@ import { url } from '../lib/url';
 // Renders a case study or Lab body from its list of blocks.
 import Plate from './Plate.astro';
 import Slideshow from './Slideshow.astro';
+import FigCaption from './FigCaption.astro';
 import { inline, plain } from '../lib/md';
 interface Props { blocks: any[] }
 const { blocks } = Astro.props;
@@ -17,7 +18,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   {blocks.map((b) => (
     <div class:list={[
       'blk', `blk-${b.type}`,
-      { 'blk-wide': wide(b), 'blk-close': closing(b), 'blk-plate-1': b.type === 'plate' && (b.photos || 1) === 1 },
+      { 'blk-wide': wide(b), 'blk-close': closing(b), 'blk-plate-1': (b.type === 'plate' && (b.photos || 1) === 1) || b.type === 'embed' },
     ]}>
       <div class="blk-main">
         {b.type === 'h2' && <h2 class="h2" id={slug(b.text)}>{b.text}</h2>}
@@ -26,6 +27,14 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
         {b.type === 'link' && <p><a class="cta" href={url(b.href)}>{b.text}</a></p>}
         {b.type === 'plate' && (
           <Plate photos={b.photos} orientation={b.orientation} number={b.number} caption={b.caption} credit={b.credit} images={b.images} />
+        )}
+        {b.type === 'embed' && (
+          <figure class="plate plate-1">
+            <div class="embed" style={`aspect-ratio:${b.ratio || '1 / 1'}`}>
+              <iframe src={b.src} title={b.title} loading="lazy" allow="fullscreen"></iframe>
+            </div>
+            <FigCaption number={b.number} caption={b.caption} credit={b.credit} />
+          </figure>
         )}
         {b.type === 'slideshow' && (
           <Slideshow number={b.number} caption={b.caption} credit={b.credit} images={b.images} shape="wide" />

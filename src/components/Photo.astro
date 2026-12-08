@@ -2,12 +2,12 @@
 // One photo slot: a photo, a looping video, or a gray placeholder of the right shape.
 import { url } from '../lib/url';
 interface Props {
-  image?: { src?: string; video?: string; poster?: string; alt?: string } | null;
+  image?: { src?: string; video?: string; poster?: string; alt?: string; ratio?: string } | null;
   shape?: 'landscape' | 'portrait' | 'wide' | '4x3' | 'card';
   eager?: boolean;
 }
 const { image, shape = 'landscape', eager = false } = Astro.props;
-const ratio = { landscape: '3 / 2', portrait: '3 / 4', wide: '16 / 9', '4x3': '4 / 3', card: '3 / 4' }[shape];
+const ratio = image?.ratio || { landscape: '3 / 2', portrait: '3 / 4', wide: '16 / 9', '4x3': '4 / 3', card: '3 / 4' }[shape];
 ---
 {image?.video ? (
   <div class="vid" style={`aspect-ratio:${ratio}`}>

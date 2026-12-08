@@ -5,6 +5,8 @@ interface Props { number?: string; caption?: string | null; credit?: string | nu
 const { number, caption, credit, images = [], shape = 'wide', label = 'Slideshow', eager = false } = Astro.props;
 const slides = images.length ? images : [null];
 const multi = slides.length > 1;
+const firstCaption = slides[0]?.caption || caption;
+const firstCredit = slides[0]?.credit || credit;
 ---
 <figure class="slideshow" data-slideshow={multi ? '' : undefined} aria-label={multi ? label : undefined} role={multi ? 'group' : undefined}>
   <div class="slideshow-track" tabindex={multi ? 0 : undefined}>
@@ -15,7 +17,7 @@ const multi = slides.length > 1;
     ))}
   </div>
   <div class="slideshow-foot">
-    <FigCaption number={number} caption={caption} credit={credit} />
+    <FigCaption number={number} caption={firstCaption} credit={firstCredit} />
     {multi && (
       <div class="slide-buttons">
         <button type="button" data-prev aria-label="Previous photo">←</button>
