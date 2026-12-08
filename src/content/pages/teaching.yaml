@@ -21,8 +21,8 @@ entries:
     page: video-prototyping
     media:
       type: single
-      caption: "Students making a video prototype, Copenhagen, DK"
-      credit: "IDP 2016"
+      caption: CIID students using video to prototype a services
+      credit: IDP 2016
       images:
         - src: /images/video-prototyping/01-wide.jpg
           alt: Students in a cobblestone courtyard at CIID filming a video prototype. One holds up an empty white frame as a prop while another films from a tripod.
@@ -31,7 +31,8 @@ entries:
     description: A master’s course at DAAP on design research methods, built around a collaboration with [Boeing](https://www.boeing.com/) and the [LiveWell Collaborative](https://livewellcollaborative.org/). Over the course of a semester, students delivered an evidence-based strategy and a set of design concepts addressing one of Boeing’s key business priorities.
     media:
       type: single
-      caption: "[Caption]"
+      caption: DAAP students facilitating a co-creation workshop with airline crew
+      credit: M-Des 2026
       images:
         - src: /images/translational-research/01.jpg
           alt: Graduate students and guests in a studio room with research posters and sticky notes on the wall. Some talk in small groups while others sit and take notes.
@@ -40,7 +41,8 @@ entries:
     description: The team at the [United Way of Asheville and Buncombe County](https://www.unitedwayabc.org/) wanted more tools for centering equity in their community-based work. I was part of a team at [GRID Impact](https://www.gridimpact.org/) who designed and facilitated a hands-on workshop series and equity-centered design toolkit.
     media:
       type: single
-      caption: "[Caption]"
+      caption: Screens from the Equity-Centered Design Toolkit and an example of an accompanying template
+      credit: GRID Impact
       images:
         - src: /images/equity-centered-design/01.jpg
           alt: "Pages from the Equity-Centered Design Toolkit: a welcome page, a table of contents with sections for research, co-creation, and prototyping, a page of co-creation templates, and two printable worksheets."
@@ -49,7 +51,8 @@ entries:
     description: "[The Colorado Education Initiative](https://www.coloradoedinitiative.org/) asked [GRID Impact](https://www.gridimpact.org/) to design and facilitate a statewide series of convenings for teachers, administrators, and students. As a design lead at GRID Impact, I designed and facilitated two in-person convenings and a series of remote touchpoints. Participants designed their own research tools, gathered insights from their communities, and turned what they learned into opportunities for innovation and plans for prototyping."
     media:
       type: single
-      caption: "[Caption]"
+      caption: A group of public school educators, administrators and students running a rapid brainstorming session
+      credit: GRID Impact
       images:
         - src: /images/colorado-education-initiative/01.jpg
           alt: Educators around a table covered in colored paper and markers, writing on worksheets, with sticky-note research boards on the brick wall behind them.
