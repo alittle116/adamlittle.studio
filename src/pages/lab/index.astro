@@ -21,7 +21,7 @@ const linkText: Record<string, string> = {
     <section class="lab-cards" aria-label="Projects">
       {projects.map((p, i) => (
         <a class="card" href={url(`/lab/${p.id}`)}>
-          <div class="media"><Photo image={p.data.hero?.images?.[0]} shape="landscape" /></div>
+          <div class="media"><Photo image={p.data.cardImage || p.data.hero?.images?.[0]} shape="landscape" /></div>
           <div class="row">
             <p class="num" aria-hidden="true">{pad(i)}</p>
             <div>

@@ -82,3 +82,7 @@ blocks:
     text: To design the interface and move between design and code.
   - title: Data
     text: '[Sources for frost dates, soil temperature, and the weather forecast.]'
+# Photo on the Lab page card.
+cardImage:
+  src: /images/garden-planner/card.jpg
+  alt: Rows of young plants in dark soil between paths of straw mulch, with a trellis and trees behind the garden.

@@ -97,3 +97,7 @@ blocks:
   - title: GitHub
     text: Hosts the app. The code is public.
     href: https://github.com/alittle116/cue-my-picnic
+# Photo on the Lab page card.
+cardImage:
+  src: /images/cue-my-picnic/card.jpg
+  alt: A DJ playing records at a table inside an open storefront at night, with people gathered on the sidewalk outside.
