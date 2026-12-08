@@ -147,19 +147,19 @@ blocks:
   items:
   - title: 'The Generative Mind: A New Approach to Creative Thinking'
     authors: Patrik Hübner
-    url: null
+    url: https://niggli.ch/en/products/the-generative-mind?variant=51064539840832
   - title: Getting Started with p5.js
     authors: Lauren McCarthy, Casey Reas, and Ben Fry
-    url: null
+    url: https://archive.p5js.org/books/
   - title: 'Dynamic Identities: How to Create a Living Brand'
     authors: Irene van Nes
-    url: null
+    url: https://www.amazon.com/dp/9063693397?lv=shuf&channelId=500&plpRedirect=mhFallback
   - title: 'Code as Creative Medium: A Handbook for Computational Art and Design'
     authors: Golan Levin and Tega Brain
-    url: null
+    url: https://mitpress.mit.edu/9780262542043/code-as-creative-medium/
   - title: The Conditional Design Workbook
     authors: Studio Moniker
-    url: null
+    url: https://workbook.conditionaldesign.org/
 cardImage:
   src: /images/generative-design/card.jpg
-  alt: Billboards for the Louder Than Life festival with black and white barcode-like stripes on bright green.
+  alt: Racing posters on a fence, each filled with looping ellipses in a different set of colors.

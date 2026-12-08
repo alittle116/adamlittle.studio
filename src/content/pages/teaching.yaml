@@ -2,13 +2,13 @@
 title: Teaching and workshops
 description: Courses and workshops by Adam Little, from studio courses at DAAP to workshops for teams.
 intro: "Whether in the classroom or with clients, facilitation is at the center of my practice. I teach design at the undergraduate and graduate levels, and I design and lead workshops for teams working through complex or unfamiliar problems. Both come from the same belief: design can be a catalyst for collaboration, undestanding, and change."
-linkLabel: Read the case study →
+linkLabel: See the work →
 entries:
   - title: Generative Design
     question: What changes when designers use code to design systems instead of outputs?
-    description: An 8-week course at DAAP for second-year communication design students, none of whom had written code before. Students learned generative design in p5.js and created dynamic brand systems that they applied to a series of posters.
+    description: A seven-week course at DAAP for second-year communication design students, none of whom had written code before. Students learned generative design in p5.js and created dynamic brand systems that they applied to a series of posters.
     page: generative-design
-    media: { type: carousel, caption: "Posters from the dynamic brand systems project [placeholder]", credit: "Project by [Student name]" }
+    media: { type: carousel, fromPage: true }
   - title: Video Prototyping
     question: How can video make an idea for a new service feel real before it exists?
     description: A two-week intensive in CIID’s Interaction Design Programme where students explored the intersections of storytelling, iterative prototyping, and video production, and made short video scenarios showing concepts for new services and products.

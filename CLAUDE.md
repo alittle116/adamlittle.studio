@@ -117,14 +117,14 @@ Lowercase, hyphenated, no trailing file extensions. Case study pages sit under t
 | Not found | `/404` |
 
 - Each case study's `slug` in the content model is the last part of its URL (for example `generative-design`).
-- A "Read the case study →" link on the Teaching page, or a "See the work →" link on the Design consulting page, goes to that case study's URL.
+- A "See the work →" link on the Teaching or Design consulting page goes to that case study's URL.
 - `/ux-consulting` forwards to `/design-consulting` (Astro `redirects` in `astro.config.mjs`; GitHub Pages can't send a true 301, so it's a forwarding page).
 - The sitemap lists every page above except the 404.
 
 ### Home
 1. Header.
 2. **Intro:** the opening statement in Display and one paragraph in the Lead style, columns 1–7. Columns 9–12 stay empty for now. Use the exact copy in Figma.
-3. **Featured case studies:** no section label. Four cards in a row, each 3 columns wide (282px): a 3:4 photo (282 × 376), then the case study's guiding question in Roboto Serif Italic 20/28 with its index number (01 to 04) in cobalt Roboto Serif Regular 20/28 to its left, like a figure number. Under the question, aligned with it, "Read the case study →" in cobalt. No project name or category line above the question (use the project name in the link's accessible name, for example "Read the Video Prototyping case study"). The whole card is one link to the case study page. Order: 01 Generative Design, 02 Civic design, 03 Video Prototyping, 04 Renewable energy. On mobile, the cards stack in one column. Data: `featured: true` and `order` on each case study page.
+3. **Featured case studies:** no section label. Four cards in a row, each 3 columns wide (282px): a 3:4 photo (282 × 376), then the case study's guiding question in Roboto Serif Italic 20/28 with its index number (01 to 04) in cobalt Roboto Serif Regular 20/28 to its left, like a figure number. Under the question, aligned with it, "See the work →" in cobalt. No project name or category line above the question (use the project name in the link's accessible name, for example "Read the Video Prototyping case study"). The whole card is one link to the case study page. Order: 01 Generative Design, 02 Civic design, 03 Video Prototyping, 04 Renewable energy. On mobile, the cards stack in one column. Data: `featured: true` and `order` on each case study page.
 On mobile: the four cards stack in one column, full width with a 4:3 photo, 40px apart, number above the question as on desktop.
 4. **Offerings:** two chartreuse cards side by side (6 columns each, 588px, equal height, 40px padding): the practice name in H2 (no number), a one-sentence description, and a cobalt Button ("Browse teaching and workshops →" to `/teaching`, "Browse design consulting →" to `/design-consulting`). Buttons sit at the bottom of each card. On mobile, the cards stack.
 5. Footer and end bar.
@@ -142,13 +142,13 @@ No Currently box; the homepage has no content that needs updating each term. The
 1. Title and intro paragraph.
 2. **Case studies** (five, in order): 01 Generative Design, 02 Video Prototyping, 03 Translational Research, 04 Equity-Centered Design, 05 Colorado Education Initiative. Simplified format (see components).
 3. **Margin quote** beside Translational Research (Prize Thomas Matthew, MDes student, Translational Research).
-4. Generative Design shows a "Read the case study →" link to its case study page.
+4. Generative Design and Video Prototyping show a "See the work →" link to their case study pages. The Generative Design entry uses the same slides as its case study header (`media.fromPage`).
 5. **Other courses and workshops:** chartreuse module with three category columns (Higher education, Professional development, Team workshops), each listing courses with title, institution, and location.
 6. Footer and end bar.
 
 ### Design consulting
 1. Title and intro paragraph.
-2. **Case studies** (six, in order): 01 Civic design, 02 Renewable energy, 03 Mobile money and financial inclusion, 04 ClearSpend, 05 Open Supply Hub, 06 GRID Alternatives. Same simplified format. Entries with a page show "See the work →" (not "Read the case study →"), since several are themes rather than single projects. The d.light entry is hidden in Figma and is not built (its story now lives in Renewable energy).
+2. **Case studies** (six, in order): 01 Civic design, 02 Renewable energy, 03 Mobile money and financial inclusion, 04 ClearSpend, 05 Open Supply Hub, 06 GRID Alternatives. Same simplified format. Entries with a page show "See the work →", since several are themes rather than single projects. The d.light entry is hidden in Figma and is not built (its story now lives in Renewable energy).
 3. **Clients and collaborators:** chartreuse module of typeset client names in labeled groups (no logos).
 4. Footer and end bar.
 
@@ -172,7 +172,7 @@ Case study pages are generated from content files, so a new one is a new file, n
 ## Components (Figma name → purpose)
 
 - **Site header / M/Header, Nav item (Default, Current, Hover):** header and nav states.
-- **Case study / M/Case study:** number, title, guiding question, description, and media. Toggles: "Show details" (adds Context, Role, Outcome labels and rows; currently off everywhere), "Show engagement" (off), "Show link" (the "Read the case study →" link). Images always come first, above the text.
+- **Case study / M/Case study:** number, title, guiding question, description, and media. Toggles: "Show details" (adds Context, Role, Outcome labels and rows; currently off everywhere), "Show engagement" (off), "Show link" (the "See the work →" link). Images always come first, above the text.
 - **Case study media / M/Case study media:** variants Single and Carousel. Caption row: figure number, caption, and an optional right-aligned credit ("Project by [Student name]"); on mobile the credit drops to its own right-aligned line.
 - **Plate / M/Plate:** one figure in a white mount with a 1px rule border, 24px padding, and 24px gaps between photos. Variants: Photos (1, 2, 3) and Orientation (Landscape 3:2, Portrait 3:4). One caption row for the whole plate, even with several photos: figure number, caption, and an optional right-aligned credit (properties Figure number, Caption, Credit, Show credit). One photo: 690px wide (columns 1–7). Two or three photos: 1200px wide (columns 1–12). Replaces the old Inline image and Contact sheet components. M/Plate (350px wide) has the same variants and properties, with 12px padding and 12px gaps; photos stack vertically inside one mount, and the credit drops to its own right-aligned line under the caption.
 - **Figure / M/Figure:** About page strip figures.
@@ -252,8 +252,6 @@ Never invent content. Use bracketed placeholders like `[Caption]` where content 
 
 - Placeholder content still to write: covid19.ca.gov and GRID Alternatives descriptions, the GRID Alternatives guiding question, most image captions and credits, all real photos and alt text.
 - CV PDF and favicon. (Domain, email, scheduling link, and LinkedIn URL are settled.)
-- The About page closing line in "Working together" still says "Book office hours"; it should say "Schedule office hours" to match the button.
-- Generative Design is described as an 8-week course on the Teaching page and a seven-week course on its case study page. Confirm which is correct.
 - Confirm Adam's role wording on Nonlocal projects (Open Supply Hub, ClearSpend).
 - Parked ideas, not for the first build: working principles section, a "now" page, the generative pattern system, the 404 and footer wit ideas, and a print stylesheet.
 
