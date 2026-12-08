@@ -1,21 +1,20 @@
 ---
 import { url } from '../lib/url';
-// About page strip: every case study photo, shuffled on each load, drifting slowly.
-import Photo from './Photo.astro';
-import { allFigures } from '../lib/site';
-const figs = await allFigures();
-const pad = (i: number) => String(i + 1);
+// About page strip: photos from the about folder (listed in src/content/pages/about.yaml),
+// each at its own aspect ratio, shuffled on every load, drifting slowly. Numbers only.
+import { pageData } from '../lib/site';
+const about = await pageData('about');
+const figs: { src: string; alt: string; width: number; height: number }[] = about.strip || [];
 ---
 <section class="strip" aria-label="Selected photos" data-strip>
-  <div class="strip-viewport" tabindex="0" aria-label="Selected photos, from across the case studies">
+  <div class="strip-viewport" tabindex="0" aria-label="Selected photos">
     <ul class="strip-track">
       {figs.map((f, i) => (
-        <li class="strip-item">
+        <li class="strip-item" style={`--ar:${f.width} / ${f.height}`}>
           <figure>
-            <Photo image={f.src ? { src: f.src, alt: f.alt } : null} shape="4x3" />
+            <img class="fig-img" src={url(f.src)} alt={f.alt} width={f.width} height={f.height} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
             <figcaption class="figcap">
-              <span class="fignum" data-num>{pad(i)}</span>
-              <a class="figtext" href={url(f.href)}>{f.title}</a>
+              <span class="fignum" data-num>{i + 1}</span>
             </figcaption>
           </figure>
         </li>
@@ -50,18 +49,19 @@ const pad = (i: number) => String(i + 1);
     padding: 0 24px 0 0;
     width: max-content;
   }
+  /* One row height; each photo keeps its own proportions, so widths vary. */
   .strip-item {
-    width: 384px;
+    --h: 288px;
+    height: auto;
+    width: calc(var(--h) * (var(--ar)));
     flex: none;
     scroll-snap-align: start;
   }
-  .strip .figtext {
-    color: var(--cobalt);
-    text-decoration: none;
-  }
-  .strip .figtext:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .strip-item .fig-img {
+    display: block;
+    width: 100%;
+    height: var(--h);
+    object-fit: cover;
   }
   .strip.is-moving .strip-viewport {
     overflow: hidden;
@@ -88,7 +88,7 @@ const pad = (i: number) => String(i + 1);
       padding-top: 52px;
     }
     .strip-item {
-      width: 240px;
+      --h: 180px;
     }
     .strip-track {
       gap: 12px;
@@ -126,7 +126,6 @@ const pad = (i: number) => String(i + 1);
       items.forEach((el) => {
         const c = el.cloneNode(true) as HTMLElement;
         c.setAttribute('aria-hidden', 'true');
-        c.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
         track.appendChild(c);
       });
       root.classList.add('is-moving');
@@ -178,9 +177,6 @@ const pad = (i: number) => String(i + 1);
       });
       viewport.addEventListener('pointerleave', () => { target = BASE; });
 
-      // Hovering or focusing a caption holds the strip still so links are easy to click.
-      track.addEventListener('mouseover', (e) => { hold = !!(e.target as HTMLElement).closest('figcaption'); });
-      track.addEventListener('mouseleave', () => { hold = false; });
       viewport.addEventListener('focusin', () => { hold = true; });
       viewport.addEventListener('focusout', () => { hold = false; });
 

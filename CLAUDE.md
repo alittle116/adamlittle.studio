@@ -75,7 +75,7 @@ Mobile: Display 30/38, H1 30/36, H2 24/31, H3 20/27, Lead 20/29 (Regular), Body 
   - Full-width elements (slideshows, 2- and 3-photo plates, chartreuse modules, header and footer content): columns 1–12 (1200px).
   - Reading column: columns 1–7 (690px). Body text never runs wider.
   - Margin column: columns 9–12 (384px) for margin notes and margin quotes, aligned to the top of the paragraph or case study they belong to. Column 8 stays empty.
-  - Homepage intro statement and paragraphs: columns 1–7, like all other text. About page figure strip: each photo is 4 columns wide (384px) with 24px gaps, starting at column 1, so three photos fill the grid and the rest run off the right edge. Homepage case study cards: 3 columns each. Homepage offering cards: 6 columns each.
+  - Homepage intro statement and paragraphs: columns 1–7, like all other text. About page figure strip: one row height with 24px gaps, starting at column 1 and running off the right edge. Homepage case study cards: 3 columns each. Homepage offering cards: 6 columns each.
   - Case studies: the number sits in column 1 and the text in columns 2–8.
   - Plates: a 1-photo plate spans columns 1–7 (690px); 2- and 3-photo plates span columns 1–12 (1200px). The border sits on the grid edge with 24px inner padding, so photos inside are slightly narrower than their column spans. Three-up lists (Working together, course categories, client groups): 3 columns each (282px), starting at column 2, inside chartreuse modules that pad their content by one column plus a gutter (102px) on each side.
 - **Vertical rhythm:** 8px baseline. Spacing values are multiples of 8. Be generous; whitespace is part of the brand.
@@ -131,7 +131,7 @@ On mobile: the four cards stack in one column, full width with a 4:3 photo, 40px
 No Currently box; the homepage has no content that needs updating each term. The photo strip moved to the About page.
 
 ### About
-1. **Figure strip:** directly under the header, a full-width row of photos, each cropped to 4:3 (384 × 288) and top-aligned. It starts at column 1 and runs off the right edge of the page (break it out of the content column). The photos are every image from across the case study pages, pulled automatically at build time, and shown in a new random order on each page load. Each caption shows a cobalt figure number (01, 02… in display order) and the project name as a link to that case study (for example "Video Prototyping"). Each photo keeps the alt text from its case study entry. It moves on its own; see behaviors.
+1. **Figure strip:** directly under the header, a full-width row of photos at one row height (288px desktop, 180px mobile), each keeping its own aspect ratio so widths vary, top-aligned. It starts at column 1 and runs off the right edge of the page (break it out of the content column). The photos come from Adam's "about" image folder and are listed, with alt text and pixel size, under `strip` in `src/content/pages/about.yaml` (files in `public/images/about/`). They're shown in a new random order on each page load. Each caption is only a cobalt figure number (1, 2, 3… in display order): no caption text or link. It moves on its own; see behaviors.
 2. **Title** (H1, currently "Independent UX research, design and workshop facilitation.") and the bio paragraphs.
 3. **Margin notes** beside three of the bio paragraphs (see Figma for which).
 4. **"Download CV (PDF) ↓"** link after the bio, pointing to a PDF in the repo.
@@ -205,7 +205,6 @@ Every photo is a figure.
   - On load, shuffle the photos (random order every page load) and duplicate the set so the row loops seamlessly with no visible jump at the end.
   - It drifts slowly on its own, left to right, at roughly 20–30px per second. Use `requestAnimationFrame` and `transform: translateX()`, not scroll position.
   - Cursor control (pointer devices): divide the strip into thirds. Cursor in the middle third pauses it. Cursor in the right third moves the row toward the right side faster; cursor in the left third reverses it toward the left. Speed scales with how close the cursor is to the edge, up to about 4× the base speed, and eases in and out (no sudden jumps). Moving the cursor off the strip returns it to the slow default.
-  - Caption links stay clickable; hovering a caption pauses the strip so it is easy to click.
   - Touch: no hover zones. Keep the slow drift, and let a swipe nudge the row in either direction.
   - Keyboard: the strip is focusable (`tabindex="0"`, accessible name "Selected photos"); focus pauses it, and left and right arrow keys move it. Include a visible pause/play button for WCAG 2.2.2 (moving content longer than 5 seconds must be pausable); a small icon button at the end of the row is enough.
   - `prefers-reduced-motion`: no automatic movement. Fall back to a static, horizontally scrollable row with CSS scroll snap.
@@ -222,7 +221,7 @@ Propose exact schemas, but plan for roughly:
 - `caseStudyPages`: slug, back link, title, guidingQuestion, summary, slideshow figures, body sections (Markdown with a Plate component taking 1 to 3 images, orientation, figure number, caption, and credit).
 - `courses`: category (Higher education, Professional development, Team workshops), title, institution, location, order.
 - `clients`: group, names.
-- `homeFigures` is no longer needed: the About strip is built from all case study figures (src, alt, case study title and URL).
+- About strip photos: `strip` in the about page file (src, width, height, alt).
 - `notes` and `quotes`: text, attribution, placement.
 - `site` settings: email, scheduling URL, LinkedIn URL, CV file path.
 
