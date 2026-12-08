@@ -10,7 +10,6 @@ question: What does it take for clean energy to reach the people who need it mos
 summary: 'Since 2014, I’ve designed tools for the people who sell, use, and qualify for clean energy: field agents installing solar in rural Tanzania, off-grid families managing a smart solar home in Kenya, and low-income Californians applying for clean transportation and energy programs.'
 hero:
   type: carousel
-  number: '01'
   caption: '[Caption: field research with M-Power agents in Tanzania, or prototype testing with d.light customers in Kenya]'
   credit: 'Photos: [Name]'
   images: []
@@ -33,7 +32,6 @@ blocks:
 - type: plate
   photos: 3
   orientation: landscape
-  number: '02'
   caption: '[Caption: field research with M-Power sales and service agents · Tanzania, 2014]'
   credit: 'Photos: [Name]'
   images: []
@@ -62,7 +60,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  number: '03'
   caption: '[Caption: insight cards from the research, and the redesigned agent app]'
   credit: 'Photos: [Name]'
   images: []
@@ -73,7 +70,6 @@ blocks:
 - type: plate
   photos: 3
   orientation: landscape
-  number: '04'
   caption: '[Caption: prototype testing with d.light customers · Kenya]'
   credit: 'Photos: [Name]'
   images: []
@@ -98,7 +94,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  number: '05'
   caption: '[Caption: redesigned app screens: energy management and lighting control]'
   credit: 'Photos: [Name]'
   images: []

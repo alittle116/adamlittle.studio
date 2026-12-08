@@ -10,7 +10,6 @@ question: How can one website help Californians find and qualify for clean trans
 summary: With Blue State, I led UX design for the prototype and beta of Access Clean California, a website which helps low-income Californians find and apply for clean transportation programs.
 hero:
   type: carousel
-  number: '01'
   caption: '[Caption: the One Stop Shop website]'
   credit: '[Credit]'
   images: []
@@ -31,7 +30,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  number: '02'
   caption: Research with community-based organizations across California
   credit: 'Photos: [Name]'
   images: []
@@ -52,7 +50,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  number: '03'
   caption: Testing two interaction models with low-fidelity prototypes
   credit: '[Credit]'
   images: []
@@ -65,7 +62,6 @@ blocks:
 - type: plate
   photos: 1
   orientation: landscape
-  number: '04'
   caption: The One Stop Shop MVP
   credit: '[Credit]'
   images: []

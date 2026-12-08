@@ -10,7 +10,6 @@ question: Can a lightweight digital tool help a vinyl DJ find surprising song pa
 summary: Cue My Picnic is a small app I built for my vinyl sets as Stoned Soul Picnic. While a record plays, the app ranks song pairings across my entire record collection.
 hero:
   type: single
-  number: '01'
   caption: Choosing the next record, then the next. The dials glide to each new tempo and key, and cobalt lights mark records I’ve flagged as new.
   credit: null
   images: []
@@ -43,7 +42,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: portrait
-  number: '02'
   caption: Finding the record that’s playing, and the header shrinking as I scroll the suggestions.
   credit: null
   images: []
@@ -71,7 +69,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: portrait
-  number: '03'
   caption: Filtering by genre before choosing, and recently selected songs waiting when search opens.
   credit: null
   images: []

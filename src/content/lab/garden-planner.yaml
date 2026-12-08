@@ -10,7 +10,6 @@ question: Can an AI tool turn a whole growing season into a weekly plan a weeken
 summary: A personal tool I built for the garden I tend on weekends. Every week, it works out what to do next for the specific plants I’m growing, based on the date, the soil temperature, and the weather forecast.
 hero:
   type: carousel
-  number: '01'
   caption: '[Caption: this week’s garden tasks]'
   credit: '[Credit]'
   images: []
@@ -46,7 +45,6 @@ blocks:
 - type: plate
   photos: 3
   orientation: landscape
-  number: '02'
   caption: '[This week’s tasks, a plant’s schedule, and a forecast-adjusted task]'
   credit: '[Credit]'
   images: []

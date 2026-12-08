@@ -10,7 +10,6 @@ question: What changes when designers use code to design systems instead of outp
 summary: 'A seven-week studio course at DAAP that introduces second-year design students to generative design: designing the systems and rules that produce visual work, rather than the work itself. Students make the systems with code in p5.js.'
 hero:
   type: carousel
-  number: '1.1'
   caption: Posters for Nascar races using generative designs created in p5.js.
   credit: Sanjhi Goswami
   images:
@@ -18,20 +17,16 @@ hero:
     alt: Three posters on a fence for a racing event, each filled with looping ellipses in a different set of colors and a driver’s name.
     caption: Posters for Nascar races using generative designs created in p5.js.
     credit: Sanjhi Goswami
-    number: '1.1'
   - src: /images/generative-design/01b.jpg
     alt: Three banners hung between stone columns for an orchestra series, each with a different arrangement of circles and short lines.
     caption: Banners for CSO concerts using generative designs created in p5.js.
     credit: Allison Lange
-    number: '1.2'
   - src: /images/generative-design/01c.jpg
     alt: Three posters for WEBN Riverfest in Cincinnati, each showing a different generated fireworks display.
     caption: Posters for the WEBN firework show using generative designs created in p5.js.
     credit: Brayden Petrelle
-    number: '1.3'
   - src: /images/generative-design/01d.jpg
     alt: Murals for the Louder Than Life festival with black and white barcode-like stripes on bright green walls along a street.
-    number: '1.4'
     caption: Murals for the Louder Than Life music festival using generative designs created in p5.js.
     credit: Monica Keith
 blocks:
@@ -50,7 +45,6 @@ blocks:
 - type: plate
   photos: 3
   orientation: portrait
-  number: '2'
   caption: A generative system where hand-drawn bookmarks are designed with a “cootie catcher.”
   credit: Elle Bryant, Megan Daniels, Sophia Karras
   images:
@@ -67,7 +61,6 @@ blocks:
 - type: plate
   photos: 1
   orientation: landscape
-  number: '3'
   caption: Random sketch generator [[view code](https://editor.p5js.org/alittle116/sketches/W-JxwluTF)]
   credit: Abby Hogan
   images:
@@ -82,7 +75,6 @@ blocks:
 - type: plate
   photos: 1
   orientation: landscape
-  number: '4'
   caption: Loop drawing
   credit: Ava Ledgerwood
   images:
@@ -98,7 +90,6 @@ blocks:
   src: https://editor.p5js.org/alittle116/full/BVxli0lve
   title: Interactive drawing machine, a p5.js sketch. Move your mouse or press keys to draw.
   ratio: 1 / 1
-  number: '5'
   caption: Drag mouse to draw. Press 1-3 to change line weight. Press R, G, B or Y to toggle colors.
   credit: Ava Ledgerwood
 - type: p
@@ -106,28 +97,23 @@ blocks:
 - type: h3
   text: 'Concept 4: Working with data'
 - type: slideshow
-  number: '6.1'
   caption: Posters for Summer Olympics in LA using generative designs created in p5.js.
   credit: Alex Waters
   images:
   - src: /images/generative-design/05a.jpg
     alt: Three LA28 Summer Olympics posters for the USA, China, and Japan, each with a different burst of colored strokes.
-    number: '6.1'
     caption: Posters for Summer Olympics in LA using generative designs created in p5.js.
     credit: Alex Waters
   - src: /images/generative-design/05b.jpg
     alt: Three posters for the South Haven Blueberry Festival with different patterns of blue circles behind the title.
-    number: '6.2'
     caption: Posters for South Haven Blueberry Festival using generative designs created in p5.js.
     credit: Sophia Karras
   - src: /images/generative-design/05c.jpg
     alt: Three Las Vegas Grand Prix posters on a concrete wall, each with a different set of colorful curving stripes, as a person walks past.
-    number: '6.3'
     caption: Posters for Formula 1 races using generative designs created in p5.js.
     credit: Megan Daniels
   - src: /images/generative-design/05d.jpg
     alt: Three Rocky Horror Show posters, each featuring a different cast member surrounded by a different scatter of shapes.
-    number: '6.4'
     caption: Posters for the Carnegie’s production of the Rocky Horror Picture Show using generative designs created in p5.js.
     credit: Bettie Moeckel
 - type: p

@@ -10,7 +10,6 @@ question: How do you design financial services for people who don’t have bank 
 summary: 'From 2013 to 2018, I worked on a series of research and design projects for NGOs supporting mobile money providers and the companies building on them. The challenge: designing for people using formal financial services for the first time, through a mobile phone.'
 hero:
   type: carousel
-  number: '01'
   caption: '[Caption: field research for a mobile money project]'
   credit: 'Photo: [Name]'
   images: []
@@ -57,7 +56,6 @@ blocks:
 - type: plate
   photos: 3
   orientation: landscape
-  number: '02'
   caption: Meeting tobacco farmers, visiting the annual market, and exploring the ecyosystem
   credit: 'Photos: Adam Little (Mozambique, 2017)'
   images: []
@@ -73,7 +71,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  number: '03'
   caption: Testing SMS reminders and a mock application form · Uganda
   credit: 'Photos: [Name]'
   images: []
@@ -96,7 +93,6 @@ blocks:
 - type: plate
   photos: 1
   orientation: landscape
-  number: '04'
   caption: An entrepreneur who resells second-hand laptops from South Africa · Zimbabwe
   credit: 'Photo: [Name]'
   images: []
@@ -109,7 +105,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  number: '05'
   caption: Card sorting for d.light · India. An Off Grid Electric installation · Tanzania
   credit: 'Photos: [Name]'
   images: []
@@ -123,7 +118,6 @@ blocks:
 - type: plate
   photos: 3
   orientation: landscape
-  number: '06'
   caption: Design sprint with BRAC’s Social Innovation Lab · Bangladesh
   credit: 'Photos: [Name]'
   images: []
@@ -139,7 +133,6 @@ blocks:
 - type: plate
   photos: 1
   orientation: landscape
-  number: '07'
   caption: A color-coded contact list, and a clickable prototype · Pakistan
   credit: 'Photos: [Name]'
   images: []
