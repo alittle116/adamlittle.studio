@@ -9,12 +9,17 @@ interface Props { data: any; current: 'teaching' | 'consulting'; base: string }
 const { data, current, base } = Astro.props;
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 // An entry with media.fromPage uses the slides from its case study page's header, renumbered 1.1, 1.2...
-const entries = await Promise.all(data.entries.map(async (e: any, i: number) => {
+const entries = await Promise.all(data.entries.map(async (e: any) => {
   if (!e.media?.fromPage || !e.page) return e;
   const page = await getEntry('caseStudies', e.page);
   const hero = page?.data.hero || {};
-  const images = (hero.images || []).map((img: any, k: number) => ({ ...img, number: `${i + 1}.${k + 1}` }));
+  const images = hero.images || [];
   return { ...e, media: { ...e.media, images, caption: images[0]?.caption || hero.caption, credit: images[0]?.credit || hero.credit } };
+}).map(async (p: any, i: number) => {
+  // Section.figure numbering on list pages: entry 2's photos are 2.1, 2.2...
+  const e = await p;
+  const images = (e.media?.images || []).map((img: any, k: number) => ({ ...img, number: `${i + 1}.${k + 1}` }));
+  return { ...e, media: { ...e.media, images } };
 }));
 ---
 <Base title={data.title} description={data.description} current={current}>

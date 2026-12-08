@@ -10,7 +10,6 @@ question: How can government earn people’s trust by delivering services that w
 summary: Across four projects, I’ve worked with government and civic organizations to make public services more effective and easier to use.
 hero:
   type: carousel
-  number: '01'
   caption: '[Caption: covid19.ca.gov on a phone]'
   credit: '[Credit]'
   images: []
@@ -33,7 +32,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  number: '02'
   caption: covid19.ca.gov · California Office of Digital Innovation
   credit: '[Credit]'
   images: []
@@ -51,7 +49,6 @@ blocks:
 - type: plate
   photos: 1
   orientation: landscape
-  number: '03'
   caption: The “What’s Open” search tool · covid19.ca.gov
   credit: '[Credit]'
   images: []
@@ -66,7 +63,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  number: '04'
   caption: The page feedback component, and cannabis.ca.gov · California Design System
   credit: '[Credit]'
   images: []
@@ -84,7 +80,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  number: '05'
   caption: Campaign finance disclosure · MapLight
   credit: '[Credit]'
   images: []
@@ -99,7 +94,6 @@ blocks:
 - type: plate
   photos: 1
   orientation: landscape
-  number: '06'
   caption: Prototyping for Service Design · Summer Design School, Oakland City Hall
   credit: 'Photo: [Name]'
   images: []

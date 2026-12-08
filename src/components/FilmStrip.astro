@@ -4,7 +4,7 @@ import { url } from '../lib/url';
 import Photo from './Photo.astro';
 import { allFigures } from '../lib/site';
 const figs = await allFigures();
-const pad = (i: number) => String(i + 1).padStart(2, '0');
+const pad = (i: number) => String(i + 1);
 ---
 <section class="strip" aria-label="Selected photos" data-strip>
   <div class="strip-viewport" tabindex="0" aria-label="Selected photos, from across the case studies">
@@ -107,7 +107,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     const track = root.querySelector<HTMLElement>('.strip-track')!;
     const toggle = root.querySelector<HTMLButtonElement>('[data-strip-toggle]')!;
 
-    // Random order on every load, then renumber 01, 02, ...
+    // Random order on every load, then renumber 1, 2, ...
     const items = Array.from(track.children) as HTMLElement[];
     for (let i = items.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -116,7 +116,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     items.forEach((el, i) => {
       track.appendChild(el);
       const n = el.querySelector('[data-num]');
-      if (n) n.textContent = String(i + 1).padStart(2, '0');
+      if (n) n.textContent = String(i + 1);
     });
     viewport.scrollLeft = 0;
 

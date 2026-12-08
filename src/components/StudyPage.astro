@@ -8,7 +8,20 @@ import { plain } from '../lib/md';
 interface Props { entry: any; current: 'teaching' | 'consulting' | 'lab' }
 const { entry, current } = Astro.props;
 const d = entry.data;
-const hero = d.hero || {};
+// Figure numbers are assigned in page order: one number per figure (1, 2, 3...).
+// A slideshow with several photos numbers each slide under its figure (1.1, 1.2...).
+let n = 0;
+// A plate with several photos keeps one number for the whole plate.
+const numberFigure = (fig: any, isSlideshow: boolean) => {
+  n += 1;
+  const multi = isSlideshow && (fig.images || []).length > 1;
+  const images = multi
+    ? fig.images.map((img: any, k: number) => ({ ...img, number: `${n}.${k + 1}` }))
+    : fig.images;
+  return { ...fig, number: multi ? `${n}.1` : String(n), images };
+};
+const hero = numberFigure(d.hero || {}, true);
+const blocks = d.blocks.map((b: any) => (['plate', 'embed', 'slideshow'].includes(b.type) ? numberFigure(b, b.type === 'slideshow') : b));
 ---
 <Base title={d.title} description={d.description || plain(d.summary)} current={current}>
   <div class="container">
@@ -21,6 +34,6 @@ const hero = d.hero || {};
       </div>
     </header>
     <Slideshow number={hero.number} caption={hero.caption} credit={hero.credit} images={hero.images} shape="wide" label={`${d.title} photos`} eager />
-    <Blocks blocks={d.blocks} />
+    <Blocks blocks={blocks} />
   </div>
 </Base>

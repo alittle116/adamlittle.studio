@@ -10,7 +10,6 @@ question: How can video make an idea for a new service feel real before it exist
 summary: A two-week workshop in CIID’s Interaction Design Programme where students explored the intersections of storytelling, iterative prototyping, and video production, and made short video scenarios showing concepts for new services and products.
 hero:
   type: single
-  number: '01'
   caption: Students making a video prototype during the two week course held at CIID in Copenhagen, Denmark
   credit: null
   images:
@@ -44,7 +43,6 @@ blocks:
 - type: plate
   photos: 3
   orientation: landscape
-  number: '02'
   caption: Shots from a low-fidelity video prototype for the municipal teleportation service
   credit: Shruti KNR, Karan Mudgal and Akshay Verma (IDP 2015)
   images:
@@ -71,7 +69,6 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  number: '03'
   caption: Shots of a low-fidelity video prototype exploring service touchpoints
   credit: Bjørn Karmann and Jivitesh Ranglani (IDP 2016)
   images:
@@ -88,7 +85,6 @@ blocks:
 - type: plate
   photos: 3
   orientation: landscape
-  number: '04'
   caption: Shots of a high fidelity video prototype that shows a boyfriends’ relationship being saved by a drone powered phone charging service
   credit: Sophie Chow and Priscila Ferreira (IDP 2016)
   images:

@@ -190,7 +190,11 @@ Case study pages are generated from content files, so a new one is a new file, n
 
 Every photo is a figure.
 - Caption: cobalt figure number, then a short gray caption. Optional credit, right-aligned.
-- Numbering: 01, 02, 03 on standalone pages. Inside numbered case studies on the Teaching and Design consulting pages, use section.figure (1.1, 2.1). On case study pages, number sequentially through the page.
+- Numbering (assigned automatically by the templates; don't put figure numbers in content files):
+  - Case study and Lab pages: figures are numbered 1, 2, 3 in page order, starting with the header slideshow. A slideshow with several photos numbers each slide under its figure (1.1, 1.2, 1.3), and the number updates as you move through it.
+  - Teaching and Design consulting pages: section.figure, so entry 2's photos are 2.1, 2.2.
+  - About strip: 1, 2, 3 in display order.
+  - Index numbers on lists and cards (01 Generative Design, 02 Video Prototyping) are a separate system and keep two digits.
 - Two presentations only: a **plate** (white mount, hairline border) for standalone images, and a **bare figure** (no border) for sequences (slideshows, the About page strip). A plate can hold 1 to 3 photos that share one figure number and one caption.
 - Natural color, square corners, no filters or shadows.
 - Every image needs real alt text in its content entry. Captions do not replace alt text.
