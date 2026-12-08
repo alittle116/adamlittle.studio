@@ -18,7 +18,7 @@ The design is finished in Figma. Your job is to turn it into a fast, accessible,
 - **Framework:** Astro, static output only (no SSR).
 - **Content:** Astro content collections (Markdown or YAML files with schemas). Adam should be able to update content by editing small text files or by asking Claude Code in plain language.
 - **Styling:** plain CSS with custom properties generated from the tokens below. No CSS framework. Keep JavaScript to the minimum the interactions need.
-- **Hosting:** GitHub repository, deployed by Cloudflare Pages on every push. Build command `npm run build`, output directory `dist`. Every pull request or branch should get a preview URL.
+- **Hosting:** GitHub Pages, published by the "Publish to GitHub Pages" workflow (`.github/workflows/deploy.yml`) on every push to `main`. The custom domain is set in `public/CNAME`. There are no preview URLs: review changes with the screenshots the "Build check" workflow publishes to the `ci-screens` branch, then merge.
 - **Fonts:** self-host Roboto Serif and Schibsted Grotesk (both open source). Load only the weights and styles in use. Use `font-display: swap`.
 - **Domain:** www.adamlittle.studio (set the canonical URL and sitemap to this domain).
 - **Contact email:** adam@adamlittle.studio (use wherever the designs show "[email]").
@@ -118,7 +118,7 @@ Lowercase, hyphenated, no trailing file extensions. Case study pages sit under t
 
 - Each case study's `slug` in the content model is the last part of its URL (for example `generative-design`).
 - A "Read the case study →" link on the Teaching page, or a "See the work →" link on the Design consulting page, goes to that case study's URL.
-- Add a permanent redirect (301) from `/ux-consulting` to `/design-consulting` in Cloudflare Pages (`_redirects` file), in case the old name was ever shared.
+- `/ux-consulting` forwards to `/design-consulting` (Astro `redirects` in `astro.config.mjs`; GitHub Pages can't send a true 301, so it's a forwarding page).
 - The sitemap lists every page above except the 404.
 
 ### Home
@@ -258,7 +258,7 @@ Never invent content. Use bracketed placeholders like `[Caption]` where content 
 
 ## Suggested build order
 
-1. Scaffold Astro, connect GitHub and Cloudflare Pages, and confirm a preview deploy.
+1. Scaffold Astro, connect GitHub Pages, and confirm a deploy.
 2. Tokens, fonts, and base styles.
 3. Global elements: header, mobile menu, footer, end bar.
 4. Components, checking each against Figma at desktop and mobile widths.
