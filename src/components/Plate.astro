@@ -1,0 +1,13 @@
+---
+import Photo from './Photo.astro';
+import FigCaption from './FigCaption.astro';
+interface Props { photos?: number; orientation?: 'landscape' | 'portrait'; number?: string; caption?: string | null; credit?: string | null; images?: any[] }
+const { photos = 1, orientation = 'landscape', number, caption, credit, images = [] } = Astro.props;
+const n = Math.min(3, Math.max(1, photos));
+---
+<figure class={`plate plate-${n}`}>
+  <div class="plate-photos">
+    {Array.from({ length: n }).map((_, i) => <Photo image={images[i]} shape={orientation} />)}
+  </div>
+  <FigCaption number={number} caption={caption} credit={credit} />
+</figure>

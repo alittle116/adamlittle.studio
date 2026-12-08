@@ -1,0 +1,269 @@
+# Adam Little website: build brief
+
+This file is the starting context for building Adam Little's personal website with Claude Code. Save it as `CLAUDE.md` in the root of the repository so it loads automatically in every session.
+
+The design is finished in Figma. Your job is to turn it into a fast, accessible, easy-to-maintain static site. When this brief and the Figma file disagree, follow Figma for visual details and this brief for structure, behavior, and content rules. When something is unclear, ask Adam instead of guessing.
+
+## Sources of truth
+
+- **Figma file:** "Adam Little — Website" (file key `dST7SeFEIuAIr7KO9EdSDH`), https://www.figma.com/design/dST7SeFEIuAIr7KO9EdSDH
+  - **Website** page: desktop frames for Home, About, Teaching and workshops, Design consulting, Case study template, and Case study / Generative Design, plus all desktop components.
+  - **Mobile** page: 390px frames for Home, About, Teaching and workshops, Design consulting, Case study template, and Menu (open), plus mobile components (prefixed `M/`).
+  - **Wordmark exploration** page: historical typeface studies. Ignore for the build.
+- **Brand skill:** `adam-little-brand` (voice, values, visual rules). Load it before writing or editing any copy.
+- **Figma variables and text styles** are the design tokens. Read them from the file rather than retyping values where possible.
+
+## Stack
+
+- **Framework:** Astro, static output only (no SSR).
+- **Content:** Astro content collections (Markdown or YAML files with schemas). Adam should be able to update content by editing small text files or by asking Claude Code in plain language.
+- **Styling:** plain CSS with custom properties generated from the tokens below. No CSS framework. Keep JavaScript to the minimum the interactions need.
+- **Hosting:** GitHub Pages, published by the "Publish to GitHub Pages" workflow (`.github/workflows/deploy.yml`) on every push to `main`. Until the domain is connected, the site lives at https://alittle116.github.io/adamlittle.studio/ (the workflow sets `BASE_PATH`, every internal link goes through `url()` in `src/lib/url.ts`, and pages carry `noindex`). To launch: set the custom domain in Settings → Pages, then delete the `BASE_PATH` line from `deploy.yml`. There are no preview URLs: review changes with the screenshots the "Build check" workflow publishes to the `ci-screens` branch, then merge.
+- **Fonts:** self-host Roboto Serif and Schibsted Grotesk (both open source). Load only the weights and styles in use. Use `font-display: swap`.
+- **Domain:** www.adamlittle.studio (set the canonical URL and sitemap to this domain).
+- **Contact email:** adam@adamlittle.studio (use wherever the designs show "[email]").
+- **Cost:** no paid services. Do not add analytics, trackers, or third-party embeds without asking.
+
+## Design tokens
+
+### Color
+
+| Token | Hex | Role |
+|---|---|---|
+| `--cobalt` | #0060FF | Links, figure and section numbers, rules on notes, buttons, current nav state |
+| `--cobalt-deep` | #0047C2 | Text on cobalt tint (rare) |
+| `--cobalt-tint` | #E0ECFF | Rare secondary surface |
+| `--ink` | #141414 | Body text and headings |
+| `--gray` | #5C5F66 | Labels, captions, credits |
+| `--rule` | #DADDE3 | Hairlines, dividers, image placeholders |
+| `--paper` | #FFFFFF | Page background (always pure white) |
+| `--chartreuse` | #E1FF72 | Header band, page end bar, one module per page |
+
+Rules: chartreuse is only a surface, never text on white. Text on chartreuse is ink or cobalt. Cobalt on chartreuse is close to the AA minimum (about 4.6:1), so use it there only for large text such as the current nav item, and check small cobalt links inside chartreuse modules; if they fall short in testing, set them in ink with an underline. Build a light theme only; dark mode is out of scope for now.
+
+### Typography
+
+Roboto Serif (serif) is the reading voice. Schibsted Grotesk (sans) is the functional voice and the wordmark. Titles and headings use Roboto Serif Medium, a slightly heavier weight, so they feel modern rather than literary.
+
+Desktop (size / line height):
+
+| Style | Font | Size |
+|---|---|---|
+| Display (home statement) | Roboto Serif Medium | 44 / 54 |
+| H1 (page title) | Roboto Serif Medium | 36 / 44 |
+| H2 | Roboto Serif Medium | 26 / 34 |
+| H3 | Roboto Serif Medium | 20 / 28 |
+| Lead (homepage intro paragraphs, case study page summary) | Roboto Serif Regular | 26 / 36 |
+| Section number | Roboto Serif Medium, cobalt | 20 / 28 |
+| Guiding question (case study list) | Roboto Serif Italic, ink | 20 / 28 |
+| Question (case study page headline) | Roboto Serif Medium Italic, ink | 44 / 52 |
+| Figure number | Roboto Serif Regular, cobalt | 15 / 20 |
+| Margin note | Roboto Serif Italic, gray | 16 / 23 |
+| Margin quote | Roboto Serif Regular, ink | 18 / 26 |
+| Body | Schibsted Grotesk Regular | 17 / 28 |
+| Label | Schibsted Grotesk Medium | 13 / 20 |
+| Caption and credit | Schibsted Grotesk Regular, gray | 13 / 20 |
+| Nav | Schibsted Grotesk Regular | 15 / 24 |
+| Button and inline action links | Schibsted Grotesk Medium | 16 / 24 |
+| Wordmark | Schibsted Grotesk Bold, ink, -2% tracking | 22 |
+
+Mobile: Display 30/38, H1 30/36, H2 24/31, H3 20/27, Lead 20/29 (Regular), Body 17/27, Label 14/20, Margin note 17/25, Button 17/24, Question 28/36 (Medium Italic).
+
+### Layout
+
+- **Grid (desktop, 1440px):** 12 columns, 78px wide, 24px gutters, 120px side margins, so a 1200px container. Every element sits on this grid; the Figma frames have it as a layout grid (toggle with Ctrl+G). Build it as a CSS grid with `grid-template-columns: repeat(12, 1fr)` and a 24px gap inside a 1200px max-width container.
+  - Full-width elements (slideshows, 2- and 3-photo plates, chartreuse modules, header and footer content): columns 1–12 (1200px).
+  - Reading column: columns 1–7 (690px). Body text never runs wider.
+  - Margin column: columns 9–12 (384px) for margin notes and margin quotes, aligned to the top of the paragraph or case study they belong to. Column 8 stays empty.
+  - Homepage intro statement and paragraphs: columns 1–7, like all other text. About page figure strip: each photo is 4 columns wide (384px) with 24px gaps, starting at column 1, so three photos fill the grid and the rest run off the right edge. Homepage case study cards: 3 columns each. Homepage offering cards: 6 columns each.
+  - Case studies: the number sits in column 1 and the text in columns 2–8.
+  - Plates: a 1-photo plate spans columns 1–7 (690px); 2- and 3-photo plates span columns 1–12 (1200px). The border sits on the grid edge with 24px inner padding, so photos inside are slightly narrower than their column spans. Three-up lists (Working together, course categories, client groups): 3 columns each (282px), starting at column 2, inside chartreuse modules that pad their content by one column plus a gutter (102px) on each side.
+- **Vertical rhythm:** 8px baseline. Spacing values are multiples of 8. Be generous; whitespace is part of the brand.
+- **Grid (mobile, 390px):** 4 columns, 16px gutters, 20px side margins. Build fluid layouts between the two rather than designing a separate tablet layout; the margin column collapses into the flow below roughly 1000px.
+- Square corners everywhere except circular arrow buttons and the 3px radius on primary buttons. No shadows.
+
+## Global elements
+
+- **Header:** full-width chartreuse band. Left: "Adam Little" (ink wordmark, links home). No tagline. Right: nav links **Teaching & workshops**, **Design consulting**, **Lab**, **About**, **LinkedIn ↗**. Current page: cobalt text with a 2px cobalt underline, plus `aria-current="page"`. Hover (desktop): the label turns cobalt with no underline, so it stays distinct from the current page (Nav item variant State=Hover). LinkedIn ↗ links to https://www.linkedin.com/in/adamlittle116/ and opens in a new tab.
+- **Mobile header:** ink wordmark (no tagline) and a "Menu" button (text plus icon, at least 44 × 44px). The menu opens full screen (see Menu (open) frame): large nav rows in this order (Teaching & workshops, Design consulting, Lab, About, LinkedIn ↗), the current page labeled "Current page" in text, and a full-width "Schedule office hours" button to the Reclaim page. Implement as an accessible dialog: focus moves into it, Escape and the Close button close it, focus returns to the Menu button.
+- **Footer:** "Office hours" heading, the line "Have a project or a question? Don’t hesitate to reach out.", a cobalt "Schedule office hours" button linking to https://app.reclaim.ai/m/nonlocal (opens in a new tab), and "or email adam@adamlittle.studio" with the address as a cobalt `mailto:` link.
+- **Page end bar:** a 12px full-width chartreuse bar at the very bottom of every page.
+- **Link markers:** internal links end with "→", external links end with "↗" and open in a new tab with `rel="noopener"`, downloads end with "↓". Links are cobalt.
+- **Hover states (desktop only, `@media (hover: hover)`):** text CTAs (cobalt links such as "See the work →") gain a 1px cobalt underline, offset about 3px (Figma: Text link, State=Hover). Buttons change from cobalt to ink (Figma: Button, State=Hover). Nav items: see Header. Transitions 150ms or less, none under `prefers-reduced-motion`.
+
+## Pages
+
+### URLs
+
+Lowercase, hyphenated, no trailing file extensions. Case study pages sit under the practice they belong to, so the breadcrumb and back link match the address.
+
+| Page | URL |
+|---|---|
+| Home | `/` |
+| About | `/about` |
+| Teaching and workshops | `/teaching` |
+| Design consulting | `/design-consulting` |
+| Case study: Generative Design | `/teaching/generative-design` |
+| Case study: Video Prototyping | `/teaching/video-prototyping` |
+| Case study: Mobile money and financial inclusion | `/design-consulting/mobile-money` |
+| Case study: Civic design | `/design-consulting/civic-design` |
+| Case study: GRID Alternatives (One Stop Shop) | `/design-consulting/grid-alternatives` |
+| Case study: Renewable energy | `/design-consulting/renewable-energy` |
+| Future consulting case studies | `/design-consulting/<project-slug>` |
+| Lab | `/lab` |
+| Lab project: Garden planner | `/lab/garden-planner` |
+| Lab project: Cue My Picnic | `/lab/cue-my-picnic` |
+| CV | `/adam-little-cv.pdf` |
+| Not found | `/404` |
+
+- Each case study's `slug` in the content model is the last part of its URL (for example `generative-design`).
+- A "Read the case study →" link on the Teaching page, or a "See the work →" link on the Design consulting page, goes to that case study's URL.
+- `/ux-consulting` forwards to `/design-consulting` (Astro `redirects` in `astro.config.mjs`; GitHub Pages can't send a true 301, so it's a forwarding page).
+- The sitemap lists every page above except the 404.
+
+### Home
+1. Header.
+2. **Intro:** the opening statement in Display and one paragraph in the Lead style, columns 1–7. Columns 9–12 stay empty for now. Use the exact copy in Figma.
+3. **Featured case studies:** no section label. Four cards in a row, each 3 columns wide (282px): a 3:4 photo (282 × 376), then the case study's guiding question in Roboto Serif Italic 20/28 with its index number (01 to 04) in cobalt Roboto Serif Regular 20/28 to its left, like a figure number. Under the question, aligned with it, "Read the case study →" in cobalt. No project name or category line above the question (use the project name in the link's accessible name, for example "Read the Video Prototyping case study"). The whole card is one link to the case study page. Order: 01 Generative Design, 02 Civic design, 03 Video Prototyping, 04 Renewable energy. On mobile, the cards stack in one column. Data: `featured: true` and `order` on each case study page.
+On mobile: the four cards stack in one column, full width with a 4:3 photo, 40px apart, number above the question as on desktop.
+4. **Offerings:** two chartreuse cards side by side (6 columns each, 588px, equal height, 40px padding): the practice name in H2 (no number), a one-sentence description, and a cobalt Button ("Browse teaching and workshops →" to `/teaching`, "Browse design consulting →" to `/design-consulting`). Buttons sit at the bottom of each card. On mobile, the cards stack.
+5. Footer and end bar.
+No Currently box; the homepage has no content that needs updating each term. The photo strip moved to the About page.
+
+### About
+1. **Figure strip:** directly under the header, a full-width row of photos, each cropped to 4:3 (384 × 288) and top-aligned. It starts at column 1 and runs off the right edge of the page (break it out of the content column). The photos are every image from across the case study pages, pulled automatically at build time, and shown in a new random order on each page load. Each caption shows a cobalt figure number (01, 02… in display order) and the project name as a link to that case study (for example "Video Prototyping"). Each photo keeps the alt text from its case study entry. It moves on its own; see behaviors.
+2. **Title** (H1, currently "Independent UX research, design and workshop facilitation.") and the bio paragraphs.
+3. **Margin notes** beside three of the bio paragraphs (see Figma for which).
+4. **"Download CV (PDF) ↓"** link after the bio, pointing to a PDF in the repo.
+5. **Working together:** chartreuse module with heading, intro line, three kinds of work in columns (title plus description, no numbers), and a closing line with links to office hours and email.
+6. Footer and end bar.
+
+### Teaching and workshops
+1. Title and intro paragraph.
+2. **Case studies** (five, in order): 01 Generative Design, 02 Video Prototyping, 03 Translational Research, 04 Equity-Centered Design, 05 Colorado Education Initiative. Simplified format (see components).
+3. **Margin quote** beside Translational Research (Prize Thomas Matthew, MDes student, Translational Research).
+4. Generative Design shows a "Read the case study →" link to its case study page.
+5. **Other courses and workshops:** chartreuse module with three category columns (Higher education, Professional development, Team workshops), each listing courses with title, institution, and location.
+6. Footer and end bar.
+
+### Design consulting
+1. Title and intro paragraph.
+2. **Case studies** (six, in order): 01 Civic design, 02 Renewable energy, 03 Mobile money and financial inclusion, 04 ClearSpend, 05 Open Supply Hub, 06 GRID Alternatives. Same simplified format. Entries with a page show "See the work →" (not "Read the case study →"), since several are themes rather than single projects. The d.light entry is hidden in Figma and is not built (its story now lives in Renewable energy).
+3. **Clients and collaborators:** chartreuse module of typeset client names in labeled groups (no logos).
+4. Footer and end bar.
+
+### Lab
+A page for self-initiated projects, mostly small AI tools. Same top as other pages: H1 "Lab" and a Lead paragraph (use the copy in Figma). Then project cards in a two-column grid (6 columns each): a 3:2 photo, the project's guiding question in Roboto Serif Italic 20/28 with a cobalt index number to its left, and a link ("Read about the garden planner →"). Each card links to its project page. On mobile the cards stack in one column, 40px apart (see the Mobile page's Lab frame). Lab project pages use the case study template, with the back link "← Lab", the label "Lab · Personal project · Built with … · year", and a chartreuse "Built with" box in place of "Team and roles". Data: a `labProjects` collection with the same fields as case study pages.
+
+### Case study pages (template)
+Built from the Case study template frame; Generative Design is the first real example.
+1. Back link (for example "← Teaching and workshops" or "← Design consulting").
+2. Course label, guiding question, summary. The guiding question is the headline (Question style); the course or project name, code or year, and institution or client sit above it as a small gray label (Label style), separated by middle dots; the summary follows in Lead. Spacing 24px between the three. Markup: put the course label in the `<h1>` (styled small) and the question in a `<p>` styled large, so the page's main heading still names the course for search and screen readers. The page `<title>` uses the course name too.
+3. Large slideshow.
+4. Body sections with H2 and H3 headings, paragraphs, plates (1, 2, or 3 photos), and optional closing sections such as an Outcomes bullet list. Optional **Further reading** module at the very end: a full-width chartreuse module (padding 56px top and bottom, 102px sides) with an H2 heading and a two-column list of numbered citations. Each entry has a 1px ink rule above it, a small ink number (01, 02), the title and subtitle in Roboto Serif Italic 20/28, and the authors in Schibsted Regular 15/22. Ink only, no cobalt (small cobalt text on chartreuse fails contrast). Each entry links to the publisher's site: make the whole entry one link (a single `<a>` wrapping title, subtitle, and authors) so the click target is large, with `target="_blank"` and `rel="noopener"`. Visually only the title is underlined (ink, 1px, offset about 3px), followed by a non-underlined ↗ to signal an external site; include "(opens publisher site)" as visually hidden text. Hover: thicken the underline to 2px. Focus: a visible ink outline around the whole entry. Data: `furtherReading` list of title, subtitle, authors, URL.
+5. Footer and end bar.
+
+**Mobile (390px frames, 20px side margins):** 20px between blocks; 32px extra before each H2 after the first, 12px extra before an H3 that follows other content, 40px extra before the closing module. Margin notes and margin stats sit directly under the paragraph they belong to, indented 20px. Block quotes drop to 18/28. Team and roles and Built with stack their entries in one column. See the Mobile page's Case study template.
+
+**Vertical rhythm in case study and Lab bodies:** 24px between all blocks (paragraphs, lists, plates, quotes, stats). On top of that: 40px extra before each H2 after the first (88px total), 16px extra before an H3 that follows other content (64px total; an H3 directly under an H2 gets only the 24px), and 48px extra before the closing module (Further reading, Team and roles, Built with). In code this is margin-top on the heading or module, not spacer elements.
+
+Case study pages are generated from content files, so a new one is a new file, not new code.
+
+## Components (Figma name → purpose)
+
+- **Site header / M/Header, Nav item (Default, Current, Hover):** header and nav states.
+- **Case study / M/Case study:** number, title, guiding question, description, and media. Toggles: "Show details" (adds Context, Role, Outcome labels and rows; currently off everywhere), "Show engagement" (off), "Show link" (the "Read the case study →" link). Images always come first, above the text.
+- **Case study media / M/Case study media:** variants Single and Carousel. Caption row: figure number, caption, and an optional right-aligned credit ("Project by [Student name]"); on mobile the credit drops to its own right-aligned line.
+- **Plate / M/Plate:** one figure in a white mount with a 1px rule border, 24px padding, and 24px gaps between photos. Variants: Photos (1, 2, 3) and Orientation (Landscape 3:2, Portrait 3:4). One caption row for the whole plate, even with several photos: figure number, caption, and an optional right-aligned credit (properties Figure number, Caption, Credit, Show credit). One photo: 690px wide (columns 1–7). Two or three photos: 1200px wide (columns 1–12). Replaces the old Inline image and Contact sheet components. M/Plate (350px wide) has the same variants and properties, with 12px padding and 12px gaps; photos stack vertically inside one mount, and the credit drops to its own right-aligned line under the caption.
+- **Figure / M/Figure:** About page strip figures.
+- **Margin note / M/Margin note:** short Roboto Serif italic aside in gray with a 24px cobalt rule above. On mobile, placed below its paragraph, indented.
+- **Block quote:** for quoting a brief or source inside the reading column (columns 1–7). Roboto Serif Italic 20/30, ink, with a 2px cobalt rule on the left and 24px left padding. Use `<blockquote>`. An optional citation line (source and date) sits under the quote in the Label style, gray, inside a `<cite>` or `<figcaption>`. Different from margin notes (Adam's asides, in the margin) and margin quotes (other people's words, in the margin).
+- **Margin stat:** a statistic set in the margin like a margin note: 24px cobalt rule, the number in Roboto Serif Regular 32/40 ink, a short description in the margin note style (Roboto Serif italic, gray), and a source line in Schibsted Regular 13/20 gray. Stack several with 32px between them. Used on the Mobile money case study beside "Mobile money changed that…" in place of the old full-width stats row. On mobile, place them below that paragraph, indented like margin notes.
+- **Margin quote / M/Quote:** someone else's words in quotation marks, ink, with name and role beneath. Must look clearly different from margin notes.
+- **Course item, Client group:** list entries inside the chartreuse modules.
+- **Button / M/Button:** primary cobalt button. Variants State=Default (cobalt) and State=Hover (ink).
+- **Text link:** cobalt text CTA. Variants State=Default and State=Hover (underlined).
+- **Site footer / M/Footer, Page end bar:** global footer.
+
+## The figure system (apply everywhere)
+
+Every photo is a figure.
+- Caption: cobalt figure number, then a short gray caption. Optional credit, right-aligned.
+- Numbering: 01, 02, 03 on standalone pages. Inside numbered case studies on the Teaching and Design consulting pages, use section.figure (1.1, 2.1). On case study pages, number sequentially through the page.
+- Two presentations only: a **plate** (white mount, hairline border) for standalone images, and a **bare figure** (no border) for sequences (slideshows, the About page strip). A plate can hold 1 to 3 photos that share one figure number and one caption.
+- Natural color, square corners, no filters or shadows.
+- Every image needs real alt text in its content entry. Captions do not replace alt text.
+
+## Behaviors
+
+- **About page figure strip:** a slow, continuous marquee.
+  - On load, shuffle the photos (random order every page load) and duplicate the set so the row loops seamlessly with no visible jump at the end.
+  - It drifts slowly on its own, left to right, at roughly 20–30px per second. Use `requestAnimationFrame` and `transform: translateX()`, not scroll position.
+  - Cursor control (pointer devices): divide the strip into thirds. Cursor in the middle third pauses it. Cursor in the right third moves the row toward the right side faster; cursor in the left third reverses it toward the left. Speed scales with how close the cursor is to the edge, up to about 4× the base speed, and eases in and out (no sudden jumps). Moving the cursor off the strip returns it to the slow default.
+  - Caption links stay clickable; hovering a caption pauses the strip so it is easy to click.
+  - Touch: no hover zones. Keep the slow drift, and let a swipe nudge the row in either direction.
+  - Keyboard: the strip is focusable (`tabindex="0"`, accessible name "Selected photos"); focus pauses it, and left and right arrow keys move it. Include a visible pause/play button for WCAG 2.2.2 (moving content longer than 5 seconds must be pausable); a small icon button at the end of the row is enough.
+  - `prefers-reduced-motion`: no automatic movement. Fall back to a static, horizontally scrollable row with CSS scroll snap.
+  - Without JavaScript: the same static scrollable row, in source order.
+- **Slideshows:** horizontal scroll with CSS scroll snap so touch swiping works natively; previous and next buttons (at least 44 × 44px on mobile) scroll one slide. The caption, figure number, and credit update for the current slide. Announce the change politely to screen readers. Keyboard: arrow buttons are focusable; the track can be scrolled with the keyboard.
+- **Plate:** CSS grid of 1 to 3 equal columns inside the mount on desktop; photos stack on mobile.
+- **Mobile menu:** see header.
+- **Links and buttons:** visible focus states (cobalt outline). Hover states are subtle.
+
+## Content model (Astro content collections)
+
+Propose exact schemas, but plan for roughly:
+- `caseStudies`: practice (teaching or consulting), order, number, title, guidingQuestion, description, media (type, figures with src, alt, caption, credit), optional quote, optional caseStudyPage slug.
+- `caseStudyPages`: slug, back link, title, guidingQuestion, summary, slideshow figures, body sections (Markdown with a Plate component taking 1 to 3 images, orientation, figure number, caption, and credit).
+- `courses`: category (Higher education, Professional development, Team workshops), title, institution, location, order.
+- `clients`: group, names.
+- `homeFigures` is no longer needed: the About strip is built from all case study figures (src, alt, case study title and URL).
+- `notes` and `quotes`: text, attribution, placement.
+- `site` settings: email, scheduling URL, LinkedIn URL, CV file path.
+
+Never invent content. Use bracketed placeholders like `[Caption]` where content is missing, and keep a list of them.
+
+## Accessibility (target WCAG 2.2 AA)
+
+- Semantic HTML: one H1 per page, headings in order, real lists (the Generative Design outcomes are a bulleted list), `nav`, `main`, and `footer` landmarks, a skip link, and `lang="en"`.
+- All tap targets at least 44 × 44px on mobile.
+- Color is never the only signal (the current page is also marked in text and with `aria-current`).
+- Respect `prefers-reduced-motion` everywhere.
+- The site must work fully without JavaScript, except that slideshows and the menu may degrade to simpler but usable versions.
+
+## SEO and sharing
+
+- Unique title and meta description per page.
+- Open Graph and Twitter tags with a designed preview image (ask Adam for or propose one in the brand style).
+- `sitemap.xml`, `robots.txt`, a favicon (ask Adam), and canonical URLs on https://www.adamlittle.studio.
+- A friendly 404 page.
+
+## Editorial rules (from the brand skill)
+
+- Plain language. No buzzwords (including "impactful" and "research-driven innovation"), no marketing tone.
+- **Never use em dashes** in site copy.
+- First person ("I") for Adam's work; "we" for beliefs about design in margin notes.
+- Sentence case for headings and labels.
+- Studio So That is not referenced on this site.
+- Do not rewrite Adam's approved copy. Copy text exactly from Figma unless he asks for changes.
+
+## Known open items
+
+- Placeholder content still to write: covid19.ca.gov and GRID Alternatives descriptions, the GRID Alternatives guiding question, most image captions and credits, all real photos and alt text.
+- CV PDF and favicon. (Domain, email, scheduling link, and LinkedIn URL are settled.)
+- The About page closing line in "Working together" still says "Book office hours"; it should say "Schedule office hours" to match the button.
+- Generative Design is described as an 8-week course on the Teaching page and a seven-week course on its case study page. Confirm which is correct.
+- Confirm Adam's role wording on Nonlocal projects (Open Supply Hub, ClearSpend).
+- Parked ideas, not for the first build: working principles section, a "now" page, the generative pattern system, the 404 and footer wit ideas, and a print stylesheet.
+
+## Suggested build order
+
+1. Scaffold Astro, connect GitHub Pages, and confirm a deploy.
+2. Tokens, fonts, and base styles.
+3. Global elements: header, mobile menu, footer, end bar.
+4. Components, checking each against Figma at desktop and mobile widths.
+5. Content collections and schemas, then move the Figma copy into content files.
+6. Pages: Home, About, Teaching, Design consulting, then the Generative Design case study page.
+7. Behaviors: figure strip, slideshows, plates.
+8. Accessibility pass, SEO and sharing, 404.
+9. Review with Adam on desktop and phone using the preview URL, then connect the domain.

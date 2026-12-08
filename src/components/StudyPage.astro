@@ -1,0 +1,26 @@
+---
+import { url } from '../lib/url';
+// Shared template for case study and Lab project pages.
+import Base from '../layouts/Base.astro';
+import Slideshow from './Slideshow.astro';
+import Blocks from './Blocks.astro';
+import { plain } from '../lib/md';
+interface Props { entry: any; current: 'teaching' | 'consulting' | 'lab' }
+const { entry, current } = Astro.props;
+const d = entry.data;
+const hero = d.hero || {};
+---
+<Base title={d.title} description={d.description || plain(d.summary)} current={current}>
+  <div class="container">
+    <header class="page-head">
+      <a class="back-link" href={url(d.back.href)}>← {d.back.label}</a>
+      <div class="reading">
+        <h1 class="label">{d.label}</h1>
+        <p class="question">{d.question}</p>
+        <p class="lead">{plain(d.summary)}</p>
+      </div>
+    </header>
+    <Slideshow number={hero.number} caption={hero.caption} credit={hero.credit} images={hero.images} shape="wide" label={`${d.title} photos`} eager />
+    <Blocks blocks={d.blocks} />
+  </div>
+</Base>

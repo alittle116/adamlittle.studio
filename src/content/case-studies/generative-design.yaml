@@ -1,0 +1,108 @@
+# Content for /teaching/generative-design. Edit text here; layout comes from the site templates.
+title: Generative Design
+practice: teaching
+order: 0
+back:
+  label: Teaching and workshops
+  href: /teaching
+label: 'Design Aesthetics 3: Generative Design · CODE 2012 · DAAP'
+question: What changes when designers use code to design systems instead of outputs?
+summary: 'A seven-week studio course at DAAP that introduces second-year communication design students to generative design: designing the systems and rules that produce visual work, rather than the work itself. Students make the systems with code in p5.js.'
+hero:
+  type: carousel
+  number: '01'
+  caption: This system generates graphics based on the number of Spotify followers of bands performing each day of the festival.
+  credit: Project by Monica Beboo
+  images: []
+blocks:
+- type: h2
+  text: 'The final project: Dynamic campaign branding'
+- type: p
+  text: Each student chose an existing event, institution, or cause, such as a music festival, a film series, or a social campaign, and designed a generative system that produces visuals for a series of posters. Every poster had to be unique but instantly recognizable as part of the same campaign.
+- type: p
+  text: The systems also had to use at least one real input, like event dates or performer names, or respond to user interaction. The result is less a set of posters than a tool for making them, one that could keep producing new work for as long as the campaign runs.
+- type: h2
+  text: 'How we got there: Analog and digital explorations'
+- type: p
+  text: 'The course was built around four core concepts: randomness, repetition and pattern, interactivity, and working with data. Before students wrote any code, we started with analog algorithms.'
+- type: h3
+  text: Procedural drawings
+- type: plate
+  photos: 3
+  orientation: portrait
+  number: '05'
+  caption: A generative system where hand-drawn bookmarks are designed with a “cootie catcher.”
+  credit: Elle Bryant, Megan Daniels, Sophia Karras (DAAP 2026)
+  images: []
+- type: p
+  text: 'Working in small teams, students wrote a set of instructions that directs other people to make a drawing. The instructions were the design artifact; the drawings were the output. Teams tested and debugged their instructions in class, handed them to people outside the classroom, and brought the results back for critique: where the system worked, where it surprised them, and where it broke down.'
+- type: h3
+  text: 'Concept 1: Randomness'
+- type: plate
+  photos: 1
+  orientation: landscape
+  number: '06'
+  caption: Random sketch generator · [Student]
+  credit: null
+  images: []
+- type: p
+  text: Students built a sketch that generates a new composition with every mouse click, using variables and the random() function. The challenge was to make the range of possible outcomes feel designed rather than arbitrary.
+- type: h3
+  text: 'Concept 2: Repetition and pattern'
+- type: plate
+  photos: 1
+  orientation: landscape
+  number: '07'
+  caption: Loop drawing · [Student]
+  credit: null
+  images: []
+- type: p
+  text: Each sketch was built from a single, simple element. All of the complexity had to come from how that element repeats, using loops.
+- type: h3
+  text: 'Concept 3: User input'
+- type: plate
+  photos: 1
+  orientation: landscape
+  number: 08
+  caption: Interactive drawing machine · [Student]
+  credit: null
+  images: []
+- type: p
+  text: Students made interactive drawing machines that respond to other people’s mouse or keyboard input. Every drawing a visitor makes is different, but they all share the same visual personality.
+- type: h3
+  text: 'Concept 4: Working with data'
+- type: slideshow
+  number: 09
+  caption: More posters from the final project · [Student], [Event]
+  credit: Project by [Student name]
+  images: []
+- type: p
+  text: 'Working with data didn’t get its own exercise. Instead, it became the core of the final project: every poster system had to use at least one real input, such as event dates or performer names, so the data itself shapes what each poster looks like.'
+- type: h2
+  text: Outcomes
+- type: p
+  text: 'By the end of the course, students could:'
+- type: list
+  items:
+  - text: Articulate the difference between designing a system and designing an output, and apply that distinction to their own practice.
+  - text: Code functional p5.js sketches from scratch using core programming concepts including variables, conditional logic, loops, arrays, and mouse and keyboard input.
+  - text: Create visual designs using randomness, repetition, interactivity, and data.
+  - text: Present work in critique by describing the system, the decisions made, and the relationship between the process and the output.
+- type: furtherReading
+  heading: Further reading
+  items:
+  - title: 'The Generative Mind: A New Approach to Creative Thinking'
+    authors: Patrik Hübner
+    url: null
+  - title: Getting Started with p5.js
+    authors: Lauren McCarthy, Casey Reas, and Ben Fry
+    url: null
+  - title: 'Dynamic Identities: How to Create a Living Brand'
+    authors: Irene van Nes
+    url: null
+  - title: 'Code as Creative Medium: A Handbook for Computational Art and Design'
+    authors: Golan Levin and Tega Brain
+    url: null
+  - title: The Conditional Design Workbook
+    authors: Studio Moniker
+    url: null

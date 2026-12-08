@@ -1,0 +1,116 @@
+# Content for /design-consulting/civic-design. Edit text here; layout comes from the site templates.
+title: Civic design
+practice: design-consulting
+order: 0
+back:
+  label: Design consulting
+  href: /design-consulting
+label: Civic design · California, Maine, Colorado, and federal
+question: How can government earn people’s trust by delivering services that work?
+summary: Across four projects, I’ve worked with government and civic organizations to make public services more effective and easier to use.
+hero:
+  type: carousel
+  number: '01'
+  caption: '[Caption: covid19.ca.gov on a phone]'
+  credit: '[Credit]'
+  images: []
+blocks:
+- type: h2
+  text: Why civic design
+- type: p
+  text: I believe some of our biggest challenges can only be met by government. But it often lacks the support it needs to do that work, and a big part of the reason is that many people don’t trust it.
+  aside:
+  - type: note
+    text: Trust follows value. Value follows services that work.
+- type: p
+  text: Trust has to be earned. To restore it, government has to deliver real value in people’s lives. And to deliver value, government needs to design and build better, more effective services. That’s where design comes in.
+- type: h2
+  text: Four projects, one goal
+- type: p
+  text: 'Each of these projects tackled a different part of the same problem: making government services that people can find, understand, and trust.'
+- type: h3
+  text: 'Meeting everyone’s needs: covid19.ca.gov'
+- type: plate
+  photos: 2
+  orientation: landscape
+  number: '02'
+  caption: covid19.ca.gov · California Office of Digital Innovation
+  credit: '[Credit]'
+  images: []
+- type: p
+  text: 'At the California Office of Digital Innovation (ODI), I was a design lead on covid19.ca.gov, the state’s official COVID-19 website. With guidance changing every week, the site had to work for every Californian, on any device. These are two examples of principles shaped the work:'
+- type: list
+  items:
+  - lead: Performance is an equity issue.
+    text: Fast pages are better for everyone, but for us, speed was about reaching all Californians. Many people got their phones through Lifeline, a program that makes smartphones affordable, but those phones are much slower than the latest iPhone. Waiting over a minute for a page to respond is a real barrier, so we made sure all content and features worked without JavaScript.
+  - lead: Plain language.
+    text: Led by our content designers, we avoided government jargon and the complex language common early in the pandemic. We scored every page, and a top score meant a 6th-grade reading level or lower (ages 11 to 12). That level is clear to everyone, including people with disabilities or limited English. It takes less effort to read when people are already overwhelmed. And machine translation into other languages is more accurate.
+  aside:
+  - type: note
+    text: Design for the slowest phone, not the newest one.
+- type: plate
+  photos: 1
+  orientation: landscape
+  number: '03'
+  caption: The “What’s Open” search tool · covid19.ca.gov
+  credit: '[Credit]'
+  images: []
+- type: p
+  text: I worked directly on the “What’s Open” search tool. COVID-19 brought new guidance for everything from manufacturing to eating out at restaurants. It changed every week, was different from place to place, used a confusing color-coded system, and was only available as downloadable PDFs.
+- type: p
+  text: Based on feedback from Californians, we designed, tested, and iterated on a search tool where people could enter their zip code or an activity and see the latest guidance. It became one of the most popular features on the site.
+- type: h3
+  text: 'Scaling what worked: The California Design System'
+- type: p
+  text: 'As the COVID site became less of a priority, our team at ODI shifted to building the California Design System: a way to package the best practices we learned during COVID so any team in the state could use them.'
+- type: plate
+  photos: 2
+  orientation: landscape
+  number: '04'
+  caption: The page feedback component, and cannabis.ca.gov · California Design System
+  credit: '[Credit]'
+  images: []
+  aside:
+  - type: note
+    text: Write down what works, so the next team doesn’t start from scratch.
+- type: p
+  text: The design system included reusable components, starting with ones already tested on the COVID site. One example is the page feedback component, which makes it easy for visitors to say whether a page was helpful. During COVID, we reviewed hundreds of submissions a day, which gave us real-time feedback on how to improve the site.
+- type: p
+  text: cannabis.ca.gov, from the Department of Cannabis Control, was the first website to adopt the design system, around 2021. I consulted with the department as they brought it into their new website.
+- type: h3
+  text: 'Making democracy transparent: Campaign finance disclosure'
+- type: p
+  text: 'With MapLight, a nonpartisan nonprofit that builds technology to improve democracy, I’ve worked on modernizing campaign finance disclosure: how candidates and committees report where their money comes from and how they spend it, and how the public can see it.'
+- type: plate
+  photos: 2
+  orientation: landscape
+  number: '05'
+  caption: Campaign finance disclosure · MapLight
+  credit: '[Credit]'
+  images: []
+- type: p
+  text: First, I consulted on a bespoke disclosure system for California’s Secretary of State. Then I worked on MapLight’s proprietary disclosure platform, used by states including Maine and Colorado. Candidates, committees, and lobbyists use it to file their reports, with automatic reminders and compliance checks, and the public can search what they file.
+- type: h3
+  text: 'Building capacity: Prototyping for Service Design'
+- type: p
+  text: 'Better services also depend on the people inside government. The Lab at OPM hosted Summer Design School at Oakland City Hall: a week of workshops, studio time, and visits to innovation hubs for government employees who were new to human-centered design. With GRID Impact, I led the workshop Prototyping for Service Design.'
+- type: p
+  text: 'Services are mostly intangible experiences, which makes them hard to prototype. The workshop introduced service design and its vocabulary, then had participants practice two methods: service blueprinting, to map how a service works behind the scenes, and experience prototyping, to act out a service and test it with real users.'
+- type: plate
+  photos: 1
+  orientation: landscape
+  number: '06'
+  caption: Prototyping for Service Design · Summer Design School, Oakland City Hall
+  credit: 'Photo: [Name]'
+  images: []
+- type: team
+  heading: Teams and roles
+  items:
+  - title: covid19.ca.gov
+    text: Design lead, California Office of Digital Innovation (ODI).
+  - title: California Design System
+    text: Design lead, California Office of Digital Innovation (ODI).
+  - title: Campaign finance disclosure
+    text: Consultant with MapLight, first for the California Secretary of State, then on MapLight’s own platform.
+  - title: Summer Design School
+    text: 'Workshop lead with GRID Impact. Host: The Lab at OPM.'

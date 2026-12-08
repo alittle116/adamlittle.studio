@@ -1,0 +1,11 @@
+# Site-wide settings.
+name: Adam Little
+url: https://www.adamlittle.studio
+email: adam@adamlittle.studio
+scheduling: https://app.reclaim.ai/m/nonlocal
+linkedin: https://www.linkedin.com/in/adamlittle116/
+cv: /adam-little-cv.pdf
+footer:
+  heading: Office hours
+  text: Have a project or a question? Don’t hesitate to reach out.
+  button: Schedule office hours
