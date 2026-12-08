@@ -75,7 +75,7 @@ Mobile: Display 30/38, H1 30/36, H2 24/31, H3 20/27, Lead 20/29 (Regular), Body 
   - Full-width elements (slideshows, 2- and 3-photo plates, chartreuse modules, header and footer content): columns 1–12 (1200px).
   - Reading column: columns 1–7 (690px). Body text never runs wider.
   - Margin column: columns 9–12 (384px) for margin notes and margin quotes, aligned to the top of the paragraph or case study they belong to. Column 8 stays empty.
-  - Homepage intro statement and paragraphs: columns 1–7, like all other text. About page figure strip: each photo is 4 columns wide (384px) with 24px gaps, starting at column 1, so three photos fill the grid and the rest run off the right edge. Homepage case study cards: 3 columns each. Homepage offering cards: 6 columns each.
+  - Homepage intro statement and paragraphs: columns 1–7, like all other text. About page figure strip: one row height with 24px gaps, starting at column 1 and running off the right edge. Homepage case study cards: 3 columns each. Homepage offering cards: 6 columns each.
   - Case studies: the number sits in column 1 and the text in columns 2–8.
   - Plates: a 1-photo plate spans columns 1–7 (690px); 2- and 3-photo plates span columns 1–12 (1200px). The border sits on the grid edge with 24px inner padding, so photos inside are slightly narrower than their column spans. Three-up lists (Working together, course categories, client groups): 3 columns each (282px), starting at column 2, inside chartreuse modules that pad their content by one column plus a gutter (102px) on each side.
 - **Vertical rhythm:** 8px baseline. Spacing values are multiples of 8. Be generous; whitespace is part of the brand.
