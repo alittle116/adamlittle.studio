@@ -630,7 +630,7 @@ body.menu-open {
   max-width: 690px;
 }
 .blk p a:not(.cta),
-.blk li a {
+.blk ul:not(.module-list) li a {
   text-decoration: underline;
 }
 .blk ul {
