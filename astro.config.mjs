@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 // While the site lives at alittle116.github.io/adamlittle.studio, the publish workflow sets
 // BASE_PATH=/adamlittle.studio. Once www.adamlittle.studio is connected, remove BASE_PATH there.
 const base = process.env.BASE_PATH || '/';
+const prefix = base === '/' ? '' : base.replace(/\/$/, '');
 
 export default defineConfig({
   site: 'https://www.adamlittle.studio',
@@ -11,7 +12,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   // GitHub Pages can't send real redirects, so Astro writes a small page that forwards visitors.
   redirects: {
-    '/ux-consulting': '/design-consulting',
+    '/ux-consulting': `${prefix}/design-consulting`,
   },
   integrations: [
     sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/ux-consulting') }),
