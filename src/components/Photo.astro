@@ -1,12 +1,68 @@
 ---
+// One photo slot: a photo, a looping video, or a gray placeholder of the right shape.
 import { url } from '../lib/url';
-// One photo slot: the image if there is one, otherwise a gray placeholder of the right shape.
-interface Props { image?: { src?: string; alt?: string } | null; shape?: 'landscape' | 'portrait' | 'wide' | '4x3' | 'card'; eager?: boolean }
+interface Props {
+  image?: { src?: string; video?: string; poster?: string; alt?: string } | null;
+  shape?: 'landscape' | 'portrait' | 'wide' | '4x3' | 'card';
+  eager?: boolean;
+}
 const { image, shape = 'landscape', eager = false } = Astro.props;
 const ratio = { landscape: '3 / 2', portrait: '3 / 4', wide: '16 / 9', '4x3': '4 / 3', card: '3 / 4' }[shape];
 ---
-{image?.src ? (
+{image?.video ? (
+  <div class="vid" style={`aspect-ratio:${ratio}`}>
+    <video
+      class="fig-img"
+      src={url(image.video)}
+      poster={image.poster ? url(image.poster) : undefined}
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-label={image.alt || ''}
+      data-loop
+    ></video>
+    <button class="vid-toggle" type="button" aria-label="Pause video" data-loop-toggle hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="i-play" d="M4 2.5v11l9-5.5z" /></svg>
+    </button>
+  </div>
+) : image?.src ? (
   <img class="fig-img" src={url(image.src)} alt={image.alt || ''} style={`aspect-ratio:${ratio}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 ) : (
   <div class="ph" style={`aspect-ratio:${ratio}`} aria-hidden="true"></div>
 )}
+
+<script>
+  // Loops play only while on screen, never under reduced motion, and each has a pause button.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('video[data-loop]'));
+  const userPaused = new WeakSet<HTMLVideoElement>();
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting && !userPaused.has(v)) v.play().catch(() => {});
+        else v.pause();
+      }
+    }, { rootMargin: '100px' });
+    videos.forEach((v) => {
+      v.preload = 'metadata';
+      io.observe(v);
+      const btn = v.parentElement?.querySelector<HTMLButtonElement>('[data-loop-toggle]');
+      if (!btn) return;
+      btn.hidden = false;
+      const sync = () => {
+        const paused = v.paused;
+        btn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+        btn.classList.toggle('is-paused', paused);
+      };
+      v.addEventListener('play', sync);
+      v.addEventListener('pause', sync);
+      btn.addEventListener('click', () => {
+        if (v.paused) { userPaused.delete(v); v.play().catch(() => {}); }
+        else { userPaused.add(v); v.pause(); }
+      });
+      sync();
+    });
+  }
+</script>

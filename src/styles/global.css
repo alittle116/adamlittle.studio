@@ -1009,3 +1009,57 @@ blockquote.quote footer {
 .card:focus-visible {
   outline-offset: 6px;
 }
+
+/* Looping videos */
+
+.vid {
+  position: relative;
+  background: var(--rule);
+}
+.vid video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.vid-toggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(20, 20, 20, 0.6);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0.75;
+}
+.vid-toggle svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.vid-toggle .i-play,
+.vid-toggle.is-paused .i-pause {
+  display: none;
+}
+.vid-toggle.is-paused .i-play {
+  display: inline;
+}
+@media (hover: hover) {
+  .vid-toggle:hover {
+    opacity: 1;
+  }
+}
+@media (max-width: 999px) {
+  .vid-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+.fig-img {
+  height: auto;
+}

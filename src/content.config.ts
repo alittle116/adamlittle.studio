@@ -11,6 +11,7 @@ const page = z.object({
   question: z.string(),
   summary: z.string(),
   description: z.string().optional(),
+  cardImage: z.any().optional(),
   hero: z.any(),
   blocks: z.array(z.any()),
 });
