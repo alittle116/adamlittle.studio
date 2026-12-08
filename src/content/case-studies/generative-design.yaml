@@ -101,7 +101,15 @@ blocks:
   number: '09'
   caption: More posters from the final project · [Student], [Event]
   credit: Project by [Student name]
-  images: []
+  images:
+  - src: /images/generative-design/05a.jpg
+    alt: Three LA28 Summer Olympics posters for the USA, China, and Japan, each with a different burst of colored strokes.
+  - src: /images/generative-design/05b.jpg
+    alt: Three posters for the South Haven Blueberry Festival with different patterns of blue circles behind the title.
+  - src: /images/generative-design/05c.jpg
+    alt: Three Las Vegas Grand Prix posters on a concrete wall, each with a different set of colorful curving stripes, as a person walks past.
+  - src: /images/generative-design/05d.jpg
+    alt: Three Rocky Horror Show posters, each featuring a different cast member surrounded by a different scatter of shapes.
 - type: p
   text: 'Working with data didn’t get its own exercise. Instead, it became the core of the final project: every poster system had to use at least one real input, such as event dates or performer names, so the data itself shapes what each poster looks like.'
 - type: h2
