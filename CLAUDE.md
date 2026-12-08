@@ -141,8 +141,8 @@ No Currently box; the homepage has no content that needs updating each term. The
 ### Teaching and workshops
 1. Title and intro paragraph.
 2. **Case studies** (five, in order): 01 Generative Design, 02 Video Prototyping, 03 Translational Research, 04 Equity-Centered Design, 05 Colorado Education Initiative. Simplified format (see components).
-3. **Margin quote** beside Translational Research (Prize Thomas Matthew, MDes student, Translational Research).
-4. Generative Design and Video Prototyping show a "See the work →" link to their case study pages. The Generative Design entry uses the same slides as its case study header (`media.fromPage`).
+3. Every entry has one photo (Single media). Generative Design shows only its header's first photo (01A).
+4. Generative Design and Video Prototyping show a "See the work →" link to their case study pages.
 5. **Other courses and workshops:** chartreuse module with three category columns (Higher education, Professional development, Team workshops), each listing courses with title, institution, and location.
 6. Footer and end bar.
 

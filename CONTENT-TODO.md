@@ -26,7 +26,7 @@ Pulled from the Figma file on 2026-12-08. Everything in brackets on a live page 
 - Student names and event for credited work ([Student], [Student] [Event], [Student name]).
 
 ## Captions and credits (needed when photos go in)
-- Teaching: Asheville United Way workshop series; Colorado statewide convening; one more placeholder caption.
+- Teaching: captions for the Translational Research, Equity-Centered Design, and Colorado Education Initiative photos.
 - Design consulting: covid19.ca.gov and the California Design System; Tanzania or Kenya field research; mobile money field research; ClearSpend screens; Open Supply Hub on mobile; one more placeholder caption.
 - Civic design: covid19.ca.gov on a phone; credits.
 - GRID Alternatives: the One Stop Shop website; credits.
