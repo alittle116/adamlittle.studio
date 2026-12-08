@@ -36,6 +36,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     padding-left: max(var(--side), calc((100% - var(--container)) / 2));
+    scroll-padding-left: max(var(--side), calc((100% - var(--container)) / 2));
   }
   .strip-viewport::-webkit-scrollbar {
     display: none;

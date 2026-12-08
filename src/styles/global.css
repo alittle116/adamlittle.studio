@@ -406,6 +406,14 @@ body.menu-open {
   margin: 16px 0 0;
   color: var(--gray);
 }
+.site-footer .email a {
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .site-footer .email a:hover {
+    text-decoration: underline;
+  }
+}
 .end-bar {
   height: 12px;
   background: var(--chartreuse);
@@ -621,7 +629,7 @@ body.menu-open {
 .blk-plate-1 .blk-main {
   max-width: 690px;
 }
-.blk p a,
+.blk p a:not(.cta),
 .blk li a {
   text-decoration: underline;
 }
@@ -735,6 +743,9 @@ blockquote.quote p {
   font-style: italic;
   font-size: 20px;
   line-height: 30px;
+}
+blockquote.quote cite {
+  font-style: normal;
 }
 blockquote.quote footer {
   margin-top: 12px;
