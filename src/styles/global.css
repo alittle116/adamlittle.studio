@@ -742,6 +742,10 @@ body.menu-open {
   }
 }
 
+.margin-quote,
+.margin-quote blockquote {
+  margin: 0;
+}
 .margin-quote p {
   font-family: var(--serif);
   font-size: 18px;

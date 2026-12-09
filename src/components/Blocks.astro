@@ -125,6 +125,11 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
                 <p class="txt">{a.text}</p>
                 {a.source && <p class="src">{a.source}</p>}
               </div>
+            ) : a.type === 'quote' ? (
+              <figure class="margin-quote">
+                <blockquote><p>“{a.text}”</p></blockquote>
+                <figcaption class="who"><strong>{a.name}</strong>{a.role}</figcaption>
+              </figure>
             ) : (
               <div class="note"><p>{a.text}</p></div>
             )
