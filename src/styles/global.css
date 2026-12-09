@@ -853,6 +853,12 @@ blockquote.quote footer {
 .module-list a:focus-visible {
   outline-color: var(--ink);
 }
+/* Links inside a description on chartreuse: ink with an underline (small cobalt fails contrast there). */
+.module-list .d a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 @media (max-width: 999px) {
   .module {
     padding: 32px 20px;
