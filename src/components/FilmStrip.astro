@@ -172,13 +172,13 @@ const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
       };
       requestAnimationFrame(frame);
 
-      // Cursor control: left third speeds the row to the left, middle third pauses, right third moves it to the right.
+      // Cursor control: left third moves the row to the right (revealing photos to the left), middle third pauses, right third speeds it to the left.
       viewport.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
         const r = viewport.getBoundingClientRect();
         const rel = (e.clientX - r.left) / r.width;
-        if (rel < 1 / 3) target = -Math.abs(BASE) * (1 + 3 * ((1 / 3 - rel) * 3));
-        else if (rel > 2 / 3) target = Math.abs(BASE) * (1 + 3 * ((rel - 2 / 3) * 3));
+        if (rel < 1 / 3) target = Math.abs(BASE) * (1 + 3 * ((1 / 3 - rel) * 3));
+        else if (rel > 2 / 3) target = -Math.abs(BASE) * (1 + 3 * ((rel - 2 / 3) * 3));
         else target = 0;
       });
       viewport.addEventListener('pointerleave', () => { target = BASE; });
