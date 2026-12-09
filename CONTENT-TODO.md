@@ -27,7 +27,7 @@ Pulled from the Figma file on 2026-12-08. Everything in brackets on a live page 
 
 ## Captions and credits (needed when photos go in)
 - Design consulting: covid19.ca.gov and the California Design System; Tanzania or Kenya field research; ClearSpend screens; Open Supply Hub on mobile; one more placeholder caption.
-- Civic design: photos for figures 1–3 (header slider, covid19.ca.gov, What’s Open); credits for figures 4 and 6.
+- Civic design: photos for figures 1–3 (header slider, covid19.ca.gov, What’s Open) and figure 5 (One Stop Shop); credits for figures 4 and 7.
 - GRID Alternatives: the One Stop Shop website; credits.
 - Renewable energy: hero, Tanzania field research, insight cards and agent app, Kenya prototype testing, d.light app screens; photo credits.
 - Garden planner: hero caption and credit; figure 02 caption.

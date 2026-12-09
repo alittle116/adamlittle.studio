@@ -24,7 +24,7 @@ blocks:
 - type: p
   text: Trust has to be earned. To restore it, government has to deliver real value in people’s lives. And to deliver value, government needs to design and build better, more effective services. That’s where design comes in.
 - type: h2
-  text: Four projects, one goal
+  text: Five projects, one goal
 - type: p
   text: 'Each of these projects tackled a different part of the same problem: making government services that people can find, understand, and trust.'
 - type: h3
@@ -77,6 +77,23 @@ blocks:
 - type: p
   text: cannabis.ca.gov, from the Department of Cannabis Control, was the first website to adopt the design system, around 2021. I consulted with the department as they brought it into their new website.
 - type: h3
+  text: 'Reaching the people programs are for: One Stop Shop'
+- type: p
+  text: The [California Air Resources Board (CARB)](https://ww2.arb.ca.gov/) funds more than six Low Carbon Transportation Equity programs to help low-income Californians get clean transportation. The programs existed, but the people they were meant for weren’t using them. Each one had its own administrator and its own application, and few people knew where to start.
+  aside:
+  - type: note
+    text: Climate programs only work if the people they’re meant for can actually use them.
+- type: p
+  text: In 2018, CARB started the One-Stop-Shop Pilot Project to change that, with one place where people could learn about the programs, find out what they qualified for, and get help applying. [GRID Alternatives](https://gridalternatives.org/) was selected to run it. With [Blue State](https://www.bluestate.co/), I led UX design for the prototype and beta. We started with 19 interviews arranged through a coalition of community-based organizations, tested two ways of moving through the site, and ran a two-month beta with five of those organizations and their communities.
+- type: plate
+  photos: 1
+  orientation: landscape
+  caption: The One Stop Shop prototype · GRID Alternatives and the California Air Resources Board
+  credit: null
+  images: []
+- type: p
+  text: After I left, the project launched as Access Clean California. Its Benefits Finder grew out of the tool we prototyped. People can apply to several programs at once with one income check, and case managers help them through the process.
+- type: h3
   text: 'Making democracy transparent: Campaign finance disclosure'
 - type: p
   text: 'With [MapLight](https://www.maplight.org/), a nonpartisan nonprofit that builds technology to improve democracy, I’ve worked on modernizing campaign finance disclosure: how candidates and committees report where their money comes from and how they spend it, and how the public can see it.'
@@ -113,6 +130,8 @@ blocks:
     text: Design lead, [California Office of Data & Innovation (ODI)](https://innovation.ca.gov/).
   - title: California Design System
     text: Design lead, [California Office of Data & Innovation (ODI)](https://innovation.ca.gov/).
+  - title: One Stop Shop
+    text: Lead UX designer at [Blue State](https://www.bluestate.co/), for [GRID Alternatives](https://gridalternatives.org/) and the [California Air Resources Board](https://ww2.arb.ca.gov/).
   - title: Campaign finance disclosure
     text: Consultant with [MapLight](https://www.maplight.org/), first for the California Secretary of State, then on MapLight’s own platform.
   - title: Summer Design School
