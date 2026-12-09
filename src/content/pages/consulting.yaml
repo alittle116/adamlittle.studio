@@ -31,12 +31,22 @@ entries:
           alt: "Hands holding out two basic feature phones, one red and one dark blue."
   - title: ClearSpend
     question: How can advanced spend controls feel simple enough for small businesses and their bookkeepers?
-    description: ClearSpend is an expense management and spend control platform for small businesses and their bookkeepers. Before launch, our team at Nonlocal worked with the founders to prototype a proof of concept, then led product design from the ground up as ClearSpend’s embedded design team, shaping both the product and the role of design in a fast-growing startup. Less than a year after its founding, ClearSpend had a working product, active customers, and 10 sales demos a day.
-    media: { type: carousel, caption: "[Caption: ClearSpend product screens]" }
+    description: ClearSpend is an expense management and spend control platform for small businesses and their bookkeepers. Before launch, our team worked with the founders to prototype a proof of concept, then led product design from the ground up as ClearSpend’s embedded design team, shaping both the product and the role of design in a fast-growing startup. Less than a year after its founding, ClearSpend had a working product, active customers, and 10 sales demos a day.
+    media:
+      type: single
+      caption: "[Caption: ClearSpend product screens]"
+      images:
+        - src: /images/clearspend/01.jpg
+          alt: "The ClearSpend web app on a green background, showing the Allocations screen for a marketing budget: total balance, a donut chart of sub-allocations like Q4 campaign and travel, and a list of employee cards with spending limits."
   - title: Open Supply Hub
     question: How can Open Supply Hub stay easy to use as it scales to new sectors, and better serve users in the Global South?
     description: Open Supply Hub is a nonprofit that maps global supply chains with open data, helping people take on issues like emissions, deforestation, and modern slavery. As it expanded beyond apparel into new sectors, it needed the platform to stay easy to use and to work better on mobile for users in the Global South, an audience it knew was being overlooked. Our team led a remote research sprint with stakeholders in the Global South, then worked with the product manager and development partner on a roadmap and several rounds of design, handing off detailed documentation in time for the rebrand launch.
-    media: { type: carousel, caption: "[Caption: Open Supply Hub platform on mobile]" }
+    media:
+      type: single
+      caption: "[Caption: Open Supply Hub platform on mobile]"
+      images:
+        - src: /images/open-supply-hub/01.jpg
+          alt: "Three phone screens from the Open Supply Hub mobile site on a red background: a search page to explore global supply chain data, a form to contribute a list of facilities, and a facility profile page."
   - title: GRID Alternatives
     question: How can one website help Californians find and qualify for clean transportation programs?
     description: With Blue State, I led UX design for the original prototype and beta of One Stop Shop, a statewide pilot that later launched as Access Clean California, helping low-income households find and apply for clean transportation and energy programs.
