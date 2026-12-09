@@ -20,7 +20,7 @@ entries:
     page: mobile-money
     media:
       type: single
-      caption: "[Caption]"
+      caption: "At the time of this work, many of the services were delivered via USSD and SMS."
       images:
         - src: /images/mobile-money/01.jpg
           alt: "Hands holding out two basic feature phones, one red and one dark blue."

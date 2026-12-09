@@ -10,8 +10,8 @@ question: How do you design financial services for people who don’t have bank 
 summary: 'From 2013 to 2018, I worked on a series of research and design projects for NGOs supporting mobile money providers and the companies building on them. The challenge: designing for people using formal financial services for the first time, through a mobile phone.'
 hero:
   type: carousel
-  caption: '[Caption: field research for a mobile money project]'
-  credit: 'Photo: [Name]'
+  caption: At the time of this work, many of the services were delivered via USSD and SMS.
+  credit: null
   images:
   - src: /images/mobile-money/01.jpg
     alt: "Hands holding out two basic feature phones, one red and one dark blue."
@@ -58,8 +58,8 @@ blocks:
 - type: plate
   photos: 3
   orientation: landscape
-  caption: Meeting tobacco farmers, visiting the annual market, and exploring the ecyosystem
-  credit: 'Photos: Adam Little (Mozambique, 2017)'
+  caption: To understand the financial ecosystem, we met farmers at their homes, attended the annual tobacco markets, and visited businesses in town · Mozambique
+  credit: null
   images:
   - src: /images/mobile-money/02a.jpg
     alt: "A man and a woman standing in front of a thatched shed where tobacco leaves hang to dry."
@@ -79,8 +79,8 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  caption: Testing SMS reminders and a mock application form · Uganda
-  credit: 'Photos: [Name]'
+  caption: Using paper prototypes to explore and evaluate ideas for Save For a Target · Uganda
+  credit: null
   images:
   - src: /images/mobile-money/03a.jpg
     alt: "A researcher sitting on a mat in a field with three women, pointing to printed phone screens laid out in front of them."
@@ -103,13 +103,15 @@ blocks:
 - type: h3
   text: 'Generating income: A classified ads service in Zimbabwe'
 - type: plate
-  photos: 1
+  photos: 2
   orientation: landscape
-  caption: An entrepreneur who resells second-hand laptops from South Africa · Zimbabwe
-  credit: 'Photo: [Name]'
+  caption: Meeting an entrepreneur who sells second-hand laptops from South Africa and testing paper prototypes for an online marketplace that access mobile money payments · Zimbabwe
+  credit: null
   images:
-  - src: /images/mobile-money/04.jpg
+  - src: /images/mobile-money/04a.jpg
     alt: "Two men at desks in a small office lined with open laptops."
+  - src: /images/mobile-money/04b.jpg
+    alt: "Two people at a table pointing at paper prototypes of phone screens for an online marketplace, with more paper screens and a notebook nearby."
 - type: p
   text: A mobile money provider in Zimbabwe was building a classified ads service for phones. For small business owners, like an entrepreneur who bought second-hand laptops in South Africa and sold them from his office, it could be a way to market products and take payments.
 - type: p
@@ -119,8 +121,8 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  caption: Card sorting for d.light · India. An Off Grid Electric installation · Tanzania
-  credit: 'Photos: [Name]'
+  caption: Visiting the home a motorbike taxi driver who lights their home with d.light's solar products and testing an interactive prototype · Kenya
+  credit: null
   images:
   - src: /images/mobile-money/05a.jpg
     alt: "A woman and a man sitting on a sofa in a home, looking at an app on a smartphone on a blue table."
@@ -137,7 +139,7 @@ blocks:
   photos: 3
   orientation: landscape
   caption: Design sprint with BRAC’s Social Innovation Lab · Bangladesh
-  credit: 'Photos: [Name]'
+  credit: null
   images:
   - src: /images/mobile-money/06a.jpg
     alt: "Workshop participants at tables in a room with sticky notes on the walls, one drawing on a large yellow sheet of paper."
@@ -157,8 +159,8 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  caption: A color-coded contact list, and a clickable prototype · Pakistan
-  credit: 'Photos: [Name]'
+  caption: Observing how low-literate phone users color code their contact lists, and then then testing concepts for a mobile money smartphone app · Pakistan
+  credit: null
   images:
   - src: /images/mobile-money/07a.jpg
     alt: "A man showing a basic phone to a woman across a table during a testing session."
