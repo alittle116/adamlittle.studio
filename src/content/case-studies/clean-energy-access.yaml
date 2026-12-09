@@ -19,7 +19,7 @@ blocks:
 - type: h2
   text: The hard part isn’t the technology
 - type: p
-  text: Solar panels, batteries, and electric vehicles keep getting cheaper and better. But a working technology doesn’t reach anyone on its own. It has to be sold, installed, paid for, understood, and trusted, often by people who have never owned anything like it and can least afford for it to go wrong. My work in renewable energy has focused on that gap.
+  text: Solar panels, batteries, and electric vehicles keep getting cheaper and better. But a working technology doesn’t reach anyone on its own. It has to be sold, installed, paid for, understood, and trusted, often by people who have never owned anything like it and can least afford for it to go wrong. My work in clean energy has focused on that gap.
   aside:
   - type: note
     text: Clean energy only counts if people can get it, afford it, and trust it.
@@ -30,7 +30,7 @@ blocks:
 - type: plate
   photos: 3
   orientation: landscape
-  caption: Before redesigning the client management app used by agents, we shadowed them on installations and customers homes and conducted participatory research activities
+  caption: Before redesigning the client management app used by agents, we shadowed them on installations and customers’ homes and conducted participatory research activities
   credit: null
   images:
   - src: /images/renewable-energy/02a.jpg
@@ -60,7 +60,7 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  caption: We tested a clickable prototype of a new d.light app at the homes of customers in rural in Kenya
+  caption: We tested a clickable prototype of a new d.light app at the homes of customers in rural Kenya
   credit: null
   images:
   - src: /images/renewable-energy/04a.jpg
@@ -97,7 +97,7 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  caption: To create a more equitable process, we worked with community based organizations across the state of California including tribal communities
+  caption: To create a more equitable process, we worked with community-based organizations across the state of California, including tribal communities
   credit: null
   images:
   - src: /images/renewable-energy/05a.jpg
