@@ -47,11 +47,6 @@ entries:
       images:
         - src: /images/open-supply-hub/01.jpg
           alt: "Three phone screens from the Open Supply Hub mobile site on a red background: a search page to explore global supply chain data, a form to contribute a list of facilities, and a facility profile page."
-  - title: GRID Alternatives
-    question: How can one website help Californians find and qualify for clean transportation programs?
-    description: With Blue State, I led UX design for the original prototype and beta of One Stop Shop, a statewide pilot that later launched as Access Clean California, helping low-income households find and apply for clean transportation and energy programs.
-    page: grid-alternatives
-    media: { type: single, caption: "[Placeholder caption]" }
 module:
   heading: Clients and collaborators
   groups:

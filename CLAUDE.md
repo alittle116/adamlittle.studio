@@ -107,7 +107,6 @@ Lowercase, hyphenated, no trailing file extensions. Case study pages sit under t
 | Case study: Video Prototyping | `/teaching/video-prototyping` |
 | Case study: Mobile money and financial inclusion | `/design-consulting/mobile-money` |
 | Case study: Civic design | `/design-consulting/civic-design` |
-| Case study: GRID Alternatives (One Stop Shop) | `/design-consulting/grid-alternatives` |
 | Case study: Clean energy access | `/design-consulting/clean-energy-access` |
 | Future consulting case studies | `/design-consulting/<project-slug>` |
 | Lab | `/lab` |
@@ -118,7 +117,7 @@ Lowercase, hyphenated, no trailing file extensions. Case study pages sit under t
 
 - Each case study's `slug` in the content model is the last part of its URL (for example `generative-design`).
 - A "See the work →" link on the Teaching or Design consulting page goes to that case study's URL.
-- `/ux-consulting` forwards to `/design-consulting`, and `/design-consulting/renewable-energy` (the case study's old name) forwards to `/design-consulting/clean-energy-access` (Astro `redirects` in `astro.config.mjs`; GitHub Pages can't send a true 301, so it's a forwarding page).
+- `/ux-consulting` forwards to `/design-consulting`, and `/design-consulting/renewable-energy` (the case study's old name) forwards to `/design-consulting/clean-energy-access`, as does `/design-consulting/grid-alternatives` (the removed One Stop Shop case study) (Astro `redirects` in `astro.config.mjs`; GitHub Pages can't send a true 301, so it's a forwarding page).
 - The sitemap lists every page above except the 404.
 
 ### Home
@@ -148,7 +147,7 @@ No Currently box; the homepage has no content that needs updating each term. The
 
 ### Design consulting
 1. Title and intro paragraph.
-2. **Case studies** (six, in order): 01 Civic design, 02 Clean energy access, 03 Mobile money and financial inclusion, 04 ClearSpend, 05 Open Supply Hub, 06 GRID Alternatives. Same simplified format. Entries with a page show "See the work →", since several are themes rather than single projects. The d.light entry is hidden in Figma and is not built (its story now lives in Clean energy access).
+2. **Case studies** (five, in order): 01 Civic design, 02 Clean energy access, 03 Mobile money and financial inclusion, 04 ClearSpend, 05 Open Supply Hub. The One Stop Shop (GRID Alternatives) case study was removed; that project now appears as a section in both Civic design and Clean energy access. Same simplified format. Entries with a page show "See the work →", since several are themes rather than single projects. The d.light entry is hidden in Figma and is not built (its story now lives in Clean energy access).
 3. **Clients and collaborators:** chartreuse module of typeset client names in labeled groups (no logos).
 4. Footer and end bar.
 
@@ -254,7 +253,7 @@ Never invent content. Use bracketed placeholders like `[Caption]` where content 
 
 ## Known open items
 
-- Placeholder content still to write: covid19.ca.gov and GRID Alternatives descriptions, the GRID Alternatives guiding question, most image captions and credits, all real photos and alt text.
+- Placeholder content still to write: covid19.ca.gov description, most image captions and credits, all real photos and alt text.
 - CV PDF and favicon. (Domain, email, scheduling link, and LinkedIn URL are settled.)
 - Confirm Adam's role wording on Nonlocal projects (Open Supply Hub, ClearSpend).
 - Parked ideas, not for the first build: working principles section, a "now" page, the generative pattern system, the 404 and footer wit ideas, and a print stylesheet.
