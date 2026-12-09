@@ -58,7 +58,13 @@ blocks:
   orientation: landscape
   caption: Meeting tobacco farmers, visiting the annual market, and exploring the ecyosystem
   credit: 'Photos: Adam Little (Mozambique, 2017)'
-  images: []
+  images:
+  - src: /images/mobile-money/02a.jpg
+    alt: "A man and a woman standing in front of a thatched shed where tobacco leaves hang to dry."
+  - src: /images/mobile-money/02b.jpg
+    alt: "Workers lifting large bales of tobacco onto a roller conveyor at a busy market."
+  - src: /images/mobile-money/02c.jpg
+    alt: "A man in a plaid shirt holding up an orange bank card in front of a bank branch, where a crowd waits and motorcycles are parked. The card number is blurred."
 - type: p
   text: Tobacco farmers spend most of the year growing and harvesting their crop, then sell it all at once. Their whole year’s income arrives in a single payment, in cash. The cash is often stored in the home, or invested in assets such as livestock which can be difficult to liquidate in times of need. Our partners wanted to pay farmers directly into a mobile money or mobile banking account instead.
   aside:
@@ -73,7 +79,11 @@ blocks:
   orientation: landscape
   caption: Testing SMS reminders and a mock application form · Uganda
   credit: 'Photos: [Name]'
-  images: []
+  images:
+  - src: /images/mobile-money/03a.jpg
+    alt: "A researcher sitting on a mat in a field with three women, pointing to printed phone screens laid out in front of them."
+  - src: /images/mobile-money/03b.jpg
+    alt: "A participant holding a paper phone mockup with a text message on its screen, while another person holds sticky notes and a clipboard."
 - type: p
   text: 'Once people were using mobile money, providers needed products built for these new customers. Save for a Target was a commitment savings product: people set a savings goal and reached it with small, frequent deposits from their phone. Regular deposits also built a credit history, which could open the door to small loans.'
 - type: p
@@ -95,7 +105,9 @@ blocks:
   orientation: landscape
   caption: An entrepreneur who resells second-hand laptops from South Africa · Zimbabwe
   credit: 'Photo: [Name]'
-  images: []
+  images:
+  - src: /images/mobile-money/04.jpg
+    alt: "Two men at desks in a small office lined with open laptops."
 - type: p
   text: A mobile money provider in Zimbabwe was building a classified ads service for phones. For small business owners, like an entrepreneur who bought second-hand laptops in South Africa and sold them from his office, it could be a way to market products and take payments.
 - type: p
@@ -103,11 +115,13 @@ blocks:
 - type: h3
   text: 'Access to financing: Pay-as-you-go solar'
 - type: plate
-  photos: 2
+  photos: 1
   orientation: landscape
   caption: Card sorting for d.light · India. An Off Grid Electric installation · Tanzania
   credit: 'Photos: [Name]'
-  images: []
+  images:
+  - src: /images/mobile-money/05.jpg
+    alt: "A woman and a man sitting on a sofa in a home, looking at an app on a smartphone on a blue table."
 - type: p
   text: Mobile payments also made pay-as-you-go financing possible, putting cutting edge products such as solar home systems within reach of households without reliable power.
 - type: link
@@ -120,7 +134,13 @@ blocks:
   orientation: landscape
   caption: Design sprint with BRAC’s Social Innovation Lab · Bangladesh
   credit: 'Photos: [Name]'
-  images: []
+  images:
+  - src: /images/mobile-money/06a.jpg
+    alt: "Workshop participants at tables in a room with sticky notes on the walls, one drawing on a large yellow sheet of paper."
+  - src: /images/mobile-money/06b.jpg
+    alt: "A hand holding a basic Nokia phone whose screen shows a Send Money form with an amount in taka."
+  - src: /images/mobile-money/06c.jpg
+    alt: "Three women looking at a phone together on a path through green fields."
 - type: p
   text: Bangladesh was the fastest-growing mobile money market in the world, growing 266% in 2013 alone, led by bKash, which launched in 2011 as a subsidiary of BRAC Bank. But signing up and actually using it were two different things, especially for women in rural areas.
 - type: p
@@ -135,7 +155,9 @@ blocks:
   orientation: landscape
   caption: A color-coded contact list, and a clickable prototype · Pakistan
   credit: 'Photos: [Name]'
-  images: []
+  images:
+  - src: /images/mobile-money/07.jpg
+    alt: "A man showing a basic phone to a woman across a table during a testing session."
 - type: p
   text: Literacy was another barrier. Most mobile money ran on USSD menus on basic phones, so the whole experience was text, which left out people who couldn’t read. In Pakistan, while designing a [UX/UI toolkit for mobile money providers](https://www.gridimpact.org/works/smartphone-user-interface-user-experience-design-mobile-money/), one woman showed us how she color-coded her contacts so she could find the person she wanted to call.
   aside:
