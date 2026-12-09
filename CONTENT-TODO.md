@@ -12,7 +12,7 @@ Pulled from the Figma file on 2026-12-08. Everything in brackets on a live page 
 - What's next.
 - Built with: sources for frost dates, soil temperature, and the weather forecast.
 
-### Renewable energy
+### Clean energy access
 - Year range in the label (2014–[Year]).
 - d.light: what you learned from testing in Kenya, and what changed in the design.
 
@@ -29,7 +29,6 @@ Pulled from the Figma file on 2026-12-08. Everything in brackets on a live page 
 - Design consulting: covid19.ca.gov and the California Design System; Tanzania or Kenya field research; ClearSpend screens; Open Supply Hub on mobile; one more placeholder caption.
 - Civic design: photos for figures 1–3 (header slider, covid19.ca.gov, What’s Open) and figure 5 (One Stop Shop); credits for figures 4 and 7.
 - GRID Alternatives: the One Stop Shop website; credits.
-- Renewable energy: hero, Tanzania field research, insight cards and agent app, Kenya prototype testing, d.light app screens; photo credits.
 - Garden planner: hero caption and credit; figure 02 caption.
 - About strip: built automatically from case study photos (project names come from the pages).
 

@@ -7,7 +7,7 @@ const pages = [
   '/', '/about', '/teaching', '/design-consulting', '/lab',
   '/teaching/generative-design', '/teaching/video-prototyping',
   '/design-consulting/mobile-money', '/design-consulting/civic-design',
-  '/design-consulting/grid-alternatives', '/design-consulting/renewable-energy',
+  '/design-consulting/grid-alternatives', '/design-consulting/clean-energy-access',
   '/lab/garden-planner', '/lab/cue-my-picnic', '/404',
 ];
 const sizes = [
