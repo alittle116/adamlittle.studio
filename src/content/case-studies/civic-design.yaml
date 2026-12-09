@@ -61,11 +61,14 @@ blocks:
 - type: p
   text: 'As the COVID site became less of a priority, our team at ODI shifted to building the California Design System: a way to package the best practices we learned during COVID so any team in the state could use them.'
 - type: plate
-  photos: 2
+  photos: 1
   orientation: landscape
   caption: The page feedback component, and cannabis.ca.gov · California Design System
   credit: '[Credit]'
-  images: []
+  images:
+  - src: /images/civic-design/04.jpg
+    ratio: 1361 / 765
+    alt: "Two pages from the California Design System website. On the left, the home page: “Meet the California Design System,” with a geometric bear illustration and cards for principles, content and design guides, and the component library. On the right, a sign-up form and a section called “Who’s using the Design System” featuring the Department of Cannabis Control and Broadband for All, with a “Did you find what you were looking for?” feedback bar below."
   aside:
   - type: note
     text: Write down what works, so the next team doesn’t start from scratch.
@@ -78,10 +81,12 @@ blocks:
 - type: p
   text: 'With [MapLight](https://www.maplight.org/), a nonpartisan nonprofit that builds technology to improve democracy, I’ve worked on modernizing campaign finance disclosure: how candidates and committees report where their money comes from and how they spend it, and how the public can see it.'
 - type: plate
-  photos: 2
+  photos: 1
   orientation: landscape
+  # Confidential figure: a typeset note shown in place of photos.
+  confidential: The screens from this project are confidential.
   caption: Campaign finance disclosure · MapLight
-  credit: '[Credit]'
+  credit: null
   images: []
 - type: p
   text: First, I consulted on a bespoke disclosure system for California’s Secretary of State. Then I worked on MapLight’s proprietary disclosure platform, used by states including Maine and Colorado. Candidates, committees, and lobbyists use it to file their reports, with automatic reminders and compliance checks, and the public can search what they file.
@@ -92,13 +97,15 @@ blocks:
 - type: p
   text: 'Services are mostly intangible experiences, which makes them hard to prototype. The workshop introduced service design and its vocabulary, then had participants practice two methods: service blueprinting, to map how a service works behind the scenes, and experience prototyping, to act out a service and test it with real users.'
 - type: plate
-  photos: 1
+  photos: 2
   orientation: landscape
   caption: Prototyping for Service Design · Summer Design School, Oakland City Hall
   credit: 'Photo: [Name]'
   images:
-  - src: /images/civic-design/06.jpg
+  - src: /images/civic-design/06a.jpg
     alt: A Summer Design School 2018 poster on an easel at the front of a classroom, where workshop participants sit at tables and one stands at a whiteboard mapping a service blueprint with sticky notes. A slide on the wall reads “Service Blueprinting.”
+  - src: /images/civic-design/06b.jpg
+    alt: A workshop participant writing with a pink marker on a large sheet of chart paper, filling in a service blueprint grid with rows for action and touchpoints and columns for evaluation process, join, and use.
 - type: team
   heading: Teams and roles
   items:
