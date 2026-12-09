@@ -13,7 +13,12 @@ entries:
     question: What does it take for clean energy to reach the people who need it most?
     description: "Three projects at different points in a household’s journey to clean energy: an app for solar sales and installation agents in rural Tanzania, a smart solar home app for d.light customers in Kenya, and a website helping low-income Californians qualify for clean transportation and energy programs."
     page: renewable-energy
-    media: { type: carousel, caption: "[Caption: field research in Tanzania, or prototype testing in Kenya]" }
+    media:
+      type: single
+      caption: "[Caption]"
+      images:
+        - src: /images/renewable-energy/01.jpg
+          alt: "A d.light poster in Hindi taped to a shop window, showing a man with a pickaxe and a solar lantern, with a string of marigolds hanging beside it."
   - title: Mobile money and financial inclusion
     question: How do you design financial services for people who don’t have bank accounts?
     description: From 2013 to 2018, I worked on research and design projects in seven countries for organizations helping people use formal financial services for the first time, through mobile money.
