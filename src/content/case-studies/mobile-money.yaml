@@ -105,7 +105,7 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  caption: Meeting an entrepreneur who sells second-hand laptops from South Africa and testing paper prototypes for an online marketplace that access mobile money payments · Zimbabwe
+  caption: Meeting an entrepreneur who sells second-hand laptops from South Africa and testing paper prototypes for an online marketplace that accepts mobile money payments · Zimbabwe
   credit: null
   images:
   - src: /images/mobile-money/04a.jpg
@@ -121,7 +121,7 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  caption: Visiting the home a motorbike taxi driver who lights their home with d.light's solar products and testing an interactive prototype · Kenya
+  caption: Visiting the home of a motorbike taxi driver who lights it with d.light's solar products and testing an interactive prototype · Kenya
   credit: null
   images:
   - src: /images/mobile-money/05a.jpg
@@ -159,7 +159,7 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  caption: Observing how low-literate phone users color code their contact lists, and then then testing concepts for a mobile money smartphone app · Pakistan
+  caption: Observing how low-literate phone users color code their contact lists, and then testing concepts for a mobile money smartphone app · Pakistan
   credit: null
   images:
   - src: /images/mobile-money/07a.jpg
