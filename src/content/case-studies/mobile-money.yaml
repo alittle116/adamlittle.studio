@@ -19,36 +19,21 @@ blocks:
 - type: h2
   text: Financial inclusion, and why the phone mattered
 - type: p
-  text: 'Financial inclusion means that people have access to useful, affordable financial services: a safe place to keep money, ways to send and receive payments, savings, credit, and insurance. In the mid-2010s, an estimated 2 billion working-age adults had none of these.'
-- type: p
-  text: Without them, people relied on cash and informal services that were often unsafe, inconvenient, and expensive. That made it hard to save, plan ahead, start a business, or recover from a setback.
-- type: p
-  text: Traditional banks couldn’t afford to serve these customers. Branches in rural areas were expensive to build, and basic account fees were out of reach for many people.
+  text: 'Financial inclusion means that people have access to useful, affordable financial services: a safe place to keep money, ways to send and receive payments, savings, credit, and insurance. In the mid-2010s, an estimated 2 billion working-age adults had none of these. They relied on cash and informal services that were often unsafe, inconvenient, and expensive, because traditional banks couldn’t afford to serve them.'
+  aside:
+  - type: quote
+    text: By 2030, 2 billion people who don’t have a bank account today will be storing money and making payments with their phones. And by then, mobile money providers will be offering the full range of financial services, from interest-bearing savings accounts to credit to insurance.
+    name: Bill and Melinda Gates
+    role: 2015 Annual Letter
 - type: p
   text: Mobile money changed that. For many people, their first formal financial service wasn’t a bank account but an account on their phone, run by a mobile network operator rather than a bank. At the time of this work, at least nine African countries had more mobile money accounts than bank accounts.
+- type: p
+  text: The evidence was starting to back this up. In December 2016, a study in Science found that access to M-PESA, Kenya’s largest mobile money service, had lifted about 2% of Kenyan households out of poverty, and that the effect was larger in households headed by women. Lifting people out of poverty is not only about giving them more money. It is also about giving them better tools to manage the money they already have.
   aside:
-  - type: stat
-    number: 93%
-    text: 'of Kenyan adults were registered for M-PESA, and 60% used it actively: more than 11.6 million people.'
-    source: Safaricom, 2013–2014 half-year results
-  - type: stat
-    number: 2 million
-    text: transactions a day on bKash in Bangladesh, less than four years after it launched.
-    source: Gates Foundation, 2015 Annual Letter
-  - type: stat
-    number: 2 million
-    text: EcoCash users in Zimbabwe in its first 14 months.
-    source: GSMA
-- type: quote
-  text: By 2030, 2 billion people who don’t have a bank account today will be storing money and making payments with their phones. And by then, mobile money providers will be offering the full range of financial services, from interest-bearing savings accounts to credit to insurance.
-  cite: Bill and Melinda Gates, 2015 Annual Letter
-- type: p
-  text: The evidence was starting to back this up. In December 2016, a study in Science found that access to M-PESA, Kenya’s largest mobile money service, had lifted about 2% of Kenyan households out of poverty, and that the effect was larger in households headed by women.
-- type: quote
-  text: For women, the route out of poverty might not be more capital, but rather financial inclusion at a more basic level, which enhances their ability to manage those financial resources that are already accessible.
-  cite: Tavneet Suri and William Jack, Science, December 2016
-- type: p
-  text: Lifting people out of poverty is not only about giving them more money. It is also about giving them better tools to manage the money they already have.
+  - type: quote
+    text: For women, the route out of poverty might not be more capital, but rather financial inclusion at a more basic level, which enhances their ability to manage those financial resources that are already accessible.
+    name: Tavneet Suri and William Jack
+    role: Science, December 2016
 - type: h2
   text: Six+ projects, one question
 - type: p
@@ -68,7 +53,7 @@ blocks:
   - src: /images/mobile-money/02c.jpg
     alt: A man in a plaid shirt holding up an orange bank card in front of a bank branch, where a crowd waits and motorcycles are parked. The card number is blurred.
 - type: p
-  text: Tobacco farmers spend most of the year growing and harvesting their crop, then sell it all at once. Their whole year’s income arrives in a single payment, in cash. The cash is often stored in the home, or invested in assets such as livestock which can be difficult to liquidate in times of need. Our partners wanted to pay farmers directly into a mobile money or mobile banking account instead.
+  text: Tobacco farmers spend most of the year growing and harvesting their crop, then sell it all at once. Their whole year’s income arrives in a single payment, in cash. The cash is often stored in the home, or invested in assets such as livestock which can be difficult to liquidate in times of need.
   aside:
   - type: note
     text: Before replacing cash, understand everything cash does for people.
@@ -90,16 +75,6 @@ blocks:
   text: 'Once people were using mobile money, providers needed products built for these new customers. Save for a Target was a commitment savings product: people set a savings goal and reached it with small, frequent deposits from their phone. Regular deposits also built a credit history, which could open the door to small loans.'
 - type: p
   text: 'Three questions shaped the design: How do we help customers set targets they can reach? How do we give useful feedback when someone is falling behind? And how do we make an emergency loan useful in an emergency without derailing a savings target?'
-- type: p
-  text: 'Working with the Grameen Foundation’s AppLab, we worked through these questions with three methods:'
-- type: list
-  items:
-  - lead: Paper prototyping.
-    text: Testing the SMS messages the service could send.
-  - lead: Experience prototyping.
-    text: Mock brochures and registration forms to walk people through signing up.
-  - lead: Customer journey mapping.
-    text: Collaborative workshops to think through the whole customer journey.
 - type: h3
   text: 'Generating income: A classified ads service in Zimbabwe'
 - type: plate
@@ -148,9 +123,7 @@ blocks:
   - src: /images/mobile-money/06c.jpg
     alt: Three women looking at a phone together on a path through green fields.
 - type: p
-  text: Bangladesh was the fastest-growing mobile money market in the world, growing 266% in 2013 alone, led by bKash, which launched in 2011 as a subsidiary of BRAC Bank. But signing up and actually using it were two different things, especially for women in rural areas.
-- type: p
-  text: '[BRAC](https://www.brac.net/), a Bangladeshi development organization that had become the world’s largest NGO, set up an Innovation Fund for Mobile Money through its [Social Innovation Lab](https://innovation.brac.net/). Our team at [GRID Impact](https://www.gridimpact.org) ran [a two-week design sprint](https://www.gridimpact.org/works/developing-mobile-auntie-program/) with the lab, focused on getting rural women to take up mobile money and use it actively.'
+  text: Bangladesh was the fastest-growing mobile money market in the world, growing 266% in 2013 alone, led by bKash, a subsidiary of BRAC Bank. But signing up and actually using it were two different things, especially for women in rural areas. [BRAC](https://www.brac.net/) set up an Innovation Fund for Mobile Money through its [Social Innovation Lab](https://innovation.brac.net/), and our team at [GRID Impact](https://www.gridimpact.org) ran [a two-week design sprint](https://www.gridimpact.org/works/developing-mobile-auntie-program/) with the lab, focused on getting rural women to take up mobile money and use it actively.
 - type: p
   text: We coached teams through the identification of six “how might we” questions and the creation of interactive prototypes that would allow them to explore new approaches with customers in rural Bangladesh.
   aside:
@@ -178,16 +151,13 @@ blocks:
 - type: p
   text: When I started this work, most of the products for people new to formal finance were built by NGOs, social enterprises, and the programs that funded them. That has changed. People who were long left out of banking are now customers that fintech companies compete for, and for many of them, a phone is the main way to save, borrow, and pay. That growth brought new risks. Digital financial products run on personal data, and the people they serve often have the most to lose when that data is misused.
 - type: p
-  text: 'In 2024, I worked with the [Center for Financial Inclusion (CFI)](https://www.centerforfinancialinclusion.org/) on the *Privacy as Product Playbook*, a guide that helps fintech product teams build privacy into their products from the start. CFI developed the playbook with PayPal’s Global Privacy Team. As part of the [GRID Impact](https://gridimpact.org/) team, I helped design the workshop activities the playbook describes and helped facilitate the collaboration with fintech teams. The goal hasn’t changed: financial services that work for the people who use them.'
+  text: 'In 2024, I worked with the [Center for Financial Inclusion (CFI)](https://www.centerforfinancialinclusion.org/) on the *[Privacy as Product Playbook](https://www.centerforfinancialinclusion.org/toolkit-guide/privacy-as-product-privacy-by-design-for-inclusive-finance/)*, a guide that helps fintech product teams build privacy into their products from the start. CFI developed the playbook with PayPal’s Global Privacy Team. As part of the [GRID Impact](https://gridimpact.org/) team, I helped design the workshop activities the playbook describes and helped facilitate the collaboration with fintech teams. The goal hasn’t changed: financial services that work for the people who use them.'
 - type: plate
   photos: 2
   orientation: landscape
   caption: Pages from the Privacy as Product Playbook · Center for Financial Inclusion
   credit: null
   images: []
-- type: link
-  text: Read the playbook (PDF) ↗
-  href: https://www.centerforfinancialinclusion.org/wp-content/uploads/2024/02/Privacy-as-Product-Privacy-by-Design-for-Inclusive-Finance.pdf
 - type: team
   heading: Teams and roles
   items:
