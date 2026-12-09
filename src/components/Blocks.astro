@@ -24,7 +24,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
         {b.type === 'h2' && <h2 class="h2" id={slug(b.text)}>{b.text}</h2>}
         {b.type === 'h3' && <h3 class="h3" id={slug(b.text)}>{b.text}</h3>}
         {b.type === 'p' && <p set:html={inline(b.text)} />}
-        {b.type === 'link' && <p><a class="cta" href={url(b.href)}>{b.text}</a></p>}
+        {b.type === 'link' && <p><a class="cta" href={url(b.href)} {...(/^https?:/.test(b.href) ? { target: '_blank', rel: 'noopener' } : {})}>{b.text}</a></p>}
         {b.type === 'plate' && (
           <Plate photos={b.photos} orientation={b.orientation} number={b.number} caption={b.caption} credit={b.credit} images={b.images} confidential={b.confidential} />
         )}

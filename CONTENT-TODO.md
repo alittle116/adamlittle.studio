@@ -23,6 +23,7 @@ Pulled from the Figma file on 2026-12-08. Everything in brackets on a live page 
 - Student names and event for credited work ([Student], [Student] [Event], [Student name]).
 
 ## Captions and credits (needed when photos go in)
+- Mobile money: images for figure 8 (Privacy as Product Playbook), as 08A, 08B in the mobile-money folder.
 - Design consulting: covid19.ca.gov and the California Design System; Tanzania or Kenya field research; ClearSpend screens; Open Supply Hub on mobile; one more placeholder caption.
 - Civic design: photos for figures 1–3 (header slider, covid19.ca.gov, What’s Open) and figure 5 (One Stop Shop); credits for figures 4 and 7.
 - Garden planner: hero caption and credit; figure 02 caption.
