@@ -12,7 +12,9 @@ hero:
   type: carousel
   caption: '[Caption: field research for a mobile money project]'
   credit: 'Photo: [Name]'
-  images: []
+  images:
+  - src: /images/mobile-money/01.jpg
+    alt: "Hands holding out two basic feature phones, one red and one dark blue."
 blocks:
 - type: h2
   text: Financial inclusion, and why the phone mattered
@@ -115,13 +117,15 @@ blocks:
 - type: h3
   text: 'Access to financing: Pay-as-you-go solar'
 - type: plate
-  photos: 1
+  photos: 2
   orientation: landscape
   caption: Card sorting for d.light · India. An Off Grid Electric installation · Tanzania
   credit: 'Photos: [Name]'
   images:
-  - src: /images/mobile-money/05.jpg
+  - src: /images/mobile-money/05a.jpg
     alt: "A woman and a man sitting on a sofa in a home, looking at an app on a smartphone on a blue table."
+  - src: /images/mobile-money/05b.jpg
+    alt: "A solar-powered light bulb hanging under the metal roof of a mud brick house, with green hills and a valley beyond."
 - type: p
   text: Mobile payments also made pay-as-you-go financing possible, putting cutting edge products such as solar home systems within reach of households without reliable power.
 - type: link
@@ -151,13 +155,15 @@ blocks:
   - type: note
     text: Change the context, not the person.
 - type: plate
-  photos: 1
+  photos: 2
   orientation: landscape
   caption: A color-coded contact list, and a clickable prototype · Pakistan
   credit: 'Photos: [Name]'
   images:
-  - src: /images/mobile-money/07.jpg
+  - src: /images/mobile-money/07a.jpg
     alt: "A man showing a basic phone to a woman across a table during a testing session."
+  - src: /images/mobile-money/07b.jpg
+    alt: "Hands holding a smartphone showing a clickable prototype of a money transfer app with icons and an amount in rupees."
 - type: p
   text: Literacy was another barrier. Most mobile money ran on USSD menus on basic phones, so the whole experience was text, which left out people who couldn’t read. In Pakistan, while designing a [UX/UI toolkit for mobile money providers](https://www.gridimpact.org/works/smartphone-user-interface-user-experience-design-mobile-money/), one woman showed us how she color-coded her contacts so she could find the person she wanted to call.
   aside:

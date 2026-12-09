@@ -18,7 +18,12 @@ entries:
     question: How do you design financial services for people who don’t have bank accounts?
     description: From 2013 to 2018, I worked on research and design projects in seven countries for organizations helping people use formal financial services for the first time, through mobile money.
     page: mobile-money
-    media: { type: carousel, caption: "[Caption: field research for a mobile money project]" }
+    media:
+      type: single
+      caption: "[Caption]"
+      images:
+        - src: /images/mobile-money/01.jpg
+          alt: "Hands holding out two basic feature phones, one red and one dark blue."
   - title: ClearSpend
     question: How can advanced spend controls feel simple enough for small businesses and their bookkeepers?
     description: ClearSpend is an expense management and spend control platform for small businesses and their bookkeepers. Before launch, our team at Nonlocal worked with the founders to prototype a proof of concept, then led product design from the ground up as ClearSpend’s embedded design team, shaping both the product and the role of design in a fast-growing startup. Less than a year after its founding, ClearSpend had a working product, active customers, and 10 sales demos a day.
