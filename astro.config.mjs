@@ -13,8 +13,9 @@ export default defineConfig({
   // GitHub Pages can't send real redirects, so Astro writes a small page that forwards visitors.
   redirects: {
     '/ux-consulting': `${prefix}/design-consulting`,
+    '/design-consulting/renewable-energy': `${prefix}/design-consulting/clean-energy-access`,
   },
   integrations: [
-    sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/ux-consulting') }),
+    sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/ux-consulting') && !page.includes('/renewable-energy') }),
   ],
 });

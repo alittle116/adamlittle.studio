@@ -9,10 +9,10 @@ entries:
     description: I’ve worked with government teams to make public services more effective and easier to use.
     page: civic-design
     media: { type: carousel, caption: "[Caption: covid19.ca.gov and the California Design System]" }
-  - title: Renewable energy
+  - title: Clean energy access
     question: What does it take for clean energy to reach the people who need it most?
     description: "Three projects at different points in a household’s journey to clean energy: an app for solar sales and installation agents in rural Tanzania, a smart solar home app for d.light customers in Kenya, and a website helping low-income Californians qualify for clean transportation and energy programs."
-    page: renewable-energy
+    page: clean-energy-access
     media:
       type: single
       caption: "[Caption]"

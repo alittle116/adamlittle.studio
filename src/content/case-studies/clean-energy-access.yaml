@@ -1,16 +1,16 @@
-# Content for /design-consulting/renewable-energy. Edit text here; layout comes from the site templates.
-title: Renewable energy
+# Content for /design-consulting/clean-energy-access. Edit text here; layout comes from the site templates.
+title: Clean energy access
 practice: design-consulting
 order: 0
 back:
   label: Design consulting
   href: /design-consulting
-label: Renewable energy · 2014–[Year] · Tanzania, India, Kenya, California
+label: Clean energy access · 2014–[Year] · Tanzania, India, Kenya, California
 question: What does it take for clean energy to reach the people who need it most?
 summary: 'Since 2014, I’ve designed tools for the people who sell, use, and qualify for clean energy: agents selling solar on pay-as-you-go in rural Tanzania, off-grid families managing a smart solar home in Kenya, and low-income Californians applying for clean transportation and energy programs.'
 hero:
   type: carousel
-  caption: '[Caption]'
+  caption: d.light is known around the world for the design of their solar lanterns. My work with them explored various digital and service experiences.
   credit: null
   images:
   - src: /images/renewable-energy/01.jpg
@@ -19,7 +19,7 @@ blocks:
 - type: h2
   text: The hard part isn’t the technology
 - type: p
-  text: Solar panels, batteries, and electric vehicles keep getting cheaper and better. But a working technology doesn’t reach anyone on its own. It has to be sold, installed, paid for, understood, and trusted, often by people who have never owned anything like it and can least afford for it to go wrong. My work in renewable energy has focused on that gap.
+  text: Solar panels, batteries, and electric vehicles keep getting cheaper and better. But a working technology doesn’t reach anyone on its own. It has to be sold, installed, paid for, understood, and trusted, often by people who have never owned anything like it and can least afford for it to go wrong. My work in clean energy has focused on that gap.
   aside:
   - type: note
     text: Clean energy only counts if people can get it, afford it, and trust it.
@@ -30,7 +30,7 @@ blocks:
 - type: plate
   photos: 3
   orientation: landscape
-  caption: '[Caption: research with M-Power agents · Tanzania, 2014]'
+  caption: Before redesigning the client management app used by agents, we shadowed them on installations and customers’ homes and conducted participatory research activities
   credit: null
   images:
   - src: /images/renewable-energy/02a.jpg
@@ -40,11 +40,11 @@ blocks:
   - src: /images/renewable-energy/02c.jpg
     alt: Hands moving printed icon cards across a white table during a research session, beside a plate of cookies.
 - type: p
-  text: 'In Tanzania, Off Grid Electric sold M-Power solar home systems on pay-as-you-go. As UX lead with Catapult Design, I led the redesign of the Android app its agents used to sign up customers, track their commissions, and help customers with payments and problems. We designed it to make agents better teachers, not just faster sellers: after an installation, the app prompted them to help the customer make a first payment, so people learned mobile money with someone they trusted beside them.'
+  text: 'In Tanzania, Off Grid Electric sold M-Power solar home systems on pay-as-you-go. As UX lead with [Catapult Design](https://www.catapultdesign.org/), I led the redesign of the Android app its agents used to sign up customers, track their commissions, and help customers with payments and problems. We designed it to make agents better teachers, not just faster sellers: after an installation, the app prompted them to help the customer make a first payment, so people learned mobile money with someone they trusted beside them.'
 - type: plate
   photos: 3
   orientation: landscape
-  caption: '[Caption: research with households · rural India]'
+  caption: To design the ideal configuration of a solar home system, we visited homes in rural India and used participatory research activities to better understand how the systems would fit into the daily life of a household
   credit: null
   images:
   - src: /images/renewable-energy/03a.jpg
@@ -54,13 +54,13 @@ blocks:
   - src: /images/renewable-energy/03c.jpg
     alt: A hand arranging coins on printed cards spread across a wooden table during a research activity.
 - type: p
-  text: d.light was moving in the same direction. At the time, it sold only standalone solar products, which people paid for with cash or traditional financing. As pay-as-you-go grew, d.light set out to design its first complete solar home system, and I helped with research with households in rural India.
+  text: '[d.light](https://dlight.com/) was moving in the same direction. At the time, it sold only standalone solar products, which people paid for with cash or traditional financing. As pay-as-you-go grew, d.light set out to design its first complete solar home system, and I helped with research with households in rural India.'
 - type: h2
   text: 'Living with it: a smart solar home with d.light in Kenya'
 - type: plate
   photos: 2
   orientation: landscape
-  caption: '[Caption: prototype testing with d.light customers · Kenya]'
+  caption: We tested a clickable prototype of a new d.light app at the homes of customers in rural Kenya
   credit: null
   images:
   - src: /images/renewable-energy/04a.jpg
@@ -84,7 +84,7 @@ blocks:
   - lead: A simpler everyday app.
     text: Make pairing, payments, d.light Points, and support easier to use.
 - type: p
-  text: We designed in batches by feature, from remote control and energy management to payments and support, then tested interactive prototypes with d.light customers in Kenya. [What you learned from testing, and what changed in the design.]
+  text: We designed in batches by feature, from remote control and energy management to payments and support, then tested interactive prototypes with [d.light](https://dlight.com/) customers in Kenya. [What you learned from testing, and what changed in the design.]
 - type: h2
   text: 'Qualifying for help: One Stop Shop in California'
 - type: p
@@ -93,17 +93,19 @@ blocks:
   - type: note
     text: A program no one can find doesn’t reach anyone.
 - type: p
-  text: 'With Blue State, I led UX design for the original prototype and beta of One Stop Shop, a pilot from the California Air Resources Board run by GRID Alternatives. We started with community-based organizations and 19 in-depth interviews across the state. Trust and privacy came up again and again, along with a simple need: people wanted to know how much they could save before spending time on research.'
+  text: 'With [Blue State](https://www.bluestate.co/), I led UX design for the original prototype and beta of One Stop Shop, a pilot from the [California Air Resources Board](https://ww2.arb.ca.gov/) run by [GRID Alternatives](https://gridalternatives.org/). We started with community-based organizations and 19 in-depth interviews across the state. Trust and privacy came up again and again, along with a simple need: people wanted to know how much they could save before spending time on research.'
 - type: plate
-  photos: 1
+  photos: 2
   orientation: landscape
-  caption: '[Caption]'
+  caption: To create a more equitable process, we worked with community-based organizations across the state of California, including tribal communities
   credit: null
   images:
-  - src: /images/renewable-energy/05.jpg
+  - src: /images/renewable-energy/05a.jpg
+    alt: A weathered wooden sign carved with “Blue Lake Rancheria Community Center & Tribal Office.”
+  - src: /images/renewable-energy/05b.jpg
     alt: 'An electric vehicle charging station in front of a building with a sign reading “Electric Vehicle Charging Station: An investment in our community by the Blue Lake Rancheria Tribe.”'
 - type: p
-  text: The project later launched as Access Clean California. Its Benefits Finder grew out of the tool we prototyped, and lets people apply to several programs at once with a single income check.
+  text: The project later launched as [Access Clean California](https://accesscleanca.org/). Its Benefits Finder grew out of the tool we prototyped, and lets people apply to several programs at once with a single income check.
 - type: stats
   label: Access Clean California’s reach
   items:
@@ -116,6 +118,15 @@ blocks:
   - number: 20+
     text: nonprofits, community-based organizations, and tribal groups in its outreach network.
     source: Access Clean California
+- type: plate
+  photos: 1
+  orientation: landscape
+  caption: One Stop Shop went through multiple rounds of prototype testing and piloting before eventually launching as Access Clean California
+  credit: null
+  images:
+  - src: /images/renewable-energy/06.jpg
+    alt: 'Four screens from the One Stop Shop prototype side by side: a questionnaire to find the right fit, a list of matching programs, a step to include additional benefits, and a summary of how much the household could apply for.'
+    ratio: 16 / 9
 - type: h2
   text: What I’ve learned
 - type: p
@@ -134,10 +145,10 @@ blocks:
   heading: Teams and roles
   items:
   - title: 'Tanzania: Off Grid Electric'
-    text: 'UX lead with Catapult Design. Client: Off Grid Electric.'
+    text: 'UX lead with [Catapult Design](https://www.catapultdesign.org/). Client: Off Grid Electric.'
   - title: 'India: d.light'
-    text: '[Role]. Client: d.light.'
+    text: '[Role]. Client: [d.light](https://dlight.com/).'
   - title: 'Kenya: d.light'
-    text: 'Project lead. Client: d.light.'
+    text: 'Project lead. Client: [d.light](https://dlight.com/).'
   - title: California
-    text: 'UX design lead with Blue State. Client: GRID Alternatives, for the California Air Resources Board.'
+    text: 'UX design lead with [Blue State](https://www.bluestate.co/). Client: [GRID Alternatives](https://gridalternatives.org/), for the [California Air Resources Board](https://ww2.arb.ca.gov/).'

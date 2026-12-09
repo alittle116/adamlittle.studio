@@ -108,7 +108,7 @@ Lowercase, hyphenated, no trailing file extensions. Case study pages sit under t
 | Case study: Mobile money and financial inclusion | `/design-consulting/mobile-money` |
 | Case study: Civic design | `/design-consulting/civic-design` |
 | Case study: GRID Alternatives (One Stop Shop) | `/design-consulting/grid-alternatives` |
-| Case study: Renewable energy | `/design-consulting/renewable-energy` |
+| Case study: Clean energy access | `/design-consulting/clean-energy-access` |
 | Future consulting case studies | `/design-consulting/<project-slug>` |
 | Lab | `/lab` |
 | Lab project: Garden planner | `/lab/garden-planner` |
@@ -118,13 +118,13 @@ Lowercase, hyphenated, no trailing file extensions. Case study pages sit under t
 
 - Each case study's `slug` in the content model is the last part of its URL (for example `generative-design`).
 - A "See the work →" link on the Teaching or Design consulting page goes to that case study's URL.
-- `/ux-consulting` forwards to `/design-consulting` (Astro `redirects` in `astro.config.mjs`; GitHub Pages can't send a true 301, so it's a forwarding page).
+- `/ux-consulting` forwards to `/design-consulting`, and `/design-consulting/renewable-energy` (the case study's old name) forwards to `/design-consulting/clean-energy-access` (Astro `redirects` in `astro.config.mjs`; GitHub Pages can't send a true 301, so it's a forwarding page).
 - The sitemap lists every page above except the 404.
 
 ### Home
 1. Header.
 2. **Intro:** the opening statement in Display and one paragraph in the Lead style, columns 1–7. Columns 9–12 stay empty for now. Use the exact copy in Figma.
-3. **Featured case studies:** no section label. Four cards in a row, each 3 columns wide (282px): a 3:4 photo (282 × 376), then the case study's guiding question in Roboto Serif Italic 20/28 with its index number (01 to 04) in cobalt Roboto Serif Regular 20/28 to its left, like a figure number. Under the question, aligned with it, "See the work →" in cobalt. No project name or category line above the question (use the project name in the link's accessible name, for example "Read the Video Prototyping case study"). The whole card is one link to the case study page. Order: 01 Generative Design, 02 Civic design, 03 Video Prototyping, 04 Renewable energy. On mobile, the cards stack in one column. Data: `featured: true` and `order` on each case study page.
+3. **Featured case studies:** no section label. Four cards in a row, each 3 columns wide (282px): a 3:4 photo (282 × 376), then the case study's guiding question in Roboto Serif Italic 20/28 with its index number (01 to 04) in cobalt Roboto Serif Regular 20/28 to its left, like a figure number. Under the question, aligned with it, "See the work →" in cobalt. No project name or category line above the question (use the project name in the link's accessible name, for example "Read the Video Prototyping case study"). The whole card is one link to the case study page. Order: 01 Generative Design, 02 Civic design, 03 Video Prototyping, 04 Clean energy access. On mobile, the cards stack in one column. Data: `featured: true` and `order` on each case study page.
 On mobile: the four cards stack in one column, full width with a 4:3 photo, 40px apart, number above the question as on desktop.
 4. **Offerings:** two chartreuse cards side by side (6 columns each, 588px, equal height, 40px padding): the practice name in H2 (no number), a one-sentence description, and a cobalt Button ("Browse teaching and workshops →" to `/teaching`, "Browse design consulting →" to `/design-consulting`). Buttons sit at the bottom of each card. On mobile, the cards stack.
 5. Footer and end bar.
@@ -148,7 +148,7 @@ No Currently box; the homepage has no content that needs updating each term. The
 
 ### Design consulting
 1. Title and intro paragraph.
-2. **Case studies** (six, in order): 01 Civic design, 02 Renewable energy, 03 Mobile money and financial inclusion, 04 ClearSpend, 05 Open Supply Hub, 06 GRID Alternatives. Same simplified format. Entries with a page show "See the work →", since several are themes rather than single projects. The d.light entry is hidden in Figma and is not built (its story now lives in Renewable energy).
+2. **Case studies** (six, in order): 01 Civic design, 02 Clean energy access, 03 Mobile money and financial inclusion, 04 ClearSpend, 05 Open Supply Hub, 06 GRID Alternatives. Same simplified format. Entries with a page show "See the work →", since several are themes rather than single projects. The d.light entry is hidden in Figma and is not built (its story now lives in Clean energy access).
 3. **Clients and collaborators:** chartreuse module of typeset client names in labeled groups (no logos).
 4. Footer and end bar.
 
