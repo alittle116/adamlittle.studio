@@ -5,9 +5,9 @@ order: 0
 back:
   label: Design consulting
   href: /design-consulting
-label: Civic design · California, Maine, Colorado, and federal
+label: Civic design · California Office of Data & Innovation, MapLight, Lab@OPM
 question: How can government earn people’s trust by delivering services that work?
-summary: Across four projects, I’ve worked with government and civic organizations to make public services more effective and easier to use.
+summary: I’ve worked with government teams to make public services more effective and easier to use.
 hero:
   type: carousel
   caption: '[Caption: covid19.ca.gov on a phone]'
@@ -32,11 +32,11 @@ blocks:
 - type: plate
   photos: 2
   orientation: landscape
-  caption: covid19.ca.gov · California Office of Digital Innovation
+  caption: covid19.ca.gov · California Office of Data & Innovation
   credit: '[Credit]'
   images: []
 - type: p
-  text: 'At the California Office of Digital Innovation (ODI), I was a design lead on covid19.ca.gov, the state’s official COVID-19 website. With guidance changing every week, the site had to work for every Californian, on any device. These are two examples of principles shaped the work:'
+  text: 'At the [California Office of Data & Innovation (ODI)](https://innovation.ca.gov/), I was a design lead on covid19.ca.gov, the state’s official COVID-19 website. With guidance changing every week, the site had to work for every Californian, on any device. These are two examples of principles shaped the work:'
 - type: list
   items:
   - lead: Performance is an equity issue.
@@ -76,7 +76,7 @@ blocks:
 - type: h3
   text: 'Making democracy transparent: Campaign finance disclosure'
 - type: p
-  text: 'With MapLight, a nonpartisan nonprofit that builds technology to improve democracy, I’ve worked on modernizing campaign finance disclosure: how candidates and committees report where their money comes from and how they spend it, and how the public can see it.'
+  text: 'With [MapLight](https://www.maplight.org/), a nonpartisan nonprofit that builds technology to improve democracy, I’ve worked on modernizing campaign finance disclosure: how candidates and committees report where their money comes from and how they spend it, and how the public can see it.'
 - type: plate
   photos: 2
   orientation: landscape
@@ -88,7 +88,7 @@ blocks:
 - type: h3
   text: 'Building capacity: Prototyping for Service Design'
 - type: p
-  text: 'Better services also depend on the people inside government. The Lab at OPM hosted Summer Design School at Oakland City Hall: a week of workshops, studio time, and visits to innovation hubs for government employees who were new to human-centered design. With GRID Impact, I led the workshop Prototyping for Service Design.'
+  text: 'Better services also depend on the people inside government. [The Lab at OPM](https://www.opm.gov/) hosted Summer Design School at Oakland City Hall: a week of workshops, studio time, and visits to innovation hubs for government employees who were new to human-centered design. With [GRID Impact](https://gridimpact.org/), I led the workshop Prototyping for Service Design.'
 - type: p
   text: 'Services are mostly intangible experiences, which makes them hard to prototype. The workshop introduced service design and its vocabulary, then had participants practice two methods: service blueprinting, to map how a service works behind the scenes, and experience prototyping, to act out a service and test it with real users.'
 - type: plate
@@ -96,15 +96,17 @@ blocks:
   orientation: landscape
   caption: Prototyping for Service Design · Summer Design School, Oakland City Hall
   credit: 'Photo: [Name]'
-  images: []
+  images:
+  - src: /images/civic-design/06.jpg
+    alt: A Summer Design School 2018 poster on an easel at the front of a classroom, where workshop participants sit at tables and one stands at a whiteboard mapping a service blueprint with sticky notes. A slide on the wall reads “Service Blueprinting.”
 - type: team
   heading: Teams and roles
   items:
   - title: covid19.ca.gov
-    text: Design lead, California Office of Digital Innovation (ODI).
+    text: Design lead, [California Office of Data & Innovation (ODI)](https://innovation.ca.gov/).
   - title: California Design System
-    text: Design lead, California Office of Digital Innovation (ODI).
+    text: Design lead, [California Office of Data & Innovation (ODI)](https://innovation.ca.gov/).
   - title: Campaign finance disclosure
-    text: Consultant with MapLight, first for the California Secretary of State, then on MapLight’s own platform.
+    text: Consultant with [MapLight](https://www.maplight.org/), first for the California Secretary of State, then on MapLight’s own platform.
   - title: Summer Design School
-    text: 'Workshop lead with GRID Impact. Host: The Lab at OPM.'
+    text: 'Workshop lead with [GRID Impact](https://gridimpact.org/). Host: [The Lab at OPM](https://www.opm.gov/).'
