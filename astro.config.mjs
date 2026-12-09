@@ -14,8 +14,9 @@ export default defineConfig({
   redirects: {
     '/ux-consulting': `${prefix}/design-consulting`,
     '/design-consulting/renewable-energy': `${prefix}/design-consulting/clean-energy-access`,
+    '/design-consulting/grid-alternatives': `${prefix}/design-consulting/clean-energy-access`,
   },
   integrations: [
-    sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/ux-consulting') && !page.includes('/renewable-energy') }),
+    sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/ux-consulting') && !page.includes('/renewable-energy') && !page.includes('/grid-alternatives') }),
   ],
 });

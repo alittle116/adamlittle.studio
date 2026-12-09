@@ -16,9 +16,6 @@ Pulled from the Figma file on 2026-12-08. Everything in brackets on a live page 
 - Year range in the label (2014–[Year]).
 - d.light: what you learned from testing in Kenya, and what changed in the design.
 
-### GRID Alternatives
-- Year in the label.
-
 ### Teaching and workshops
 - One "[placeholder]" field in a case study entry (check in Figma).
 
@@ -28,7 +25,6 @@ Pulled from the Figma file on 2026-12-08. Everything in brackets on a live page 
 ## Captions and credits (needed when photos go in)
 - Design consulting: covid19.ca.gov and the California Design System; Tanzania or Kenya field research; ClearSpend screens; Open Supply Hub on mobile; one more placeholder caption.
 - Civic design: photos for figures 1–3 (header slider, covid19.ca.gov, What’s Open) and figure 5 (One Stop Shop); credits for figures 4 and 7.
-- GRID Alternatives: the One Stop Shop website; credits.
 - Garden planner: hero caption and credit; figure 02 caption.
 - About strip: built automatically from case study photos (project names come from the pages).
 
