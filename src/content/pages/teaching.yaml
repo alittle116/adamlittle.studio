@@ -72,4 +72,4 @@ module:
     - title: Team workshops
       items:
         - { title: Data Fellows Bootcamp, institution: "United Nations Office for the Coordination of Humanitarian Affairs (OCHA) & CIID", location: "The Hague, Netherlands" }
-        - { title: Design Sprint for Uptake of Mobile Money, institution: "BRAC Innovation Lab & GRID Impact", location: "Dhaka, Bangladesh" }
+        - { title: Design Sprint for Uptake of Mobile Money, institution: "BRAC Social Innovation Lab & GRID Impact", location: "Dhaka, Bangladesh" }
