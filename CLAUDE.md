@@ -131,7 +131,7 @@ No Currently box; the homepage has no content that needs updating each term. The
 ### About
 1. **Figure strip:** directly under the header, a full-width row of photos at one row height (288px desktop, 180px mobile), each keeping its own aspect ratio so widths vary, with a little size variation (each photo scaled between about 80% and 100% of the row height, so it feels like photos from different cameras and times), bottom-aligned so the figure numbers line up. It starts at column 1 and runs off the right edge of the page (break it out of the content column). The photos come from Adam's "about" image folder and are listed, with alt text and pixel size, under `strip` in `src/content/pages/about.yaml` (files in `public/images/about/`). They're shown in a new random order on each page load. Each caption is only a cobalt figure number (1, 2, 3… in display order): no caption text or link. It moves on its own; see behaviors.
 2. **Title** (H1, currently "Independent UX research, design and workshop facilitation.") and the bio paragraphs.
-3. **Margin notes** beside three of the bio paragraphs (see Figma for which).
+3. No margin notes (Adam removed them).
 4. **"Download CV (PDF) ↓"** link after the bio, pointing to a PDF in the repo.
 5. **Working together:** chartreuse module with heading, intro line, three kinds of work in columns (title plus description, no numbers), and a closing line with links to office hours and email.
 6. Footer and end bar.
