@@ -12,7 +12,9 @@ hero:
   type: carousel
   caption: Public services earn trust when they work for everyone. On covid19.ca.gov, that meant clear answers to urgent questions, fast on any phone.
   credit: California Office of Data & Innovation
-  images: []
+  images:
+  - src: /images/civic-design/01.jpg
+    alt: 'A hand holding a phone outdoors, showing covid19.ca.gov. Under the heading “People want to know” is a list of questions, each with an arrow button: What’s open in my county? Where can I get a test? What are the symptoms and risks? Can I get financial help? How are schools and colleges reopening? Who should wear a mask? A “For businesses” section starts below.'
 blocks:
 - type: h2
   text: Why civic design
