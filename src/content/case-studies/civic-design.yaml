@@ -75,7 +75,7 @@ blocks:
 - type: plate
   photos: 1
   orientation: landscape
-  caption: cannabis.ca.gov · Department of Cannabis Control
+  caption: cannabis.ca.gov was the first site to adopt the California Design System.
   credit: null
   images:
   - src: /images/civic-design/05.jpg
@@ -136,7 +136,7 @@ blocks:
   photos: 2
   orientation: landscape
   caption: Prototyping for Service Design · Summer Design School, Oakland City Hall
-  credit: 'Photo: [Name]'
+  credit: null
   images:
   - src: /images/civic-design/08a.jpg
     alt: A Summer Design School 2018 poster on an easel at the front of a classroom, where workshop participants sit at tables and one stands at a whiteboard mapping a service blueprint with sticky notes. A slide on the wall reads “Service Blueprinting.”
@@ -146,10 +146,10 @@ blocks:
   heading: Teams and roles
   items:
   - title: covid19.ca.gov
-    text: Design lead, [California Office of Data & Innovation (ODI)](https://innovation.ca.gov/).
+    text: Design lead, California Office of Data & Innovation (ODI).
   - title: California Design System
-    text: Design lead, [California Office of Data & Innovation (ODI)](https://innovation.ca.gov/).
+    text: Design lead, California Office of Data & Innovation (ODI).
   - title: Campaign finance disclosure
-    text: Consultant with [MapLight](https://www.maplight.org/), first for the California Secretary of State, then on MapLight’s own platform.
+    text: Consultant with MapLight, first for the California Secretary of State, then on MapLight’s own platform.
   - title: Summer Design School
-    text: 'Workshop lead with [GRID Impact](https://gridimpact.org/). Host: [The Lab at OPM](https://www.opm.gov/).'
+    text: 'Workshop lead with GRID Impact. Host: The Lab at OPM.'
