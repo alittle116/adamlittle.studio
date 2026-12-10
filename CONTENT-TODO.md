@@ -13,7 +13,6 @@ Pulled from the Figma file on 2026-12-08. Everything in brackets on a live page 
 - Built with: sources for frost dates, soil temperature, and the weather forecast.
 
 ### Clean energy access
-- Year range in the label (2014–[Year]).
 
 ### Teaching and workshops
 - One "[placeholder]" field in a case study entry (check in Figma).
