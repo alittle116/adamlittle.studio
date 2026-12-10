@@ -118,6 +118,20 @@ blocks:
     credit: Bettie Moeckel
 - type: p
   text: 'Working with data didn’t get its own exercise. Instead, it became the core of the final project: every poster system had to use at least one real input, such as event dates or performer names, so the data itself shapes what each poster looks like.'
+- type: plate
+  photos: 2
+  orientation: portrait
+  caption: An “Express Yourself” campaign for Rhode Skin that invites people to draw their own posters using Rhode products.
+  credit: Elle Bryant
+  images:
+  - video: /images/generative-design/07a.mp4
+    poster: /images/generative-design/07a.jpg
+    ratio: 994 / 1400
+    alt: 'A screen recording of a poster being drawn. On a gray poster reading “RHODE SKIN, Spring Collection 2027, Express Yourself,” the cursor stamps white splatter shapes, paints soft pink brush strokes, and adds glossy pink bands behind the title. A small label names each brush as it changes: Glazing Milk, Pocket Blush, and Peptide Lip Gloss.'
+  - video: /images/generative-design/07b.mp4
+    poster: /images/generative-design/07b.jpg
+    ratio: 994 / 1400
+    alt: Three finished posters from the campaign, shown one after another in a black frame leaning against a wall, each with a different mix of white splatters and pink strokes around the title “RHODE SKIN.”
 - type: h2
   text: Outcomes
 - type: p
