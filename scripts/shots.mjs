@@ -105,7 +105,7 @@ for (const [vw, vh, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(base + '/teaching/generative-design', { waitUntil: 'networkidle' });
-  const btn = page.locator('.plate-3 .plate-zoom').nth(1);
+  const btn = page.locator('.plate-zoom:has(video[poster*="06b"])').first();
   await btn.scrollIntoViewIfNeeded();
   await btn.click();
   await page.waitForTimeout(1500);
