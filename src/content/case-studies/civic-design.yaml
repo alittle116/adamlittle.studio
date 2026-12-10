@@ -30,17 +30,11 @@ blocks:
 - type: h3
   text: 'Meeting everyone’s needs: covid19.ca.gov'
 - type: plate
-  photos: 3
+  photos: 2
   orientation: landscape
-  caption: The homepage COVID-19 tracker in August 2020, November 2020, and December 2021 · covid19.ca.gov
-  credit: null
-  images:
-  - src: /images/civic-design/tracker-1.jpg
-    alt: 'The first COVID-19 tracker, headed “California numbers”: three white boxes on a blue background showing total cases, total deaths, and tests reported, updated August 1, 2020.'
-  - src: /images/civic-design/tracker-2.jpg
-    alt: 'A later tracker headed “Tracking COVID-19” in orange: cases, deaths, and tests listed in a dark blue panel, with County map and State dashboard buttons, updated November 7, 2020.'
-  - src: /images/civic-design/tracker-3.jpg
-    alt: 'The December 2021 tracker, “Tracking COVID-19 in CA”: four cards for vaccines administered, cases, deaths, and tests, each with totals, daily averages, and an eight-week chart.'
+  caption: covid19.ca.gov · California Office of Data & Innovation
+  credit: '[Credit]'
+  images: []
 - type: p
   text: 'At the [California Office of Data & Innovation (ODI)](https://innovation.ca.gov/), I was a design lead on covid19.ca.gov, the state’s official COVID-19 website. With guidance changing every week, the site had to work for every Californian, on any device. These are two examples of principles shaped the work:'
 - type: list
@@ -74,7 +68,7 @@ blocks:
   images:
   - src: /images/civic-design/04.jpg
     ratio: 1361 / 765
-    alt: 'Two pages from the California Design System website. On the left, the home page: “Meet the California Design System,” with a geometric bear illustration and cards for principles, content and design guides, and the component library. On the right, a sign-up form and a section called “Who’s using the Design System” featuring the Department of Cannabis Control and Broadband for All, with a “Did you find what you were looking for?” feedback bar below.'
+    alt: "Two pages from the California Design System website. On the left, the home page: “Meet the California Design System,” with a geometric bear illustration and cards for principles, content and design guides, and the component library. On the right, a sign-up form and a section called “Who’s using the Design System” featuring the Department of Cannabis Control and Broadband for All, with a “Did you find what you were looking for?” feedback bar below."
   aside:
   - type: note
     text: Write down what works, so the next team doesn’t start from scratch.
@@ -106,6 +100,7 @@ blocks:
 - type: plate
   photos: 1
   orientation: landscape
+  # Confidential figure: a typeset note shown in place of photos.
   confidential: The screens from this project are confidential.
   caption: Campaign finance disclosure · MapLight
   credit: null
