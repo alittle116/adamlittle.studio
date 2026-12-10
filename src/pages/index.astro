@@ -25,26 +25,30 @@ for (const g of home.groups) {
       <p class="lead">{home.intro}</p>
     </section>
 
-    {groups.map((g, gi) => (
-      <section class="practice" aria-labelledby={`practice-${gi + 1}`}>
-        <div class="practice-head">
-          <div class="practice-text">
-            <h2 class="h2" id={`practice-${gi + 1}`}><span class="sec-num">{gi + 1}.</span> {g.title}</h2>
-            <p>{g.text}</p>
+    <section class="work" aria-labelledby="selected-work">
+      <h2 class="h1" id="selected-work">Selected work</h2>
+      {groups.map((g, gi) => (
+        <section class="practice" aria-labelledby={`practice-${gi + 1}`}>
+          <div class="practice-head">
+            <div class="practice-text">
+              <h3 class="h3" id={`practice-${gi + 1}`}>{g.title}</h3>
+              <p>{g.text}</p>
+            </div>
+            <a class="cta" href={url(g.href)}>{g.link}</a>
           </div>
-          <a class="cta" href={url(g.href)}>{g.link}</a>
-        </div>
-        <div class:list={['practice-cards', g.items.length === 2 ? 'two' : 'three']}>
-          {g.items.map((c) => (
-            <a class="card" href={url(c.href)}>
-              <div class="media"><Photo image={c.image} shape="landscape" /></div>
-              <p class="q">{c.d.question}</p>
-              <span class="cta">See the work<span class="visually-hidden">: {c.d.title}</span> →</span>
-            </a>
-          ))}
-        </div>
-      </section>
-    ))}
+          <div class:list={['practice-cards', g.items.length === 2 ? 'two' : 'three']}>
+            {g.items.map((c, i) => (
+              <a class="card" href={url(c.href)}>
+                <div class="media"><Photo image={c.image} shape="landscape" /></div>
+                <p class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+                <p class="q">{c.d.question}</p>
+                <span class="cta">See the work<span class="visually-hidden">: {c.d.title}</span> →</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
   </div>
 </Base>
 
@@ -55,11 +59,19 @@ for (const g of home.groups) {
   .home-intro .display {
     margin-bottom: 24px;
   }
-  .practice {
-    margin-top: 104px;
+  .work {
+    margin-top: 88px;
+    padding-top: 80px;
+    border-top: 1px solid var(--rule);
+  }
+  .work > .h1 {
+    margin-bottom: 40px;
   }
   .practice + .practice {
     margin-top: 80px;
+  }
+  .practice .card .num {
+    margin-bottom: 8px;
   }
   .practice-head {
     display: flex;
@@ -71,11 +83,8 @@ for (const g of home.groups) {
   .practice-text {
     max-width: 690px;
   }
-  .practice-text .h2 {
+  .practice-text .h3 {
     margin-bottom: 8px;
-  }
-  .sec-num {
-    color: var(--cobalt);
   }
   .practice-head .cta {
     flex: none;
@@ -97,7 +106,13 @@ for (const g of home.groups) {
     .home-intro .display {
       margin-bottom: 20px;
     }
-    .practice,
+    .work {
+      margin-top: 48px;
+      padding-top: 48px;
+    }
+    .work > .h1 {
+      margin-bottom: 32px;
+    }
     .practice + .practice {
       margin-top: 56px;
     }
