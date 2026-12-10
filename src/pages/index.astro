@@ -5,12 +5,18 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { pageData } from '../lib/site';
 const home = await pageData('home');
-const cards = [];
-for (const id of home.featured) {
-  const e = await getEntry('caseStudies', id);
-  if (e) cards.push({ id, d: e.data, href: `/${e.data.practice}/${id}` });
+const groups = [];
+for (const g of home.groups) {
+  const items = [];
+  for (const id of g.items) {
+    const e = await getEntry('caseStudies', id);
+    if (!e) continue;
+    const first = e.data.hero?.images?.[0];
+    // Thumbnails are always cropped to 3:2, whatever shape the hero photo is.
+    items.push({ d: e.data, href: `/${e.data.practice}/${id}`, image: first ? { ...first, ratio: undefined } : null });
+  }
+  groups.push({ ...g, items });
 }
-const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <Base title={home.title} description={home.description}>
   <div class="container home">
@@ -19,26 +25,26 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       <p class="lead">{home.intro}</p>
     </section>
 
-    <section class="home-cards" aria-label="Featured case studies">
-      {cards.map((c, i) => (
-        <a class="card" href={url(c.href)}>
-          <div class="media"><Photo image={c.d.cardImage || c.d.hero?.images?.[0]} shape="card" /></div>
-          <p class="num" aria-hidden="true">{pad(i)}</p>
-          <p class="q">{c.d.question}</p>
-          <span class="cta">See the work<span class="visually-hidden">: {c.d.title}</span> →</span>
-        </a>
-      ))}
-    </section>
-
-    <section class="offerings" aria-label="Ways to work together">
-      {home.offerings.map((o: any) => (
-        <div class="offering">
-          <h2 class="h2">{o.title}</h2>
-          <p>{o.text}</p>
-          <a class="button" href={url(o.href)}>{o.button}</a>
+    {groups.map((g, gi) => (
+      <section class="practice" aria-labelledby={`practice-${gi + 1}`}>
+        <div class="practice-head">
+          <div class="practice-text">
+            <h2 class="h2" id={`practice-${gi + 1}`}><span class="sec-num">{gi + 1}.</span> {g.title}</h2>
+            <p>{g.text}</p>
+          </div>
+          <a class="cta" href={url(g.href)}>{g.link}</a>
         </div>
-      ))}
-    </section>
+        <div class:list={['practice-cards', g.items.length === 2 ? 'two' : 'three']}>
+          {g.items.map((c) => (
+            <a class="card" href={url(c.href)}>
+              <div class="media"><Photo image={c.image} shape="landscape" /></div>
+              <p class="q">{c.d.question}</p>
+              <span class="cta">See the work<span class="visually-hidden">: {c.d.title}</span> →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </Base>
 
@@ -49,34 +55,40 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .home-intro .display {
     margin-bottom: 24px;
   }
-  .home-cards {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
-    margin-top: 96px;
+  .practice {
+    margin-top: 104px;
   }
-  .home-cards .num {
-    margin-bottom: 10px;
+  .practice + .practice {
+    margin-top: 80px;
   }
-  .offerings {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    margin-top: 96px;
-  }
-  .offering {
+  .practice-head {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    background: var(--chartreuse);
-    padding: 40px;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 32px;
   }
-  .offering .button {
-    margin-top: auto;
+  .practice-text {
+    max-width: 690px;
   }
-  .offering p {
+  .practice-text .h2 {
     margin-bottom: 8px;
+  }
+  .sec-num {
+    color: var(--cobalt);
+  }
+  .practice-head .cta {
+    flex: none;
+  }
+  .practice-cards {
+    display: grid;
+    gap: 24px;
+  }
+  .practice-cards.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .practice-cards.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   @media (max-width: 999px) {
     .home-intro {
@@ -85,25 +97,20 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     .home-intro .display {
       margin-bottom: 20px;
     }
-    .home-cards {
-      grid-template-columns: 1fr;
-      gap: 40px;
-      margin-top: 48px;
-    }
-    .home-cards :global(.ph),
-    .home-cards :global(.fig-img) {
-      aspect-ratio: 4 / 3 !important;
-    }
-    .offerings {
-      grid-template-columns: 1fr;
-      gap: 20px;
+    .practice,
+    .practice + .practice {
       margin-top: 56px;
     }
-    .offering {
-      padding: 28px 24px;
+    .practice-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
     }
-    .offering .button {
-      width: 100%;
+    .practice-cards.three,
+    .practice-cards.two {
+      grid-template-columns: 1fr;
+      gap: 40px;
     }
   }
 </style>
