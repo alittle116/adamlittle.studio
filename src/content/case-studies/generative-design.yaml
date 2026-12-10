@@ -10,25 +10,33 @@ question: What changes when designers use code to design systems instead of outp
 summary: 'A seven-week studio course at DAAP that introduces second-year design students to generative design: designing the systems and rules that produce visual work, rather than the work itself. Students make the systems with code in p5.js.'
 hero:
   type: carousel
-  caption: Posters for Nascar races using generative designs created in p5.js.
-  credit: Sanjhi Goswami
+  caption: Posters for South Haven Blueberry Festival using generative designs created in p5.js.
+  credit: Sophia Karras
   images:
   - src: /images/generative-design/01a.jpg
-    alt: Three posters on a fence for a racing event, each filled with looping ellipses in a different set of colors and a driver’s name.
-    caption: Posters for Nascar races using generative designs created in p5.js.
-    credit: Sanjhi Goswami
+    alt: Three blue posters for the South Haven Blueberry Festival in a window on a concrete wall, each with a different pattern of overlapping blue circles behind the title.
+    caption: Posters for South Haven Blueberry Festival using generative designs created in p5.js.
+    credit: Sophia Karras
   - src: /images/generative-design/01b.jpg
     alt: Three banners hung between stone columns for an orchestra series, each with a different arrangement of circles and short lines.
     caption: Banners for CSO concerts using generative designs created in p5.js.
     credit: Allison Lange
   - src: /images/generative-design/01c.jpg
-    alt: Three posters for WEBN Riverfest in Cincinnati, each showing a different generated fireworks display.
-    caption: Posters for the WEBN firework show using generative designs created in p5.js.
-    credit: Brayden Petrelle
+    alt: Three posters on a fence for a racing event, each filled with looping ellipses in a different set of colors and a driver’s name.
+    caption: Posters for Nascar races using generative designs created in p5.js.
+    credit: Sanjhi Goswami
   - src: /images/generative-design/01d.jpg
-    alt: Murals for the Louder Than Life festival with black and white barcode-like stripes on bright green walls along a street.
+    alt: Murals for the Louder Than Life festival with black and white barcode-like stripes on bright green walls along a street, one for each day of the festival.
     caption: Murals for the Louder Than Life music festival using generative designs created in p5.js.
     credit: Monica Keith
+  - src: /images/generative-design/01e.jpg
+    alt: Three LA28 Summer Olympics posters for the USA, China, and Japan on signs in a park, each with a different burst of colored strokes.
+    caption: Posters for Summer Olympics in LA using generative designs created in p5.js.
+    credit: Alex Waters
+  - src: /images/generative-design/01f.jpg
+    alt: Three WEBN Riverfest posters on a concrete wall, each showing a different generated fireworks display on black.
+    caption: Posters for the WEBN firework show using generative designs created in p5.js.
+    credit: Brayden Petrelle
 blocks:
 - type: h2
   text: 'The final project: Dynamic campaign branding'
@@ -96,26 +104,18 @@ blocks:
   text: Students made interactive drawing machines that respond to other people’s mouse or keyboard input. Every drawing a visitor makes is different, but they all share the same visual personality.
 - type: h3
   text: 'Concept 4: Working with data'
-- type: slideshow
-  caption: Posters for Summer Olympics in LA using generative designs created in p5.js.
-  credit: Alex Waters
+- type: plate
+  photos: 3
+  orientation: landscape
+  caption: This project expresses the intensity and competitive energy of Formula 1 by creating a generative system driven by speed, acceleration, and movement.
+  credit: Megan Daniels
   images:
-  - src: /images/generative-design/05a.jpg
-    alt: Three LA28 Summer Olympics posters for the USA, China, and Japan, each with a different burst of colored strokes.
-    caption: Posters for Summer Olympics in LA using generative designs created in p5.js.
-    credit: Alex Waters
-  - src: /images/generative-design/05b.jpg
-    alt: Three posters for the South Haven Blueberry Festival with different patterns of blue circles behind the title.
-    caption: Posters for South Haven Blueberry Festival using generative designs created in p5.js.
-    credit: Sophia Karras
-  - src: /images/generative-design/05c.jpg
-    alt: Three Las Vegas Grand Prix posters on a concrete wall, each with a different set of colorful curving stripes, as a person walks past.
-    caption: Posters for Formula 1 races using generative designs created in p5.js.
-    credit: Megan Daniels
-  - src: /images/generative-design/05d.jpg
-    alt: Three Rocky Horror Show posters, each featuring a different cast member surrounded by a different scatter of shapes.
-    caption: Posters for the Carnegie’s production of the Rocky Horror Picture Show using generative designs created in p5.js.
-    credit: Bettie Moeckel
+  - src: /images/generative-design/06a.jpg
+    alt: 'Step 1, explorations in code: five early sketches of thick curving stripes in red, orange, teal, and blue, some on cream and one on black.'
+  - src: /images/generative-design/06b.jpg
+    alt: 'Step 2, final posters: three Formula 1 posters for the Las Vegas, Qatar, and Abu Dhabi Grand Prix, each with a different sweep of colorful stripes shaped like a racetrack.'
+  - src: /images/generative-design/06c.jpg
+    alt: 'Step 3, mockup: the Qatar Grand Prix poster lit up in a bus shelter on a rainy street at night, with a person waiting on the bench.'
 - type: p
   text: 'Working with data didn’t get its own exercise. Instead, it became the core of the final project: every poster system had to use at least one real input, such as event dates or performer names, so the data itself shapes what each poster looks like.'
 - type: plate
