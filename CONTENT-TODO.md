@@ -14,7 +14,6 @@ Pulled from the Figma file on 2026-12-08. Everything in brackets on a live page 
 
 ### Clean energy access
 - Year range in the label (2014–[Year]).
-- d.light: what you learned from testing in Kenya, and what changed in the design.
 
 ### Teaching and workshops
 - One "[placeholder]" field in a case study entry (check in Figma).

@@ -130,9 +130,6 @@ blocks:
     alt: Hands holding a smartphone showing a clickable prototype of a money transfer app with icons and an amount in rupees.
 - type: p
   text: Literacy was another barrier. Most mobile money ran on USSD menus on basic phones, so the whole experience was text, which left out people who couldn’t read. In Pakistan, while designing a [UX/UI toolkit for mobile money providers](https://www.gridimpact.org/works/smartphone-user-interface-user-experience-design-mobile-money/), one woman showed us how she color-coded her contacts so she could find the person she wanted to call.
-  aside:
-  - type: note
-    text: Design for how people already work around a system, not how the system expects them to work.
 - type: p
   text: Smartphones were spreading quickly in Pakistan, so we made a clickable prototype of an app that used color, icons, and other visual cues to work for people with low literacy.
 - type: h2

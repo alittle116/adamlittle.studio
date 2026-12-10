@@ -11,7 +11,7 @@ entries:
     media: { type: carousel, caption: "[Caption: covid19.ca.gov and the California Design System]" }
   - title: Clean energy access
     question: What does it take for clean energy to reach the people who need it most?
-    description: "Three projects at different points in a household’s journey to clean energy: an app for solar sales and installation agents in rural Tanzania, a smart solar home app for d.light customers in Kenya, and a website helping low-income Californians qualify for clean transportation and energy programs."
+    description: "Since 2014, I’ve worked on one design challenge in different forms: making clean energy something people can afford, understand, and trust, especially households living off the grid or on low incomes."
     page: clean-energy-access
     media:
       type: single
@@ -25,10 +25,10 @@ entries:
     page: mobile-money
     media:
       type: single
-      caption: "At the time of this work, many of the services were delivered via USSD and SMS."
+      caption: "Mobile money worked on basic phones like these, so people could send, receive, and save money without a smartphone, a bank branch, or an internet connection."
       images:
         - src: /images/mobile-money/01.jpg
-          alt: "Hands holding out two basic feature phones, one red and one dark blue."
+          alt: "A man holding out two basic feature phones, one red and one dark blue."
   - title: ClearSpend
     question: How can advanced spend controls feel simple enough for small businesses and their bookkeepers?
     description: ClearSpend is an expense management and spend control platform for small businesses and their bookkeepers. Before launch, our team worked with the founders to prototype a proof of concept, then led product design from the ground up as ClearSpend’s embedded design team, shaping both the product and the role of design in a fast-growing startup. Less than a year after its founding, ClearSpend had a working product, active customers, and 10 sales demos a day.

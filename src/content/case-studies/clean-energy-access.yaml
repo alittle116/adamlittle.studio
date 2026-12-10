@@ -7,7 +7,7 @@ back:
   href: /design-consulting
 label: Clean energy access · 2014–[Year] · Tanzania, India, Kenya, California
 question: What does it take for clean energy to reach the people who need it most?
-summary: 'Since 2014, I’ve designed tools for the people who sell, use, and qualify for clean energy: agents selling solar on pay-as-you-go in rural Tanzania, off-grid families managing a smart solar home in Kenya, and low-income Californians applying for clean transportation and energy programs.'
+summary: 'Since 2014, I’ve worked on one design challenge in different forms: making clean energy something people can afford, understand, and trust, especially households living off the grid or on low incomes.'
 hero:
   type: carousel
   caption: d.light is known around the world for the design of their solar lanterns. My work with them explored various digital and service experiences.
@@ -20,13 +20,10 @@ blocks:
   text: The hard part isn’t the technology
 - type: p
   text: Solar panels, batteries, and electric vehicles keep getting cheaper and better. But a working technology doesn’t reach anyone on its own. It has to be sold, installed, paid for, understood, and trusted, often by people who have never owned anything like it and can least afford for it to go wrong. My work in clean energy has focused on that gap.
-  aside:
-  - type: note
-    text: Clean energy only counts if people can get it, afford it, and trust it.
 - type: h2
   text: Financing solar systems with mobile money
 - type: p
-  text: Pay-as-you-go made solar affordable for off-grid households. Instead of paying for a system up front, customers paid in small amounts over time, using mobile money. The model depends on agents, who sell the systems, install them, and collect payments. For many customers, the agent is the only contact they have with the company.
+  text: In many developing countries, mobile phones made a new way of paying for solar possible. Instead of buying a system up front, customers paid in small amounts over time with [mobile money](/design-consulting/mobile-money), often from a basic phone. The model depends on agents, who sell and install the systems and help customers understand and keep up with their payments. For many customers, the agent is the only contact they have with the company.
 - type: plate
   photos: 3
   orientation: landscape
@@ -55,6 +52,9 @@ blocks:
     alt: A hand arranging coins on printed cards spread across a wooden table during a research activity.
 - type: p
   text: '[d.light](https://dlight.com/) was moving in the same direction. At the time, it sold only standalone solar products, which people paid for with cash or traditional financing. As pay-as-you-go grew, d.light set out to design its first complete solar home system, and I helped with research with households in rural India.'
+- type: link
+  text: Read the mobile money case study →
+  href: /design-consulting/mobile-money
 - type: h2
   text: 'Living with it: a smart solar home with d.light in Kenya'
 - type: plate
@@ -72,26 +72,11 @@ blocks:
 - type: p
   text: Years later, that was still one of the biggest pain points for d.light’s customers. d.light’s solar home systems are used by off-grid households across East Africa, and customers already used its app to check their balance, buy tokens, track repayment, and get support. With new Bluetooth-enabled hardware, the app could become the main way to run a smart solar home.
 - type: p
-  text: 'As project lead, I worked with d.light’s engineering team to redesign the app from the ground up, around four goals:'
-- type: list
-  items:
-  - lead: A trusted brand.
-    text: Make the app look and feel like d.light’s hardware, packaging, and marketing.
-  - lead: Smart home control.
-    text: Reliable control of lights from the phone, and later appliances like fans.
-  - lead: Energy you can understand.
-    text: Turn real-time data from the system into simple visuals, alerts, and tips.
-  - lead: A simpler everyday app.
-    text: Make pairing, payments, d.light Points, and support easier to use.
-- type: p
-  text: We designed in batches by feature, from remote control and energy management to payments and support, then tested interactive prototypes with [d.light](https://dlight.com/) customers in Kenya. [What you learned from testing, and what changed in the design.]
+  text: 'As project lead, I worked with d.light’s engineering team to redesign the app from the ground up, so it would look and feel like d.light’s hardware, control lights and later appliances reliably, turn real-time energy data into simple visuals, and make pairing, payments, d.light Points, and support easier to use. We designed in batches by feature and tested interactive prototypes with [d.light](https://dlight.com/) customers in Kenya. All but one participant saw the new design as an improvement, and most completed every task, from logging in and paying to connecting over Bluetooth and controlling the lights. But many struggled to understand the information we showed them, like payment progress and battery status. The features people liked most were the ones they used to do something: buying tokens, redeeming points, and turning on lights. Tracking energy and payments was welcome but less urgent, and for support, most people still preferred to talk to someone on the phone.'
 - type: h2
   text: 'Qualifying for help: One Stop Shop in California'
 - type: p
-  text: Access to clean energy isn’t only a challenge in off-grid communities. California offered generous incentives for electric vehicles, e-bikes, and solar, but they were spread across more than six programs, each with its own administrator and application. The people the programs were meant for were often the least likely to find them.
-  aside:
-  - type: note
-    text: A program no one can find doesn’t reach anyone.
+  text: Access to clean energy isn’t only a challenge in off-grid communities. California funds clean energy equity programs that take on the climate crisis and economic inequality at the same time, helping low-income households get electric vehicles, e-bikes, and solar. But the help was spread across more than six programs, each with its own administrator and application. The people the programs were meant for were often the least likely to find them.
 - type: p
   text: 'With [Blue State](https://www.bluestate.co/), I led UX design for the original prototype and beta of One Stop Shop, a pilot from the [California Air Resources Board](https://ww2.arb.ca.gov/) run by [GRID Alternatives](https://gridalternatives.org/). We started with community-based organizations and 19 in-depth interviews across the state. Trust and privacy came up again and again, along with a simple need: people wanted to know how much they could save before spending time on research.'
 - type: plate
@@ -139,16 +124,14 @@ blocks:
     text: Whether it’s a stranger selling solar door to door or a website asking about income, people need a reason to believe before they act.
   - lead: Show people where they stand.
     text: Charge left in the battery, the next payment, how much a program could save. Clear numbers help people make decisions.
-  - lead: Go to where people are.
-    text: Villages in Tanzania, homes in Kenya, community organizations in California. The insights that mattered most came from being there.
 - type: team
   heading: Teams and roles
   items:
   - title: 'Tanzania: Off Grid Electric'
-    text: 'UX lead with [Catapult Design](https://www.catapultdesign.org/). Client: Off Grid Electric.'
+    text: 'UX lead with Catapult Design. Client: Off Grid Electric.'
   - title: 'India: d.light'
-    text: '[Role]. Client: [d.light](https://dlight.com/).'
+    text: 'UX lead. Client: d.light.'
   - title: 'Kenya: d.light'
-    text: 'Project lead. Client: [d.light](https://dlight.com/).'
+    text: 'Project lead. Client: d.light.'
   - title: California
-    text: 'UX design lead with [Blue State](https://www.bluestate.co/). Client: [GRID Alternatives](https://gridalternatives.org/), for the [California Air Resources Board](https://ww2.arb.ca.gov/).'
+    text: 'UX design lead with Blue State. Client: GRID Alternatives, for the California Air Resources Board.'
