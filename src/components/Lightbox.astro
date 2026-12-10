@@ -1,5 +1,5 @@
 ---
-// Lightbox for photos in case study and Lab plates (not heroes, slideshows, the About strip, or landing pages).
+// Lightbox for photos and looping videos in case study and Lab plates (not heroes, slideshows, the About strip, or landing pages).
 // Without JavaScript nothing changes: plates stay as they are.
 ---
 <dialog class="lightbox" aria-label="Larger view" data-lightbox>
@@ -33,6 +33,9 @@
     border: 0;
     background: none;
     cursor: zoom-in;
+  }
+  .vid > .plate-zoom {
+    height: 100%;
   }
   .plate-zoom:focus-visible {
     outline: 2px solid var(--cobalt);
@@ -110,7 +113,8 @@
     scroll-snap-align: center;
     min-height: 0;
   }
-  .lb-slide img {
+  .lb-slide img,
+  .lb-slide video {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
@@ -182,28 +186,55 @@
       prev.disabled = index === 0;
       next.disabled = index === total - 1;
       if (announce && total > 1) status.textContent = `Photo ${index + 1} of ${total}`;
+      syncVideos();
     };
     const goTo = (i: number) => {
       const slide = track.children[i] as HTMLElement | undefined;
       if (slide) track.scrollTo({ left: slide.offsetLeft - track.offsetLeft });
     };
 
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const media = (plate: HTMLElement) =>
+      Array.from(plate.querySelectorAll<HTMLImageElement | HTMLVideoElement>('.plate-photos img.fig-img, .plate-photos video.fig-img'));
+    // Only the current slide's video plays; the others wait.
+    const syncVideos = () => {
+      Array.from(track.children).forEach((s, i) => {
+        const v = s.querySelector('video');
+        if (!v) return;
+        if (i === index && !reduce) v.play().catch(() => {});
+        else v.pause();
+      });
+    };
+
     const open = (plate: HTMLElement, start: number, from: HTMLElement) => {
-      const imgs = Array.from(plate.querySelectorAll<HTMLImageElement>('.plate-photos img.fig-img'));
+      const items = media(plate);
       track.replaceChildren(
-        ...imgs.map((img) => {
+        ...items.map((el) => {
           const s = document.createElement('div');
           s.className = 'lb-slide';
-          const big = document.createElement('img');
-          big.src = img.currentSrc || img.src;
-          big.alt = img.alt;
-          s.appendChild(big);
+          if (el instanceof HTMLVideoElement) {
+            const v = document.createElement('video');
+            v.src = el.currentSrc || el.src;
+            if (el.poster) v.poster = el.poster;
+            v.muted = true;
+            v.loop = true;
+            v.playsInline = true;
+            v.preload = 'auto';
+            if (reduce) v.controls = true;
+            v.setAttribute('aria-label', el.getAttribute('aria-label') || '');
+            s.appendChild(v);
+          } else {
+            const big = document.createElement('img');
+            big.src = el.currentSrc || el.src;
+            big.alt = el.alt;
+            s.appendChild(big);
+          }
           return s;
         }),
       );
       const fc = plate.querySelector('figcaption');
       cap.replaceChildren(...(fc ? [fc.cloneNode(true)] : []));
-      total = imgs.length;
+      total = items.length;
       nav.hidden = total < 2;
       opener = from;
       dialog.showModal();
@@ -215,16 +246,16 @@
       track.focus({ preventScroll: true });
     };
 
-    // Make each plate photo a button that opens the lightbox (no visual change).
+    // Make each plate photo or video a button that opens the lightbox (no visual change).
     document.querySelectorAll<HTMLElement>('.plate').forEach((plate) => {
-      const imgs = Array.from(plate.querySelectorAll<HTMLImageElement>('.plate-photos img.fig-img'));
-      imgs.forEach((img, i) => {
+      media(plate).forEach((el, i) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'plate-zoom';
-        btn.setAttribute('aria-label', `View larger${img.alt ? `: ${img.alt}` : ''}`);
-        img.replaceWith(btn);
-        btn.appendChild(img);
+        const label = el instanceof HTMLVideoElement ? el.getAttribute('aria-label') : el.alt;
+        btn.setAttribute('aria-label', `View larger${label ? `: ${label}` : ''}`);
+        el.replaceWith(btn);
+        btn.appendChild(el);
         btn.addEventListener('click', () => open(plate, i, btn));
       });
     });
