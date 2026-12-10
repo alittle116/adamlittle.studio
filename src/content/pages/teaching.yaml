@@ -10,11 +10,11 @@ entries:
     page: generative-design
     media:
       type: single
-      caption: Posters for Nascar races using generative designs created in p5.js.
-      credit: Sanjhi Goswami
+      caption: Posters for South Haven Blueberry Festival using generative designs created in p5.js.
+      credit: Sophia Karras
       images:
         - src: /images/generative-design/01a.jpg
-          alt: Three posters on a fence for a racing event, each filled with looping ellipses in a different set of colors and a driver’s name.
+          alt: Three blue posters for the South Haven Blueberry Festival in a window on a concrete wall, each with a different pattern of overlapping blue circles behind the title.
   - title: Video Prototyping
     question: How can video make an idea for a new service feel real before it exists?
     description: A two-week intensive in CIID’s Interaction Design Programme where students explored the intersections of storytelling, iterative prototyping, and video production, and made short video scenarios showing concepts for new services and products.
