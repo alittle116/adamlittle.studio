@@ -210,6 +210,7 @@ Every photo is a figure.
   - Without JavaScript: the same static scrollable row, in source order.
 - **Slideshows:** horizontal scroll with CSS scroll snap so touch swiping works natively; previous and next buttons (at least 44 × 44px on mobile) scroll one slide. The caption, figure number, and credit update for the current slide. Announce the change politely to screen readers. Keyboard: arrow buttons are focusable; the track can be scrolled with the keyboard.
 - **Plate:** CSS grid of 1 to 3 equal columns inside the mount on desktop; photos stack on mobile.
+- **Lightbox (Figma: "Lightbox (open): light"):** only for photos in plates on case study and Lab pages. Not for hero slideshows, other slideshows, the About strip, or the Home, Teaching, and Design consulting pages; not for videos or confidential figures. No visual affordance on the plate (a zoom-in cursor only); with JavaScript each plate photo becomes a button ("View larger: [alt]"). Opens a modal `<dialog>`: the page behind is blurred under a 90% white layer, the photo is shown whole (not cropped) as large as fits, the plate's caption row sits below it, and a "Close ×" button (44px tall) sits top right. Plates with several photos can be swiped (scroll snap), stepped with ← → buttons or arrow keys, and show "2 of 3"; changes are announced politely. Escape, the Close button, or a click on the background closes it and returns focus to the photo. Component: `src/components/Lightbox.astro`, included by `StudyPage.astro`.
 - **Mobile menu:** see header.
 - **Links and buttons:** visible focus states (cobalt outline). Hover states are subtle.
 
@@ -255,7 +256,6 @@ Never invent content. Use bracketed placeholders like `[Caption]` where content 
 - Placeholder content still to write: covid19.ca.gov description, most image captions and credits, all real photos and alt text.
 - CV PDF and favicon. (Domain, email, scheduling link, and LinkedIn URL are settled.)
 - Confirm Adam's role wording on Nonlocal projects (Open Supply Hub, ClearSpend).
-- Planned: a lightbox for every image (click or tap a photo to see it larger, with its caption; keyboard and screen reader accessible, Escape to close). Until then, small detail in plates (for example the playbook pages on Mobile money, figure 8) stays at plate size.
 - Parked ideas, not for the first build: working principles section, a "now" page, the generative pattern system, the 404 and footer wit ideas, and a print stylesheet.
 
 ## Suggested build order

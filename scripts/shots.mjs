@@ -80,6 +80,26 @@ for (const size of sizes) {
   report.push(`slideshow next: ${before} -> ${after} (${cap})`);
   await ctx.close();
 }
+// Lightbox: clicking a photo in a 3-photo plate opens it; next moves to photo 2.
+for (const [vw, vh, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
+  const ctx = await browser.newContext({ viewport: { width: vw, height: vh } });
+  const page = await ctx.newPage();
+  await page.goto(base + '/design-consulting/civic-design', { waitUntil: 'networkidle' });
+  const btn = page.locator('.plate-3 .plate-zoom').first();
+  await btn.scrollIntoViewIfNeeded();
+  await btn.click();
+  await page.waitForTimeout(600);
+  const open = await page.$eval('[data-lightbox]', (d) => d.open);
+  await page.click('[data-lb-next]');
+  await page.waitForTimeout(900);
+  const count = await page.$eval('[data-lb-count]', (el) => el.textContent);
+  await page.screenshot({ path: `shots/lightbox.${tag}.jpg`, type: 'jpeg', quality: 70 });
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  const closed = await page.$eval('[data-lightbox]', (d) => !d.open);
+  report.push(`lightbox ${tag}: open ${open}, after next "${count}", closes on Escape ${closed}`);
+  await ctx.close();
+}
 await browser.close();
 writeFileSync('shots/report.txt', report.join('\n') + '\n');
 console.log(report.join('\n'));

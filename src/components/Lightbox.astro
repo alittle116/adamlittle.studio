@@ -1,0 +1,256 @@
+---
+// Lightbox for photos in case study and Lab plates (not heroes, slideshows, the About strip, or landing pages).
+// Without JavaScript nothing changes: plates stay as they are.
+---
+<dialog class="lightbox" aria-label="Larger view" data-lightbox>
+  <div class="lb-inner">
+    <div class="lb-top">
+      <button class="lb-close" type="button" data-lb-close>
+        Close
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" /></svg>
+      </button>
+    </div>
+    <div class="lb-track" data-lb-track tabindex="-1"></div>
+    <div class="lb-foot">
+      <div class="lb-cap" data-lb-cap></div>
+      <div class="lb-nav" data-lb-nav hidden>
+        <span class="lb-count" data-lb-count></span>
+        <div class="slide-buttons">
+          <button type="button" data-lb-prev aria-label="Previous photo">←</button>
+          <button type="button" data-lb-next aria-label="Next photo">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-lb-status></p>
+</dialog>
+
+<style is:global>
+  .plate-zoom {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .plate-zoom:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 4px;
+  }
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+  .lightbox::backdrop {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .lb-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    width: min(var(--container), calc(100% - 2 * var(--side)));
+    margin: 0 auto;
+    padding: 16px 0 24px;
+  }
+  .lb-top {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .lb-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--rule);
+    border-radius: 22px;
+    background: var(--paper);
+    font: inherit;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .lb-close svg {
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    fill: none;
+  }
+  .lb-track {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-top: 16px;
+    outline: none;
+  }
+  .lb-track::-webkit-scrollbar {
+    display: none;
+  }
+  .lb-slide {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: center;
+    min-height: 0;
+  }
+  .lb-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .lb-foot {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    min-height: 44px;
+  }
+  .lb-cap {
+    flex: 1;
+  }
+  .lb-cap .figcap {
+    margin-top: 0;
+  }
+  .lb-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .lb-nav[hidden] {
+    display: none;
+  }
+  .lb-count {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--gray);
+    white-space: nowrap;
+  }
+  @media (max-width: 999px) {
+    .lb-inner {
+      padding: 12px 0 20px;
+    }
+    .lb-foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .lb-nav {
+      justify-content: space-between;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lb-track {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const track = dialog.querySelector<HTMLElement>('[data-lb-track]')!;
+    const cap = dialog.querySelector<HTMLElement>('[data-lb-cap]')!;
+    const nav = dialog.querySelector<HTMLElement>('[data-lb-nav]')!;
+    const count = dialog.querySelector<HTMLElement>('[data-lb-count]')!;
+    const status = dialog.querySelector<HTMLElement>('[data-lb-status]')!;
+    const prev = dialog.querySelector<HTMLButtonElement>('[data-lb-prev]')!;
+    const next = dialog.querySelector<HTMLButtonElement>('[data-lb-next]')!;
+    let total = 0;
+    let index = 0;
+    let opener: HTMLElement | null = null;
+
+    const setIndex = (i: number, announce = true) => {
+      index = Math.max(0, Math.min(total - 1, i));
+      count.textContent = `${index + 1} of ${total}`;
+      prev.disabled = index === 0;
+      next.disabled = index === total - 1;
+      if (announce && total > 1) status.textContent = `Photo ${index + 1} of ${total}`;
+    };
+    const goTo = (i: number) => {
+      const slide = track.children[i] as HTMLElement | undefined;
+      if (slide) track.scrollTo({ left: slide.offsetLeft - track.offsetLeft });
+    };
+
+    const open = (plate: HTMLElement, start: number, from: HTMLElement) => {
+      const imgs = Array.from(plate.querySelectorAll<HTMLImageElement>('.plate-photos img.fig-img'));
+      track.replaceChildren(
+        ...imgs.map((img) => {
+          const s = document.createElement('div');
+          s.className = 'lb-slide';
+          const big = document.createElement('img');
+          big.src = img.currentSrc || img.src;
+          big.alt = img.alt;
+          s.appendChild(big);
+          return s;
+        }),
+      );
+      const fc = plate.querySelector('figcaption');
+      cap.replaceChildren(...(fc ? [fc.cloneNode(true)] : []));
+      total = imgs.length;
+      nav.hidden = total < 2;
+      opener = from;
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      track.style.scrollBehavior = 'auto';
+      goTo(start);
+      track.style.scrollBehavior = '';
+      setIndex(start, false);
+      track.focus({ preventScroll: true });
+    };
+
+    // Make each plate photo a button that opens the lightbox (no visual change).
+    document.querySelectorAll<HTMLElement>('.plate').forEach((plate) => {
+      const imgs = Array.from(plate.querySelectorAll<HTMLImageElement>('.plate-photos img.fig-img'));
+      imgs.forEach((img, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'plate-zoom';
+        btn.setAttribute('aria-label', `View larger${img.alt ? `: ${img.alt}` : ''}`);
+        img.replaceWith(btn);
+        btn.appendChild(img);
+        btn.addEventListener('click', () => open(plate, i, btn));
+      });
+    });
+
+    track.addEventListener('scroll', () => {
+      const w = track.clientWidth || 1;
+      const i = Math.round(track.scrollLeft / w);
+      if (i !== index) setIndex(i);
+    }, { passive: true });
+    prev.addEventListener('click', () => goTo(index - 1));
+    next.addEventListener('click', () => goTo(index + 1));
+    dialog.addEventListener('keydown', (e) => {
+      if (total < 2) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
+    });
+    dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => dialog.close());
+    // A click on the blurred background (outside the photo, caption, and buttons) closes it.
+    dialog.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === dialog || t.classList.contains('lb-inner') || t.classList.contains('lb-slide') || t === track) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      track.replaceChildren();
+      opener?.focus();
+    });
+  }
+</script>
