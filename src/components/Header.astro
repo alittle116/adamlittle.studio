@@ -5,8 +5,8 @@ interface Props { current?: string }
 const { current = '' } = Astro.props;
 const s = await site();
 const links = [
-  { key: 'teaching', label: 'Teaching & workshops', href: '/teaching' },
   { key: 'consulting', label: 'Design consulting', href: '/design-consulting' },
+  { key: 'teaching', label: 'Teaching & workshops', href: '/teaching' },
   { key: 'lab', label: 'Lab', href: '/lab' },
   { key: 'about', label: 'About', href: '/about' },
 ];

@@ -4,6 +4,7 @@ import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Slideshow from './Slideshow.astro';
 import Blocks from './Blocks.astro';
+import Lightbox from './Lightbox.astro';
 import { plain } from '../lib/md';
 interface Props { entry: any; current: 'teaching' | 'consulting' | 'lab' }
 const { entry, current } = Astro.props;
@@ -36,4 +37,5 @@ const blocks = d.blocks.map((b: any) => (['plate', 'embed', 'slideshow'].include
     <Slideshow number={hero.number} caption={hero.caption} credit={hero.credit} images={hero.images} shape="wide" label={`${d.title} photos`} eager />
     <Blocks blocks={blocks} />
   </div>
+  <Lightbox />
 </Base>

@@ -24,9 +24,6 @@ const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
       ))}
     </ul>
   </div>
-  <button class="strip-toggle" type="button" data-strip-toggle hidden aria-pressed="false">
-    <span data-label>Pause</span>
-  </button>
 </section>
 
 <style>
@@ -74,34 +71,15 @@ const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
     scroll-snap-type: none;
     padding-left: 0;
   }
-  .strip-toggle {
-    position: absolute;
-    right: max(var(--side), calc((100% - var(--container)) / 2));
-    top: 4px;
-    min-height: 32px;
-    padding: 4px 12px;
-    border: 1px solid var(--rule);
-    border-radius: 16px;
-    background: var(--paper);
-    font: inherit;
-    font-size: 13px;
-    line-height: 20px;
-    color: var(--ink);
-    cursor: pointer;
-  }
   @media (max-width: 999px) {
     .strip {
-      padding-top: 52px;
+      padding-top: 24px;
     }
     .strip-item {
       --h: 180px;
     }
     .strip-track {
       gap: 12px;
-    }
-    .strip-toggle {
-      min-height: 44px;
-      top: 4px;
     }
   }
 </style>
@@ -111,7 +89,6 @@ const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
   if (root) {
     const viewport = root.querySelector<HTMLElement>('.strip-viewport')!;
     const track = root.querySelector<HTMLElement>('.strip-track')!;
-    const toggle = root.querySelector<HTMLButtonElement>('[data-strip-toggle]')!;
 
     // Random order on every load, then renumber 1, 2, ...
     const items = Array.from(track.children) as HTMLElement[];
@@ -135,14 +112,12 @@ const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
         track.appendChild(c);
       });
       root.classList.add('is-moving');
-      toggle.hidden = false;
 
       const BASE = -24; // px per second; negative moves the row right to left
       let setWidth = 0;
       let x = 0;
       let vel = BASE;
       let target = BASE;
-      let paused = false; // user pressed pause
       let hold = false; // focus or caption hover
       let last = performance.now();
 
@@ -162,7 +137,7 @@ const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
       const frame = (now: number) => {
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
-        const goal = paused || hold ? 0 : target;
+        const goal = hold ? 0 : target;
         vel += (goal - vel) * Math.min(1, dt * 4);
         if (goal === 0 && Math.abs(vel) < 0.5) vel = 0; // settle fully when paused
         x += vel * dt;
@@ -204,11 +179,6 @@ const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
       viewport.addEventListener('pointercancel', endDrag);
       viewport.style.touchAction = 'pan-y';
 
-      toggle.addEventListener('click', () => {
-        paused = !paused;
-        toggle.setAttribute('aria-pressed', String(paused));
-        toggle.querySelector('[data-label]')!.textContent = paused ? 'Play' : 'Pause';
-      });
     }
   }
 </script>
