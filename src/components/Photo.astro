@@ -48,7 +48,7 @@ const ratio = image?.ratio || { landscape: '3 / 2', portrait: '3 / 4', wide: '16
     videos.forEach((v) => {
       v.preload = 'metadata';
       io.observe(v);
-      const btn = v.parentElement?.querySelector<HTMLButtonElement>('[data-loop-toggle]');
+      const btn = v.closest('.vid')?.querySelector<HTMLButtonElement>('[data-loop-toggle]');
       if (!btn) return;
       btn.hidden = false;
       const sync = () => {

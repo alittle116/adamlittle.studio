@@ -100,6 +100,23 @@ for (const [vw, vh, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   report.push(`lightbox ${tag}: open ${open}, after next "${count}", closes on Escape ${closed}`);
   await ctx.close();
 }
+// Lightbox with a video: figure 6 on Generative Design, second item is a looping video.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(base + '/teaching/generative-design', { waitUntil: 'networkidle' });
+  const btn = page.locator('.plate-3 .plate-zoom').nth(1);
+  await btn.scrollIntoViewIfNeeded();
+  await btn.click();
+  await page.waitForTimeout(1500);
+  const info = await page.$eval('[data-lightbox]', (d) => {
+    const v = d.querySelector('.lb-slide video');
+    return { open: d.open, video: !!v, playing: v ? !v.paused : false, count: d.querySelector('[data-lb-count]').textContent };
+  });
+  await page.screenshot({ path: 'shots/lightbox-video.desktop.jpg', type: 'jpeg', quality: 70 });
+  report.push(`lightbox video: ${JSON.stringify(info)}`);
+  await ctx.close();
+}
 await browser.close();
 writeFileSync('shots/report.txt', report.join('\n') + '\n');
 console.log(report.join('\n'));
