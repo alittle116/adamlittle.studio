@@ -8,7 +8,7 @@ entries:
     question: How can government earn people’s trust by delivering services that work?
     description: I’ve worked with government teams to make public services more effective and easier to use.
     page: civic-design
-    media: { type: carousel, caption: "[Caption: covid19.ca.gov and the California Design System]" }
+    media: { type: carousel, caption: "Public services earn trust when they work for everyone. On covid19.ca.gov, that meant clear answers to urgent questions, fast on any phone." }
   - title: Clean energy access
     question: What does it take for clean energy to reach the people who need it most?
     description: "Since 2014, I’ve worked on one design challenge in different forms: making clean energy something people can afford, understand, and trust, especially households living off the grid or on low incomes."
