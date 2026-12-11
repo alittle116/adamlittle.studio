@@ -502,10 +502,6 @@ body.menu-open {
   .figcap .credit:empty {
     display: none;
   }
-  /* Slideshow arrows line up with the top of the caption. */
-  .slideshow-foot {
-    align-items: flex-start;
-  }
 }
 
 /* Plate */
@@ -1223,4 +1219,11 @@ blockquote.quote footer {
 :has(> .fig-img.is-loading),
 :has(> .plate-zoom > .fig-img.is-loading) {
   background-color: var(--rule);
+}
+
+@media (max-width: 999px) {
+  /* Slideshow arrows line up with the top of the caption. */
+  .slideshow-foot {
+    align-items: flex-start;
+  }
 }
