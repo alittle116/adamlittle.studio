@@ -40,9 +40,13 @@ for (const g of home.groups) {
             {g.items.map((c, i) => (
               <a class="card" href={url(c.href)}>
                 <div class="media"><Photo image={c.image} shape="landscape" /></div>
-                <p class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
-                <p class="q">{c.d.question}</p>
-                <span class="cta">See the work<span class="visually-hidden">: {c.d.title}</span> <span class="arr" aria-hidden="true">→</span></span>
+                <div class="row">
+                  <p class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+                  <div>
+                    <p class="q">{c.d.question}</p>
+                    <span class="cta">See the work<span class="visually-hidden">: {c.d.title}</span> <span class="arr" aria-hidden="true">→</span></span>
+                  </div>
+                </div>
               </a>
             ))}
           </div>
@@ -70,8 +74,9 @@ for (const g of home.groups) {
   .practice + .practice {
     margin-top: 80px;
   }
-  .practice .card .num {
-    margin-bottom: 8px;
+  .row {
+    display: flex;
+    gap: 12px;
   }
   .practice-head {
     display: flex;
