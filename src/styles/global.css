@@ -976,22 +976,26 @@ blockquote.quote footer {
   .page-intro {
     padding-top: 32px;
   }
+  /* Each entry starts with a hairline, so photo, caption, and title read as one block. */
   .entries {
-    margin-top: 48px;
+    margin-top: 40px;
+  }
+  .entry {
+    border-top: 1px solid var(--rule);
+    padding-top: 32px;
   }
   .entry + .entry {
-    margin-top: 64px;
+    margin-top: 48px;
   }
+  /* The index number sits beside the title, as on desktop. */
   .entry-text {
-    grid-template-columns: 1fr;
-    margin-top: 20px;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    margin-top: 16px;
   }
-  .entry-text .secnum,
-  .entry-text .txt,
-  .entry-text .entry-aside { grid-column: 1; }
-  .entry-text .secnum {
-    margin-bottom: 4px;
-  }
+  .entry-text .secnum { grid-column: 1; padding-top: 2px; }
+  .entry-text .txt { grid-column: 2; }
+  .entry-text .entry-aside { grid-column: 1 / -1; }
   .entry-aside {
     margin-top: 24px;
     padding-left: 20px;
