@@ -238,7 +238,7 @@ Never invent content. Use bracketed placeholders like `[Caption]` where content 
 ## SEO and sharing
 
 - Unique title and meta description per page.
-- Open Graph and Twitter tags with a designed preview image (ask Adam for or propose one in the brand style).
+- Open Graph and Twitter tags with a designed preview image: `public/share.jpg` (1200 × 630), Figma page "Share images", option E (Adam's photo between thin chartreuse bands). Same image on every page for now.
 - `sitemap.xml`, `robots.txt`, a favicon (ask Adam), and canonical URLs on https://www.adamlittle.studio.
 - A friendly 404 page.
 
