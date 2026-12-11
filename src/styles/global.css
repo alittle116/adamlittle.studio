@@ -1171,3 +1171,42 @@ blockquote.quote footer {
     flex-basis: calc(var(--content) * 0.86);
   }
 }
+
+/* Motion (all of it is skipped under prefers-reduced-motion) */
+
+.arr {
+  display: inline-block;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .arr {
+    transition: transform 150ms ease-out;
+  }
+  .card:hover .arr,
+  .cta:hover .arr {
+    transform: translateX(3px);
+  }
+  .back-link:hover .arr-back {
+    transform: translateX(-3px);
+  }
+}
+@media (hover: hover) {
+  .back-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Photos fade in from the gray placeholder as they arrive (set by a script in Base). */
+@media (prefers-reduced-motion: no-preference) {
+  .fig-img {
+    transition: opacity 250ms ease-out;
+  }
+}
+.fig-img.is-loading {
+  opacity: 0;
+}
+:has(> .fig-img.is-loading),
+:has(> .plate-zoom > .fig-img.is-loading) {
+  background-color: var(--rule);
+}

@@ -211,6 +211,12 @@ Every photo is a figure.
 - **Slideshows:** horizontal scroll with CSS scroll snap so touch swiping works natively; previous and next buttons (at least 44 × 44px on mobile) scroll one slide. The caption, figure number, and credit update for the current slide. Announce the change politely to screen readers. Keyboard: arrow buttons are focusable; the track can be scrolled with the keyboard.
 - **Plate:** CSS grid of 1 to 3 equal columns inside the mount on desktop; photos stack on mobile.
 - **Lightbox (Figma: "Lightbox (open): light"):** only for photos in plates on case study and Lab pages. Not for hero slideshows, other slideshows, the About strip, or the Home, Teaching, and Design consulting pages; not for confidential figures. Looping videos in plates open too: the lightbox plays the current one (muted, looping) and pauses the rest; under reduced motion it shows video controls instead of autoplaying. No visual affordance on the plate (a zoom-in cursor only); with JavaScript each plate photo or video becomes a button ("View larger: [alt]"). Opens a modal `<dialog>`: the page behind is blurred under a 90% white layer, the photo is shown whole (not cropped) as large as fits, the plate's caption row sits below it, and a "Close ×" button (44px tall) sits top right. Plates with several photos can be swiped (scroll snap), stepped with ← → buttons or arrow keys, and show "2 of 3"; changes are announced politely. Escape, the Close button, or a click on the background closes it and returns focus to the photo. Component: `src/components/Lightbox.astro`, included by `StudyPage.astro`.
+- **Motion (usability only; all skipped under `prefers-reduced-motion`, 250ms or less):**
+  - Cards and "See the work →" links: hovering anywhere on a card underlines the link and nudges the → 3px right (the arrow is a separate `.arr` span). Back links ("← Design consulting") nudge their ← 3px left and underline on hover.
+  - Lightbox: the photo grows out of its spot in the plate (FLIP, 220ms) and shrinks back on close (180ms); the background fades in and out; if the plate spot is off screen it fades instead.
+  - Slideshows: the figure number, caption, and credit crossfade (160ms) when the slide changes.
+  - Photos (`img.fig-img`) that haven't loaded yet fade in from a gray placeholder (script in `Base.astro`).
+  - Mobile menu: fades and slides down 12px on open (150ms) and reverses on close (120ms).
 - **Mobile menu:** see header.
 - **Links and buttons:** visible focus states (cobalt outline). Hover states are subtle.
 

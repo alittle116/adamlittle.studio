@@ -42,7 +42,7 @@ for (const g of home.groups) {
                 <div class="media"><Photo image={c.image} shape="landscape" /></div>
                 <p class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
                 <p class="q">{c.d.question}</p>
-                <span class="cta">See the work<span class="visually-hidden">: {c.d.title}</span> →</span>
+                <span class="cta">See the work<span class="visually-hidden">: {c.d.title}</span> <span class="arr" aria-hidden="true">→</span></span>
               </a>
             ))}
           </div>

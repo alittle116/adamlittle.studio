@@ -60,8 +60,15 @@ const first = slides[0] || {};
       });
       return best;
     };
+    const cap = root.querySelector<HTMLElement>('.figcap');
+    let shown = -1;
     const update = () => {
       index = current();
+      // A short crossfade so the new figure number and caption are noticed.
+      if (shown !== -1 && shown !== index && cap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        cap.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+      }
+      shown = index;
       prev.disabled = index <= 0;
       next.disabled = index >= slides.length - 1;
       const s = slides[index];

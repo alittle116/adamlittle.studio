@@ -52,6 +52,22 @@
     background: transparent;
     overflow: hidden;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open]::backdrop {
+      animation: lb-fade 220ms ease-out;
+    }
+  }
+  @keyframes lb-fade {
+    from { opacity: 0; }
+  }
+  @keyframes lb-out {
+    to { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox.is-closing::backdrop {
+      animation: lb-out 180ms ease-in forwards;
+    }
+  }
   .lightbox::backdrop {
     background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(12px);
@@ -179,6 +195,19 @@
     let total = 0;
     let index = 0;
     let opener: HTMLElement | null = null;
+    let sources: (HTMLImageElement | HTMLVideoElement)[] = [];
+    let closing = false;
+    const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // The lightbox photo grows out of its spot in the plate, and shrinks back on close.
+    const slideMedia = (i: number) => track.children[i]?.querySelector<HTMLElement>('img, video') || null;
+    const flip = (from: DOMRect, to: DOMRect) => {
+      const scale = from.width / to.width;
+      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+      const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+      return `translate(${dx}px, ${dy}px) scale(${scale})`;
+    };
+    const visible = (r: DOMRect) => r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+    const chrome = () => Array.from(dialog.querySelectorAll<HTMLElement>('.lb-top, .lb-foot'));
 
     const setIndex = (i: number, announce = true) => {
       index = Math.max(0, Math.min(total - 1, i));
@@ -208,6 +237,7 @@
 
     const open = (plate: HTMLElement, start: number, from: HTMLElement) => {
       const items = media(plate);
+      sources = items;
       track.replaceChildren(
         ...items.map((el) => {
           const s = document.createElement('div');
@@ -244,7 +274,48 @@
       track.style.scrollBehavior = '';
       setIndex(start, false);
       track.focus({ preventScroll: true });
+      if (!still()) {
+        const big = slideMedia(start);
+        const src = items[start];
+        const grow = () => {
+          if (!big || !dialog.open) return;
+          const a = src.getBoundingClientRect();
+          const b = big.getBoundingClientRect();
+          if (visible(a) && b.width > 0) {
+            big.animate([{ transform: flip(a, b) }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' });
+          }
+          chrome().forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }));
+        };
+        if (big instanceof HTMLImageElement && !big.complete) big.decode().then(grow, grow);
+        else grow();
+      }
     };
+    // Close with a short shrink back to the plate (or a fade if that spot isn't on screen).
+    const shut = async () => {
+      if (closing || !dialog.open) return;
+      closing = true;
+      if (!still()) {
+        dialog.classList.add('is-closing');
+        const big = slideMedia(index);
+        const src = sources[index];
+        const anims: Promise<unknown>[] = chrome().map((el) => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).finished);
+        if (big && src) {
+          const a = src.getBoundingClientRect();
+          const b = big.getBoundingClientRect();
+          anims.push(
+            (visible(a)
+              ? big.animate([{ transform: 'none' }, { transform: flip(a, b) }], { duration: 180, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' })
+              : big.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' })
+            ).finished,
+          );
+        }
+        await Promise.all(anims).catch(() => {});
+      }
+      dialog.close();
+      dialog.classList.remove('is-closing');
+      closing = false;
+    };
+    dialog.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
 
     // Make each plate photo or video a button that opens the lightbox (no visual change).
     document.querySelectorAll<HTMLElement>('.plate').forEach((plate) => {
@@ -272,11 +343,11 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
     });
-    dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => shut());
     // A click on the blurred background (outside the photo, caption, and buttons) closes it.
     dialog.addEventListener('click', (e) => {
       const t = e.target as HTMLElement;
-      if (t === dialog || t.classList.contains('lb-inner') || t.classList.contains('lb-slide') || t === track) dialog.close();
+      if (t === dialog || t.classList.contains('lb-inner') || t.classList.contains('lb-slide') || t === track) shut();
     });
     dialog.addEventListener('close', () => {
       document.documentElement.style.overflow = '';

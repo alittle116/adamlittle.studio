@@ -26,7 +26,7 @@ const linkText: Record<string, string> = {
             <p class="num" aria-hidden="true">{pad(i)}</p>
             <div>
               <p class="q">{p.data.question}</p>
-              <span class="cta">{linkText[p.id] || `Read about ${p.data.title}`} →</span>
+              <span class="cta">{linkText[p.id] || `Read about ${p.data.title}`} <span class="arr" aria-hidden="true">→</span></span>
             </div>
           </div>
         </a>
