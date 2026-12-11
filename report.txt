@@ -1,0 +1,37 @@
+desktop / status=200 horizontalOverflow=0
+desktop /about status=200 horizontalOverflow=0
+desktop /teaching status=200 horizontalOverflow=0
+desktop /design-consulting status=200 horizontalOverflow=0
+desktop /lab status=200 horizontalOverflow=0
+desktop /teaching/generative-design status=200 horizontalOverflow=0
+desktop /teaching/video-prototyping status=200 horizontalOverflow=0
+desktop /design-consulting/mobile-money status=200 horizontalOverflow=0
+desktop /design-consulting/civic-design status=200 horizontalOverflow=0
+desktop /design-consulting/clean-energy-access status=200 horizontalOverflow=0
+desktop /lab/garden-planner status=200 horizontalOverflow=0
+desktop /lab/cue-my-picnic status=200 horizontalOverflow=0
+desktop /404 status=200 horizontalOverflow=0
+ERROR http://localhost:4321/teaching/generative-design: Permissions policy violation: accelerometer is not allowed in this document.
+ERROR http://localhost:4321/teaching/generative-design: Permissions policy violation: accelerometer is not allowed in this document.
+mobile / status=200 horizontalOverflow=0
+mobile /about status=200 horizontalOverflow=0
+mobile /teaching status=200 horizontalOverflow=0
+mobile /design-consulting status=200 horizontalOverflow=0
+mobile /lab status=200 horizontalOverflow=0
+mobile /teaching/generative-design status=200 horizontalOverflow=0
+mobile /teaching/video-prototyping status=200 horizontalOverflow=0
+mobile /design-consulting/mobile-money status=200 horizontalOverflow=0
+mobile /design-consulting/civic-design status=200 horizontalOverflow=0
+mobile /design-consulting/clean-energy-access status=200 horizontalOverflow=0
+mobile /lab/garden-planner status=200 horizontalOverflow=0
+mobile /lab/cue-my-picnic status=200 horizontalOverflow=0
+mobile /404 status=200 horizontalOverflow=0
+ERROR http://localhost:4321/teaching/generative-design: Permissions policy violation: accelerometer is not allowed in this document.
+ERROR http://localhost:4321/teaching/generative-design: Permissions policy violation: accelerometer is not allowed in this document.
+strip moving: true (matrix(1, 0, 0, 1, -24.936, 0) -> matrix(1, 0, 0, 1, -96.9336, 0)); paused in middle: true
+slideshow next: 1.1 -> 1.2 (Banners for CSO concerts using generative designs created in p5.js.)
+lightbox desktop reopen: caption opacity 1
+lightbox desktop: open true, after next "2 of 3", closes on Escape true
+lightbox mobile reopen: caption opacity 1
+lightbox mobile: open true, after next "2 of 3", closes on Escape true
+lightbox video: {"open":true,"video":true,"playing":false,"count":"2 of 3"}
