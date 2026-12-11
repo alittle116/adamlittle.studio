@@ -19,7 +19,7 @@ const links = [
         {links.map((l) => (
           <li><a href={url(l.href)} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
         ))}
-        <li><a href={s.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href={s.linkedin} target="_blank" rel="noopener">LinkedIn ↗︎</a></li>
       </ul>
     </nav>
     <a class="menu-button" href="#menu" aria-controls="menu" aria-expanded="false" data-menu-open>
@@ -45,11 +45,10 @@ const links = [
         <li>
           <a href={url(l.href)} aria-current={current === l.key ? 'page' : undefined}>
             <span>{l.label}</span>
-            {current === l.key && <span class="current">Current page</span>}
           </a>
         </li>
       ))}
-      <li><a href={s.linkedin} target="_blank" rel="noopener"><span>LinkedIn ↗</span></a></li>
+      <li><a href={s.linkedin} target="_blank" rel="noopener"><span>LinkedIn ↗︎</span></a></li>
     </ul>
   </div>
   <div class="container menu-foot">

@@ -81,7 +81,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
                   <span class="n">{pad(n)}</span>
                   <div>
                     {i.href ? (
-                      <a href={i.href} target="_blank" rel="noopener"><p class="t"><span>{i.title}</span> ↗</p></a>
+                      <a href={i.href} target="_blank" rel="noopener"><p class="t"><span>{i.title}</span> ↗︎</p></a>
                     ) : (
                       <p class="t">{i.title}</p>
                     )}
@@ -101,7 +101,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
                   <span class="n">{pad(n)}</span>
                   {i.url ? (
                     <a href={i.url} target="_blank" rel="noopener">
-                      <p class="t"><span>{i.title}</span> ↗<span class="visually-hidden"> (opens publisher site)</span></p>
+                      <p class="t"><span>{i.title}</span> ↗︎<span class="visually-hidden"> (opens publisher site)</span></p>
                       <p class="d">{i.authors}</p>
                     </a>
                   ) : (
