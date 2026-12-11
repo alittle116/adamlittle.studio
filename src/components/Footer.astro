@@ -6,8 +6,10 @@ const s = await site();
   <div class="container">
     <h2 class="h2">{s.footer.heading}</h2>
     <p>{s.footer.text}</p>
-    <a class="button" href={s.scheduling} target="_blank" rel="noopener">{s.footer.button}</a>
-    <p class="email">or email <a href={`mailto:${s.email}`}>{s.email}</a></p>
+    <div class="footer-actions">
+      <a class="button" href={s.scheduling} target="_blank" rel="noopener">{s.footer.button}</a>
+      <p class="email">or email <a href={`mailto:${s.email}`}>{s.email}</a></p>
+    </div>
   </div>
 </footer>
 <div class="end-bar"></div>

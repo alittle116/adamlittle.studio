@@ -32,7 +32,7 @@ for (const g of home.groups) {
           <div class="practice-head">
             <div class="practice-text">
               <h3 class="h3" id={`practice-${gi + 1}`}>{g.title}</h3>
-              <p>{g.text}</p>
+              {g.text && <p>{g.text}</p>}
             </div>
             <a class="cta" href={url(g.href)}>{g.link}</a>
           </div>
@@ -84,7 +84,7 @@ for (const g of home.groups) {
     max-width: 690px;
   }
   .practice-text .h3 {
-    margin-bottom: 8px;
+    margin: 0;
   }
   .practice-head .cta {
     flex: none;
