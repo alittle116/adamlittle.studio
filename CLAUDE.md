@@ -238,7 +238,7 @@ Never invent content. Use bracketed placeholders like `[Caption]` where content 
 ## SEO and sharing
 
 - Unique title and meta description per page.
-- Open Graph and Twitter tags with a designed preview image (ask Adam for or propose one in the brand style).
+- Open Graph and Twitter tags with a designed preview image: `public/share.jpg` (1200 × 630), Figma page "Share images", option E (Adam's photo between thin chartreuse bands). Same image on every page for now.
 - `sitemap.xml`, `robots.txt`, a favicon (ask Adam), and canonical URLs on https://www.adamlittle.studio.
 - A friendly 404 page.
 
@@ -255,7 +255,6 @@ Never invent content. Use bracketed placeholders like `[Caption]` where content 
 
 - Placeholder content still to write: covid19.ca.gov description, most image captions and credits, all real photos and alt text.
 - CV PDF and favicon. (Domain, email, scheduling link, and LinkedIn URL are settled.)
-- Confirm Adam's role wording on Nonlocal projects (Open Supply Hub, ClearSpend).
 - Parked ideas, not for the first build: working principles section, a "now" page, the generative pattern system, the 404 and footer wit ideas, and a print stylesheet.
 
 ## Suggested build order
