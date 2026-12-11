@@ -124,7 +124,7 @@ for (const [vw, vh, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     const ctx = await browser.newContext({ viewport: size, recordVideo: { dir: 'shots/videos', size } });
     const page = await ctx.newPage();
     page.on('pageerror', (e) => report.push(`motion ${name} error: ${e.message}`));
-    await steps(page);
+    try { await steps(page); } catch (e) { report.push(`motion ${name} step failed: ${e.message.split('\n')[0]}`); }
     const v = page.video();
     await ctx.close();
     if (v) renameSync(await v.path(), `shots/motion-${name}.webm`);
@@ -141,8 +141,6 @@ for (const [vw, vh, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     await page.waitForTimeout(400);
     await page.hover('.back-link');
     await page.waitForTimeout(600);
-    await page.click('[data-next]');
-    await page.waitForTimeout(800);
     const z = page.locator('.plate-3 .plate-zoom').first();
     await z.scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
@@ -151,6 +149,12 @@ for (const [vw, vh, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
     await page.click('[data-lb-next]');
     await page.waitForTimeout(900);
     await page.keyboard.press('Escape');
+    await page.waitForTimeout(900);
+    await page.goto(base + '/teaching/generative-design', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(400);
+    await page.locator('[data-next]').first().click();
+    await page.waitForTimeout(900);
+    await page.locator('[data-next]').first().click();
     await page.waitForTimeout(900);
   });
   await rec('mobile', { width: 390, height: 844 }, async (page) => {
