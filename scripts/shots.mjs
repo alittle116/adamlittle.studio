@@ -117,6 +117,55 @@ for (const [vw, vh, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   report.push(`lightbox video: ${JSON.stringify(info)}`);
   await ctx.close();
 }
+// Short screen recordings of the motion, for review (WebM files in the ci-screens branch).
+{
+  const { renameSync } = await import('node:fs');
+  const rec = async (name, size, steps) => {
+    const ctx = await browser.newContext({ viewport: size, recordVideo: { dir: 'shots/videos', size } });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => report.push(`motion ${name} error: ${e.message}`));
+    try { await steps(page); } catch (e) { report.push(`motion ${name} step failed: ${e.message.split('\n')[0]}`); }
+    const v = page.video();
+    await ctx.close();
+    if (v) renameSync(await v.path(), `shots/motion-${name}.webm`);
+  };
+  await rec('desktop', { width: 1280, height: 800 }, async (page) => {
+    await page.goto(base + '/', { waitUntil: 'networkidle' });
+    const card = page.locator('.card').first();
+    await card.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    await card.hover();
+    await page.waitForTimeout(700);
+    await page.mouse.move(5, 5);
+    await page.goto(base + '/design-consulting/civic-design', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(400);
+    await page.hover('.back-link');
+    await page.waitForTimeout(600);
+    const z = page.locator('.plate-3 .plate-zoom').first();
+    await z.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    await z.click();
+    await page.waitForTimeout(900);
+    await page.click('[data-lb-next]');
+    await page.waitForTimeout(900);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(900);
+    await page.goto(base + '/teaching/generative-design', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(400);
+    await page.locator('[data-next]').first().click();
+    await page.waitForTimeout(900);
+    await page.locator('[data-next]').first().click();
+    await page.waitForTimeout(900);
+  });
+  await rec('mobile', { width: 390, height: 844 }, async (page) => {
+    await page.goto(base + '/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(400);
+    await page.click('[data-menu-open]');
+    await page.waitForTimeout(800);
+    await page.click('[data-menu-close]');
+    await page.waitForTimeout(800);
+  });
+}
 await browser.close();
 writeFileSync('shots/report.txt', report.join('\n') + '\n');
 console.log(report.join('\n'));

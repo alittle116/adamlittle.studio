@@ -54,5 +54,15 @@ const fullTitle = title === s.name ? s.name : `${title} · ${s.name}`;
       <slot />
     </main>
     <Footer />
+    <script>
+      // Photos that haven't arrived yet fade in from the gray placeholder.
+      document.querySelectorAll<HTMLImageElement>('img.fig-img').forEach((img) => {
+        if (img.complete && img.naturalWidth) return;
+        img.classList.add('is-loading');
+        const done = () => img.classList.remove('is-loading');
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      });
+    </script>
   </body>
 </html>

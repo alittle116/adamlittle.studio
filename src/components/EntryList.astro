@@ -40,7 +40,7 @@ const entries = await Promise.all(data.entries.map(async (e: any) => {
               <p set:html={inline(e.description)} />
               {e.page && (
                 <a class="cta" href={url(`${base}/${e.page}`)}>
-                  {data.linkLabel.replace(/\s*→$/, '')}<span class="visually-hidden">: {e.title}</span> →
+                  {data.linkLabel.replace(/\s*→$/, '')}<span class="visually-hidden">: {e.title}</span> <span class="arr" aria-hidden="true">→</span>
                 </a>
               )}
             </div>

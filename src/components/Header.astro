@@ -62,15 +62,20 @@ const links = [
   const openBtn = document.querySelector<HTMLAnchorElement>('[data-menu-open]');
   const closeBtn = document.querySelector<HTMLAnchorElement>('[data-menu-close]');
   if (menu && openBtn && closeBtn) {
+    const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const focusables = () =>
       Array.from(menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
     const open = () => {
       menu.classList.add('is-open');
       document.body.classList.add('menu-open');
+      if (!reduce()) menu.animate([{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'none' }], { duration: 150, easing: 'ease-out' });
       openBtn.setAttribute('aria-expanded', 'true');
       closeBtn.focus();
     };
-    const close = () => {
+    const close = async () => {
+      if (!reduce()) {
+        await menu.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-12px)' }], { duration: 120, easing: 'ease-in' }).finished.catch(() => {});
+      }
       menu.classList.remove('is-open');
       document.body.classList.remove('menu-open');
       openBtn.setAttribute('aria-expanded', 'false');

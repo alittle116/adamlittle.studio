@@ -27,7 +27,7 @@ const blocks = d.blocks.map((b: any) => (['plate', 'embed', 'slideshow'].include
 <Base title={d.title} description={d.description || plain(d.summary)} current={current}>
   <div class="container">
     <header class="page-head">
-      <a class="back-link" href={url(d.back.href)}>← {d.back.label}</a>
+      <a class="back-link" href={url(d.back.href)}><span class="arr arr-back" aria-hidden="true">←</span> {d.back.label}</a>
       <div class="reading">
         <p class="question">{d.question}</p>
         <p class="lead">{plain(d.summary)}</p>
