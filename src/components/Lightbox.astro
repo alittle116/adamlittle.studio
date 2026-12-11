@@ -313,6 +313,8 @@
       }
       dialog.close();
       dialog.classList.remove('is-closing');
+      // Clear the fade-out (it holds its end state) so the caption and controls show next time.
+      chrome().forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
       closing = false;
     };
     dialog.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });

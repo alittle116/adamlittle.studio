@@ -97,6 +97,13 @@ for (const [vw, vh, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   const closed = await page.$eval('[data-lightbox]', (d) => !d.open);
+  // Reopen: the caption and controls must be visible again.
+  await btn.click();
+  await page.waitForTimeout(600);
+  const reopenOpacity = await page.$eval('.lb-foot', (el) => getComputedStyle(el).opacity);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  report.push(`lightbox ${tag} reopen: caption opacity ${reopenOpacity}`);
   report.push(`lightbox ${tag}: open ${open}, after next "${count}", closes on Escape ${closed}`);
   await ctx.close();
 }
