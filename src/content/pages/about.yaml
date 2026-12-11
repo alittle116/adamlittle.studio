@@ -6,75 +6,95 @@ strip:
   - src: /images/about/01.jpg
     width: 1200
     height: 800
-    alt: "A speaker on stage in front of a bright pink slide, talking with his hands to an audience in the foreground."
+    alt: A speaker on stage in front of a bright pink slide, talking with his hands to an audience in the foreground.
   - src: /images/about/02.jpg
     width: 1200
     height: 800
-    alt: "Hands holding open a worn notebook with a sheet of orange vouchers tucked inside."
+    alt: Hands holding open a worn notebook with a sheet of orange vouchers tucked inside.
   - src: /images/about/03.jpg
     width: 1066
     height: 800
-    alt: "A large group of students sitting together on a wide staircase for a class photo."
+    alt: A large group of students sitting together on a wide staircase for a class photo.
   - src: /images/about/04.jpg
     width: 1422
     height: 800
-    alt: "The parts of a disassembled mobile phone laid out on white paper, labeled by material, as a hand writes a note beside them."
+    alt: The parts of a disassembled mobile phone laid out on white paper, labeled by material, as a hand writes a note beside them.
   - src: /images/about/05.jpg
-    width: 1200
+    width: 1198
     height: 800
-    alt: "A hand arranging coins on printed cards spread across a table during a research activity."
+    alt: Workshop participants standing around a table covered in pink sticky notes and printed sheets, with more notes on the wall behind them.
   - src: /images/about/06.jpg
     width: 1422
     height: 800
-    alt: "A hand holding a smartphone showing a colorful app with a list of options in Arabic script."
+    alt: A hand holding a smartphone showing a colorful app with a list of options in Arabic script.
   - src: /images/about/07.jpg
     width: 1066
     height: 800
-    alt: "Two people sketching website wireframes on paper beside a laptop showing a page of thumbnails."
+    alt: Two people sketching website wireframes on paper beside a laptop showing a page of thumbnails.
   - src: /images/about/08.jpg
     width: 1200
     height: 800
-    alt: "Hands sorting orange, yellow, and green sticky notes with sketches on a table."
+    alt: Hands sorting orange, yellow, and green sticky notes with sketches on a table.
   - src: /images/about/09.jpg
     width: 1200
     height: 800
-    alt: "Two people pointing at sticky notes and sketches on a wall while sorting research findings."
+    alt: Two people pointing at sticky notes and sketches on a wall while sorting research findings.
   - src: /images/about/10.jpg
     width: 1066
     height: 800
-    alt: "A workshop participant talking with a small group in front of a wall of sticky notes."
+    alt: A workshop participant talking with a small group in front of a wall of sticky notes.
   - src: /images/about/11.jpg
-    width: 1200
+    width: 1000
     height: 800
-    alt: "Educators around a table covered in colored paper and markers, writing on worksheets, with research boards on the brick wall behind them."
+    alt: A person at a laptop by a large window overlooking a city of apartment buildings.
   - src: /images/about/12.jpg
-    width: 1200
+    width: 1144
     height: 800
-    alt: "Picture cards laid out in rows on a wooden table during a card-sorting activity, with notebooks and soda cans nearby."
+    alt: Two men, one holding a camera, talking with a group of women in colorful saris outside a home.
   - src: /images/about/13.jpg
     width: 1066
     height: 800
-    alt: "A presenter pointing to notes on a chalkboard wall while a large group sits and stands around the room listening."
+    alt: A presenter pointing to notes on a chalkboard wall while a large group sits and stands around the room listening.
   - src: /images/about/14.jpg
     width: 534
     height: 800
-    alt: "Sunrise over a dense city of mid-rise buildings and trees, seen from above through haze."
+    alt: Sunrise over a dense city of mid-rise buildings and trees, seen from above through haze.
   - src: /images/about/15.jpg
-    width: 782
+    width: 1142
     height: 800
-    alt: "Three women looking at a phone together on a path through green fields."
+    alt: 'A presenter pointing at a projected diagram: a large circle with small illustrated cards around it.'
   - src: /images/about/16.jpg
-    width: 800
+    width: 1424
     height: 800
-    alt: "A hand holding a basic Nokia phone whose screen shows a mobile money menu: Send Money, Buy Airtime, Payment."
+    alt: A full conference room watching a presentation, with a SXSW 2017 slide on the screen.
   - src: /images/about/17.jpg
-    width: 1200
+    width: 1066
     height: 800
-    alt: "Hands holding a smartphone showing a money transfer app with an amount in rupees."
+    alt: A large group of smiling people posing for a selfie outdoors, with a harbor and shipping cranes behind them.
   - src: /images/about/18.jpg
     width: 1200
     height: 800
-    alt: "People walking toward a small propeller plane on a wet airstrip under a cloudy sky."
+    alt: People walking toward a small propeller plane on a wet airstrip under a cloudy sky.
+  - src: /images/about/19.jpg
+    width: 1200
+    height: 800
+    alt: A smiling man in a dim room holding up an old kerosene lantern.
+  - src: /images/about/20.jpg
+    width: 1200
+    height: 800
+    alt: Three men looking at a small solar lamp in an open box inside a shop at night.
+  - src: /images/about/21.jpg
+    width: 1424
+    height: 800
+    alt: People around a table, one pointing at a wireframe on a laptop screen.
+  - src: /images/about/22.jpg
+    width: 1024
+    height: 575
+    alt: Two young women drawing a mobile phone on a large sheet of paper.
+  - src: /images/about/23.jpg
+    width: 1024
+    height: 576
+    alt: A man presenting a hand-drawn diagram titled “Bust the Trafficker” while a woman holds up the paper.
 paragraphs:
   - text: "I’m a designer, researcher, and facilitator with more than 20 years of experience. Whatever the sector, I’m drawn to the same problem: designing services people can trust, especially the people systems tend to leave out. I’ve worked on it with state government, international NGOs, mission-driven startups, and global design consultancies, from [financial services for people opening their first account](/design-consulting/mobile-money), to [solar power for households without access to the grid](/design-consulting/clean-energy-access), to [California’s COVID-19 website](/design-consulting/civic-design)."
   - text: "My work centers on qualitative research and prototyping. Research shows me where the real opportunities are. Prototypes, whether they’re made with [paper](/design-consulting/mobile-money), [video](/teaching/video-prototyping), or [AI](/lab), make those opportunities real early."
