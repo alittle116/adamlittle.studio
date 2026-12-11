@@ -255,7 +255,6 @@ Never invent content. Use bracketed placeholders like `[Caption]` where content 
 
 - Placeholder content still to write: covid19.ca.gov description, most image captions and credits, all real photos and alt text.
 - CV PDF and favicon. (Domain, email, scheduling link, and LinkedIn URL are settled.)
-- Confirm Adam's role wording on Nonlocal projects (Open Supply Hub, ClearSpend).
 - Parked ideas, not for the first build: working principles section, a "now" page, the generative pattern system, the 404 and footer wit ideas, and a print stylesheet.
 
 ## Suggested build order

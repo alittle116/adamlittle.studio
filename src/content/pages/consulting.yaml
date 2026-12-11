@@ -39,7 +39,8 @@ entries:
     description: ClearSpend is an expense management and spend control platform for small businesses and their bookkeepers. Before launch, our team worked with the founders to prototype a proof of concept, then led product design from the ground up as ClearSpend’s embedded design team, shaping both the product and the role of design in a fast-growing startup. Less than a year after its founding, ClearSpend had a working product, active customers, and 10 sales demos a day.
     media:
       type: single
-      caption: "[Caption: ClearSpend product screens]"
+      caption: "Our team collaborated with the founders, PMs, engineers and a brand agency to create high fidelity mockups, prototypes and UX/UI toolkits for their MVP launch."
+      credit: ClearSpend
       images:
         - src: /images/clearspend/01.jpg
           alt: "The ClearSpend web app on a green background, showing the Allocations screen for a marketing budget: total balance, a donut chart of sub-allocations like Q4 campaign and travel, and a list of employee cards with spending limits."
@@ -48,7 +49,8 @@ entries:
     description: Open Supply Hub is a nonprofit that maps global supply chains with open data, helping people take on issues like emissions, deforestation, and modern slavery. As it expanded beyond apparel into new sectors, it needed the platform to stay easy to use and to work better on mobile for users in the Global South, an audience it knew was being overlooked. Our team led a remote research sprint with stakeholders in the Global South, then worked with the product manager and development partner on a roadmap and several rounds of design, handing off detailed documentation in time for the rebrand launch.
     media:
       type: single
-      caption: "[Caption: Open Supply Hub platform on mobile]"
+      caption: "Our design work refined the mobile site based on user insights, scaled functionality to accommodate new sectors, and applied the company’s new brand."
+      credit: Open Supply Hub
       images:
         - src: /images/open-supply-hub/01.jpg
           alt: "Three phone screens from the Open Supply Hub mobile site on a red background: a search page to explore global supply chain data, a form to contribute a list of facilities, and a facility profile page."
