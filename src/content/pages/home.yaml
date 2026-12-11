@@ -6,7 +6,6 @@ intro: I work alongside governments, nonprofits, and mission-driven startups to 
 # Case studies grouped by practice, in this order. Thumbnails use each case study's first hero photo.
 groups:
   - title: Design consulting
-    text: Research, UX design, and prototyping that make digital products and services better for the people who use them.
     link: Browse design consulting →
     href: /design-consulting
     items:
@@ -14,7 +13,6 @@ groups:
       - clean-energy-access
       - mobile-money
   - title: Teaching and workshops
-    text: Workshops for teams and courses for students, because design can be a catalyst for collaboration, understanding, and change in people’s communities.
     link: Browse teaching and workshops →
     href: /teaching
     items:
