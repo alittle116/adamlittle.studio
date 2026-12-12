@@ -9,29 +9,23 @@ label: Lab · Personal project · Built with Claude Code and Figma · 2026
 question: Can an AI tool turn a whole growing season into a set of weekend tasks?
 summary: A personal tool I built for the garden I tend on weekends. Every week, it works out what to do next for the specific plants I’m growing, based on the date, the soil temperature, and the weather forecast.
 hero:
-  type: carousel
+  type: single
   caption: '[Caption: this week’s garden tasks]'
   credit: '[Credit]'
-  images: []
+  images:
+  - src: /images/garden-planner/01.jpg
+    alt: Rows of young bean plants and seedlings in dark soil between paths of straw mulch, with a trellis, open grass, and trees behind the garden.
 blocks:
 - type: h2
   text: The problem
 - type: p
-  text: 'Gardening is mostly about timing. When to start seeds indoors, when to move them outside, when to sow directly, when to feed the soil: all of it depends on how far you are from the last and first frost, how warm the soil is, and what the weather is about to do. And every plant has its own schedule.'
-  aside:
-  - type: note
-    text: Here I’m my own user. That makes it easy to test, and easy to fool myself.
+  text: 'Gardening is mostly about timing. When to start seeds indoors, when to move them outside, when to sow directly, when to feed the soil. All of it depends on how far you are from the last and first frost, how warm the soil is, and what the weather is about to do. And every plant has its own schedule.'
 - type: p
-  text: 'I garden on weekends at Bodark Farm, a small piece of land outside Cincinnati with heavy clay soil. I try to work the way permaculture teaches: watch the land before changing it, build the soil instead of just feeding plants, and mix vegetables with perennials like raspberries and fruit trees. A garden like that runs on patience, but it still has deadlines, and missing the right weekend can mean waiting a season.'
-  aside:
-  - type: note
-    text: Permaculture starts with patient observation. So does good research.
-- type: p
-  text: The information I needed was spread across seed packets, extension guides, and weather apps. I wanted one place that would just tell me what to do this week.
+  text: My garden is at Bodark Farm, a small piece of land outside Cincinnati, and I’m only there on weekends. So I need to be very targeted about what to focus on from week to week, because missing the right weekend can mean waiting a season. The information I needed was spread across seed packets, extension guides, and weather apps. I wanted one place that would tell me what to do this weekend.
 - type: h2
   text: What it does
 - type: p
-  text: 'Each week, the tool builds a task list for the plants I’m actually growing. It looks at three things:'
+  text: 'The main thing the tool does is show me what to focus on for the coming weekend, and hide everything else. To build that short list for the plants I’m actually growing, it looks at three things:'
 - type: list
   items:
   - lead: Frost dates.
@@ -49,36 +43,19 @@ blocks:
   credit: '[Credit]'
   images: []
 - type: h2
-  text: How I built it
+  text: Working with AI
 - type: p
-  text: I designed the interface in Figma and built the app with Claude Code, using the Claude plug-in for Figma to move between design and code. [Which parts use AI and which follow fixed rules, where the plant, soil, and weather data come from, and how the weekly list is put together.]
-- type: h2
-  text: What it taught me about designing with AI
-- type: h3
-  text: Showing its reasoning
+  text: The app was designed with Claude using the Figma MCP then developed with Claude Code.
 - type: p
-  text: '[How the tool explains why it suggests a task, for example “Transplant tomatoes: two weeks past last frost, soil at 60°F, no frost in the forecast.”]'
-- type: h3
-  text: When it gets things wrong
+  text: '[Where the frost date, soil temperature, and weather data come from, and where it’s stored.]'
 - type: p
-  text: '[Where its suggestions missed, and how you can correct or override them.]'
-  aside:
-  - type: note
-    text: An AI tool earns trust by being easy to correct, not by always being right.
-- type: h3
-  text: What it decides on its own
-- type: p
-  text: '[What the tool does automatically, and what it leaves for you to decide.]'
-- type: h2
-  text: What’s next
-- type: p
-  text: '[What you’d like to add or still haven’t solved.]'
+  text: '[How the app is hosted, for example as a personal progressive web app (PWA) on GitHub.]'
 - type: builtWith
   heading: Built with
   items:
   - title: Claude Code
     text: To build and run the app.
-  - title: Claude plug-in for Figma
+  - title: Figma MCP
     text: To design the interface and move between design and code.
   - title: Data
     text: '[Sources for frost dates, soil temperature, and the weather forecast.]'
