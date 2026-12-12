@@ -6,7 +6,7 @@ back:
   label: Lab
   href: /lab
 label: Lab · Personal project · Built with Claude Code and Figma · 2026
-question: Can an AI tool turn a whole growing season into a weekly plan a weekend gardener can actually follow?
+question: Can an AI tool turn a whole growing season into a set of weekend tasks?
 summary: A personal tool I built for the garden I tend on weekends. Every week, it works out what to do next for the specific plants I’m growing, based on the date, the soil temperature, and the weather forecast.
 hero:
   type: carousel
