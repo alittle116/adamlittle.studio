@@ -3,6 +3,7 @@ import { url } from '../lib/url';
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import Projector from '../components/Projector.astro';
 import { pageData } from '../lib/site';
 const home = await pageData('home');
 const groups = [];
@@ -20,10 +21,13 @@ for (const g of home.groups) {
 ---
 <Base title={home.title} description={home.description}>
   <div class="container home">
-    <section class="home-intro reading">
-      <h1 class="display">{home.statement}</h1>
-      <p class="lead">{home.intro}</p>
-    </section>
+    <div class="home-hero">
+      <section class="home-intro">
+        <h1 class="display">{home.statement}</h1>
+        <p class="lead">{home.intro}</p>
+      </section>
+      {home.slides?.length > 0 && <div class="home-projector"><Projector slides={home.slides} /></div>}
+    </div>
 
     <section class="work" aria-labelledby="selected-work">
       <h2 class="h1" id="selected-work">Selected work</h2>
@@ -57,8 +61,18 @@ for (const g of home.groups) {
 </Base>
 
 <style>
-  .home-intro {
+  .home-hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
     padding-top: 80px;
+  }
+  .home-intro {
+    grid-column: 1 / 8;
+  }
+  .home-projector {
+    grid-column: 9 / 13;
   }
   .home-intro .display {
     margin-bottom: 24px;
@@ -105,8 +119,12 @@ for (const g of home.groups) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   @media (max-width: 999px) {
-    .home-intro {
+    .home-hero {
+      display: block;
       padding-top: 32px;
+    }
+    .home-projector {
+      margin-top: 32px;
     }
     .home-intro .display {
       margin-bottom: 20px;

@@ -1,0 +1,193 @@
+---
+// Homepage slide projector: a white slide mount with two mounts stacked behind it.
+// Every few seconds the lamp flashes and the next slide drops in. Click or use the
+// arrow keys to advance by hand. Hover and focus pause it; reduced motion and no
+// JavaScript show the first slide only (it still advances on click with JS).
+import { url } from '../lib/url';
+interface Props {
+  slides: { src: string; alt: string }[];
+}
+const { slides } = Astro.props;
+---
+<div class="projector" data-projector tabindex="0" role="region" aria-roledescription="slide projector" aria-label="Photos of my work. Select or use the arrow keys to change the photo.">
+  <span class="mount behind b2" aria-hidden="true"></span>
+  <span class="mount behind b1" aria-hidden="true"></span>
+  <div class="mount front">
+    <div class="window">
+      {slides.map((s, i) => (
+        <img
+          class:list={['slide', { 'is-on': i === 0 }]}
+          src={url(s.src)}
+          alt={s.alt}
+          aria-hidden={i === 0 ? undefined : 'true'}
+          width="1008"
+          height="672"
+          loading="eager"
+          fetchpriority={i === 0 ? 'high' : 'low'}
+          decoding="async"
+        />
+      ))}
+      <span class="lamp" aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-status></p>
+</div>
+
+<style>
+  .projector {
+    position: relative;
+    /* Room for the two mounts behind, offset down and right. */
+    padding: 0 12px 12px 0;
+    cursor: pointer;
+    outline: none;
+  }
+  .projector:focus-visible .front {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+  .mount {
+    display: block;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+  }
+  .behind {
+    position: absolute;
+    inset: 0 12px 12px 0;
+  }
+  .b1 {
+    transform: translate(6px, 6px);
+  }
+  .b2 {
+    transform: translate(12px, 12px);
+  }
+  .front {
+    position: relative;
+    padding: 48px 24px;
+  }
+  .window {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    background: var(--rule);
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+  .slide.is-on {
+    opacity: 1;
+  }
+  .lamp {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (max-width: 999px) {
+    .projector {
+      max-width: 480px;
+    }
+    .front {
+      padding: 32px 16px;
+    }
+  }
+</style>
+
+<script>
+  const HOLD = 5000;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-projector]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLImageElement>('.slide')];
+    const lamp = root.querySelector<HTMLElement>('.lamp')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    if (slides.length < 2) return;
+    let i = 0;
+    let timer = 0;
+    let busy = false;
+    let hover = false;
+    let focus = false;
+
+    const show = (n: number, announce: boolean) => {
+      if (busy) return;
+      const prev = slides[i];
+      i = (n + slides.length) % slides.length;
+      const next = slides[i];
+      const swap = () => {
+        prev.classList.remove('is-on');
+        prev.setAttribute('aria-hidden', 'true');
+        next.classList.add('is-on');
+        next.removeAttribute('aria-hidden');
+      };
+      if (announce) status.textContent = `Photo ${i + 1} of ${slides.length}: ${next.alt}`;
+      if (reduce.matches) {
+        swap();
+        return;
+      }
+      // Lamp flashes white, the slide changes behind it, the new slide drops into place.
+      busy = true;
+      const flash = lamp.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 60, easing: 'ease-in', fill: 'forwards' });
+      flash.onfinish = () => {
+        swap();
+        next.animate([{ transform: 'translateY(-6px)' }, { transform: 'translateY(0)' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        const fade = lamp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-out', fill: 'forwards' });
+        fade.onfinish = () => {
+          flash.cancel();
+          fade.cancel();
+          busy = false;
+        };
+      };
+    };
+
+    const stop = () => {
+      window.clearTimeout(timer);
+      timer = 0;
+    };
+    const run = () => {
+      stop();
+      if (reduce.matches || hover || focus || document.hidden) return;
+      timer = window.setTimeout(() => {
+        show(i + 1, false);
+        run();
+      }, HOLD);
+    };
+
+    root.addEventListener('click', () => {
+      show(i + 1, true);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        show(i + 1, true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        show(i - 1, true);
+      }
+    });
+    root.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') {
+        hover = true;
+        stop();
+      }
+    });
+    root.addEventListener('pointerleave', () => {
+      hover = false;
+      run();
+    });
+    root.addEventListener('focusin', () => {
+      focus = true;
+      stop();
+    });
+    root.addEventListener('focusout', () => {
+      focus = false;
+      run();
+    });
+    document.addEventListener('visibilitychange', run);
+    reduce.addEventListener('change', run);
+    run();
+  });
+</script>
