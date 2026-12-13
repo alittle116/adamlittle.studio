@@ -415,9 +415,6 @@ a {
 .menu-contact {
   padding: 32px 0 32px;
 }
-.menu-contact li:first-child {
-  border-top: 1px solid var(--rule);
-}
 .menu-contact a {
   font-family: var(--sans);
   font-size: 19px;
