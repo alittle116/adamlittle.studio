@@ -1,0 +1,46 @@
+# Photos for the homepage slide projector and the About page strip (the same set).
+# Files in public/images/slideshow, cropped to 3:2 (1008 x 672).
+# Both play in a random order on each visit, always starting with the first photo listed here.
+slides:
+  - src: /images/slideshow/00.jpg
+    alt: 'I point to columns of sticky notes on a wall while students gather around.'
+  - src: /images/slideshow/01.jpg
+    alt: 'I speak on stage in front of a large purple projected slide.'
+  - src: /images/slideshow/03.jpg
+    alt: 'A large group of students sits on the stairs of a lecture hall, smiling at the camera.'
+  - src: /images/slideshow/04.jpg
+    alt: 'The parts of a taken-apart mobile phone laid out on white paper, labeled by hand as glass, copper, lithium, and plastic.'
+  - src: /images/slideshow/05.jpg
+    alt: 'Three people gather around a table covered in printed cards and pink sticky notes.'
+  - src: /images/slideshow/07.jpg
+    alt: 'Hands sketch paper wireframes for a website next to an open laptop.'
+  - src: /images/slideshow/08.jpg
+    alt: 'Hands sort piles of handwritten yellow and blue sticky notes on a table.'
+  - src: /images/slideshow/09.jpg
+    alt: 'Two students add notes to a wall covered in sticky notes and sketches.'
+  - src: /images/slideshow/10.jpg
+    alt: 'Workshop participants wearing name badges talk in a room lined with sticky notes.'
+  - src: /images/slideshow/11.jpg
+    alt: 'A man looks out over a city of apartment buildings from a table covered in notes.'
+  - src: /images/slideshow/12.jpg
+    alt: 'A photographer takes pictures of a group of women in colorful saris standing outside their homes.'
+  - src: /images/slideshow/13.jpg
+    alt: 'A participant points to notes on a chalkboard wall while a large group sits on the floor and listens.'
+  - src: /images/slideshow/15.jpg
+    alt: 'I stand in front of a large projected diagram, pointing to the drawings along its edge.'
+  - src: /images/slideshow/16.jpg
+    alt: 'A conference room full of people working at tables, with an SXSW 2017 banner at the front.'
+  - src: /images/slideshow/17.jpg
+    alt: 'A group of smiling workshop participants with name tags poses for a photo outdoors, with a harbor behind them.'
+  - src: /images/slideshow/18.jpg
+    alt: 'A small propeller plane on a wet runway under a cloudy sky, with mountains in the distance.'
+  - src: /images/slideshow/20.jpg
+    alt: 'A group of men look at a box of products on a shop counter at night.'
+  - src: /images/slideshow/21.jpg
+    alt: 'A person points to a prototype on a laptop screen during a testing session.'
+  - src: /images/slideshow/22.jpg
+    alt: 'Two girls draw on a large sheet of paper with markers.'
+  - src: /images/slideshow/23.jpg
+    alt: 'A man presents a hand-drawn poster titled "Bust the traffic".'
+  - src: /images/slideshow/24.jpg
+    alt: 'A group of men sit in a dim room around a small lit solar lamp while children watch through the window.'

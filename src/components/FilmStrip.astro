@@ -1,23 +1,22 @@
 ---
 import { url } from '../lib/url';
-// About page strip: photos from the about folder (listed in src/content/pages/about.yaml),
-// each at its own aspect ratio, shuffled on every load, drifting slowly. Numbers only.
+// About page strip: the same photos as the homepage slide projector
+// (src/content/pages/slideshow.yaml), each in its own plate, all one height.
+// Random order on every load, always starting with the first photo, drifting slowly.
+// Each plate's caption is only its figure number (1.1, 1.2… in the order shown).
 import { pageData } from '../lib/site';
-const about = await pageData('about');
-const figs: { src: string; alt: string; width: number; height: number; scale?: number }[] = about.strip || [];
-// A little size variation, so the row feels like photos from different cameras and times.
-// Each photo keeps its scale wherever the shuffle puts it. Set `scale` on a photo to override.
-const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
+const { slides } = await pageData('slideshow');
+const figs: { src: string; alt: string }[] = slides || [];
 ---
 <section class="strip" aria-label="Selected photos" data-strip>
   <div class="strip-viewport" tabindex="0" aria-label="Selected photos">
     <ul class="strip-track">
       {figs.map((f, i) => (
-        <li class="strip-item" style={`--ar:${f.width} / ${f.height}; --s:${f.scale ?? SCALES[i % SCALES.length]}`}>
-          <figure>
-            <img class="fig-img" src={url(f.src)} alt={f.alt} width={f.width} height={f.height} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+        <li class="strip-item">
+          <figure class="strip-plate">
+            <img class="fig-img" src={url(f.src)} alt={f.alt} width="1008" height="672" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
             <figcaption class="figcap">
-              <span class="fignum" data-num>{i + 1}</span>
+              <span class="fignum" data-num>1.{i + 1}</span>
             </figcaption>
           </figure>
         </li>
@@ -51,20 +50,26 @@ const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
     padding: 0 24px 0 0;
     width: max-content;
   }
-  /* One row height; each photo keeps its own proportions, so widths vary. */
+  /* One row height; every photo is 3:2 and sits in a white plate like the homepage projector. */
   .strip-item {
     --h: 288px;
-    --s: 1;
-    height: auto;
-    width: calc(var(--h) * var(--s) * (var(--ar)));
     flex: none;
     scroll-snap-align: start;
   }
+  .strip-plate {
+    margin: 0;
+    padding: 16px 16px 12px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+  }
   .strip-item .fig-img {
     display: block;
-    width: 100%;
-    height: calc(var(--h) * var(--s));
+    height: var(--h);
+    width: calc(var(--h) * 1.5);
     object-fit: cover;
+  }
+  .strip-plate .figcap {
+    margin-top: 12px;
   }
   .strip.is-moving .strip-viewport {
     overflow: hidden;
@@ -78,6 +83,12 @@ const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
     .strip-item {
       --h: 180px;
     }
+    .strip-plate {
+      padding: 12px 12px 8px;
+    }
+    .strip-plate .figcap {
+      margin-top: 8px;
+    }
     .strip-track {
       gap: 12px;
     }
@@ -90,16 +101,16 @@ const SCALES = [1, 0.86, 0.94, 0.8, 0.97, 0.88, 0.83, 0.92];
     const viewport = root.querySelector<HTMLElement>('.strip-viewport')!;
     const track = root.querySelector<HTMLElement>('.strip-track')!;
 
-    // Random order on every load, then renumber 1, 2, ...
+    // Random order on every load, always starting with the first photo, then renumber 1.1, 1.2, ...
     const items = Array.from(track.children) as HTMLElement[];
-    for (let i = items.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+    for (let i = items.length - 1; i > 1; i--) {
+      const j = 1 + Math.floor(Math.random() * i);
       [items[i], items[j]] = [items[j], items[i]];
     }
     items.forEach((el, i) => {
       track.appendChild(el);
       const n = el.querySelector('[data-num]');
-      if (n) n.textContent = String(i + 1);
+      if (n) n.textContent = `1.${i + 1}`;
     });
     viewport.scrollLeft = 0;
 
