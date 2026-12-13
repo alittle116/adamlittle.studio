@@ -7,7 +7,7 @@ back:
   href: /teaching
 label: 'Design Aesthetics 3: Generative Design · CODE 2012 · DAAP'
 question: What changes when designers use code to design systems instead of outputs?
-summary: 'A seven-week studio course at DAAP that introduces second-year design students to generative design: designing the systems and rules that produce visual work, rather than the work itself. Students make the systems with code in p5.js.'
+summary: 'I designed and taught a seven-week studio course at DAAP that introduced second-year design students to generative design: designing the systems and rules that produce visual work, rather than the work itself. Students made the systems with code in p5.js.'
 hero:
   type: carousel
   caption: Posters for South Haven Blueberry Festival using generative designs created in p5.js.
@@ -47,7 +47,7 @@ blocks:
 - type: h2
   text: 'How we got there: Analog and digital explorations'
 - type: p
-  text: 'The course was built around four core concepts: randomness, repetition and pattern, interactivity, and working with data. Before students wrote any code, we started with analog algorithms.'
+  text: 'I built the course around four core concepts: randomness, repetition and pattern, interactivity, and working with data. Before students wrote any code, I started them with analog algorithms.'
 - type: h3
   text: Procedural drawings
 - type: plate
@@ -118,7 +118,7 @@ blocks:
   - src: /images/generative-design/06c.jpg
     alt: 'Step 3, mockup: the Abu Dhabi Grand Prix poster in a lit display case on a city sidewalk, with people walking past in a blur.'
 - type: p
-  text: 'Working with data didn’t get its own exercise. Instead, it became the core of the final project: every poster system had to use at least one real input, such as event dates or performer names, so the data itself shapes what each poster looks like.'
+  text: 'Working with data didn’t get its own exercise. Instead, I made it the core of the final project: every poster system had to use at least one real input, such as event dates or performer names, so the data itself shapes what each poster looks like.'
 - type: plate
   photos: 2
   orientation: portrait
