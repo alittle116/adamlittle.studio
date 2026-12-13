@@ -1,6 +1,7 @@
 ---
 // Homepage slide projector: a white slide mount with two mounts stacked behind it,
-// and a caption row with the figure number (1.1, 1.2…) and a counter (no caption text).
+// and a caption row with just the figure number (1.1, 1.2… in the order shown).
+// Photos come from src/content/pages/slideshow.yaml, shared with the About page strip.
 // Every few seconds the lamp flashes and the next slide drops in. Click or use the
 // arrow keys to advance by hand. Hover and focus pause it; reduced motion and no
 // JavaScript show the first slide only (it still advances on click with JS).
@@ -32,7 +33,6 @@ const { slides } = Astro.props;
     </div>
     <p class="proj-cap" aria-hidden="true">
       <span class="fignum" data-num>1.1</span>
-      <span class="count" data-count>1 / {slides.length}</span>
     </p>
   </div>
   <p class="visually-hidden" aria-live="polite" data-status></p>
@@ -70,9 +70,6 @@ const { slides } = Astro.props;
     padding: 48px 24px 24px;
   }
   .proj-cap {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
     margin: 16px 0 0;
     font-size: 13px;
     line-height: 20px;
@@ -125,14 +122,17 @@ const { slides } = Astro.props;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll<HTMLElement>('[data-projector]').forEach((root) => {
     const slides = [...root.querySelectorAll<HTMLImageElement>('.slide')];
+    // Random order on every visit, always starting with the first photo in the list.
+    for (let k = slides.length - 1; k > 1; k--) {
+      const j = 1 + Math.floor(Math.random() * k);
+      [slides[k], slides[j]] = [slides[j], slides[k]];
+    }
     const lamp = root.querySelector<HTMLElement>('.lamp')!;
     const status = root.querySelector<HTMLElement>('[data-status]')!;
     const cap = root.querySelector<HTMLElement>('.proj-cap')!;
     const num = root.querySelector<HTMLElement>('[data-num]')!;
-    const count = root.querySelector<HTMLElement>('[data-count]')!;
     const label = () => {
       num.textContent = `1.${i + 1}`;
-      count.textContent = `${i + 1} / ${slides.length}`;
     };
     if (slides.length < 2) return;
     let i = 0;

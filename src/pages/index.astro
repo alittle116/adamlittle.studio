@@ -6,6 +6,7 @@ import Photo from '../components/Photo.astro';
 import Projector from '../components/Projector.astro';
 import { pageData } from '../lib/site';
 const home = await pageData('home');
+const { slides } = await pageData('slideshow');
 const groups = [];
 for (const g of home.groups) {
   const items = [];
@@ -26,7 +27,7 @@ for (const g of home.groups) {
         <h1 class="display">{home.statement}</h1>
         <p class="lead">{home.intro}</p>
       </section>
-      {home.slides?.length > 0 && <div class="home-projector"><Projector slides={home.slides} /></div>}
+      {slides?.length > 0 && <div class="home-projector"><Projector slides={slides} /></div>}
     </div>
 
     <section class="work" aria-labelledby="selected-work">
