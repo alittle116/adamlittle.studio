@@ -19,9 +19,12 @@ const links = [
         {links.map((l) => (
           <li><a href={url(l.href)} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
         ))}
-        <li><a href={s.linkedin} target="_blank" rel="noopener">LinkedIn ↗︎</a></li>
       </ul>
     </nav>
+    <ul class="contact" aria-label="Contact">
+      <li><a href={`mailto:${s.email}`}>{s.email}</a></li>
+      <li><a href={s.linkedin} target="_blank" rel="noopener">LinkedIn ↗︎</a></li>
+    </ul>
     <a class="menu-button" href="#menu" aria-controls="menu" aria-expanded="false" data-menu-open>
       Menu
       <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 4h16M1 9h16M1 14h16" stroke="currentColor" stroke-width="1.6" fill="none" /></svg>
@@ -48,11 +51,11 @@ const links = [
           </a>
         </li>
       ))}
+    </ul>
+    <ul class="menu-list menu-contact" aria-label="Contact">
+      <li><a href={`mailto:${s.email}`}><span>{s.email}</span></a></li>
       <li><a href={s.linkedin} target="_blank" rel="noopener"><span>LinkedIn ↗︎</span></a></li>
     </ul>
-  </div>
-  <div class="container menu-foot">
-    <a class="button" href={s.scheduling} target="_blank" rel="noopener">{s.footer.button}</a>
   </div>
 </div>
 

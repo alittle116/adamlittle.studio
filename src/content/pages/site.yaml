@@ -6,6 +6,7 @@ scheduling: https://app.reclaim.ai/m/nonlocal
 linkedin: https://www.linkedin.com/in/adamlittle116/
 cv: /adam-little-cv.pdf
 footer:
-  heading: Office hours
-  text: Have a project or a question? Don’t hesitate to reach out.
-  button: Schedule office hours
+  label: Get in touch
+  colophon: Designed in Figma and built with Astro and Claude Code. Set in Roboto Serif and Schibsted Grotesk.
+# Office hours button text, used by the About page only.
+scheduleLabel: Schedule office hours

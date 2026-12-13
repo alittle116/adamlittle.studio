@@ -1,14 +1,18 @@
 ---
 import { site } from '../lib/site';
 const s = await site();
+const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
-    <h2 class="h2">{s.footer.heading}</h2>
-    <p>{s.footer.text}</p>
-    <div class="footer-actions">
-      <a class="button" href={s.scheduling} target="_blank" rel="noopener">{s.footer.button}</a>
-      <p class="email">or email <a href={`mailto:${s.email}`}>{s.email}</a></p>
+    <div class="footer-contact">
+      <p class="footer-label">{s.footer.label}</p>
+      <p class="footer-email"><a href={`mailto:${s.email}`}>{s.email}</a></p>
+      <p class="footer-linkedin"><a href={s.linkedin} target="_blank" rel="noopener">LinkedIn ↗︎</a></p>
+    </div>
+    <div class="footer-colophon">
+      <p>© {year} {s.name}</p>
+      <p>{s.footer.colophon}</p>
     </div>
   </div>
 </footer>
