@@ -18,3 +18,22 @@ groups:
     items:
       - generative-design
       - video-prototyping
+# Photos in the slide projector beside the statement, shown in this order.
+# Files in public/images/home, cropped to 3:2.
+slides:
+  - src: /images/home/00.jpg
+    alt: I point to columns of sticky notes on a wall while students gather around.
+  - src: /images/home/01.jpg
+    alt: I speak on stage in front of a large purple projected slide.
+  - src: /images/home/02.jpg
+    alt: Hands hold open a small booklet with rows of orange stickers on its pages.
+  - src: /images/home/03.jpg
+    alt: A large group of students sits on the stairs of a lecture hall, smiling at the camera.
+  - src: /images/home/04.jpg
+    alt: The parts of a taken-apart mobile phone laid out on white paper, labeled by hand as glass, copper, lithium, and plastic.
+  - src: /images/home/05.jpg
+    alt: Three people gather around a table covered in printed cards and pink sticky notes.
+  - src: /images/home/06.jpg
+    alt: A hand holds a smartphone showing a list in an app written in Arabic script.
+  - src: /images/home/07.jpg
+    alt: Hands sketch paper wireframes for a website next to an open laptop.
