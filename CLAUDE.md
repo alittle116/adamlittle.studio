@@ -133,7 +133,7 @@ No Currently box; the homepage has no content that needs updating each term. The
 2. **Title** (H1, currently "Independent UX research, design and workshop facilitation.") and the bio paragraphs.
 3. No margin notes (Adam removed them).
 4. **"Download CV (PDF) ↓"** link after the bio, pointing to a PDF in the repo.
-5. **Working together:** chartreuse module with heading, intro line, three kinds of work in columns (title plus description, no numbers), and a closing line with links to office hours and email.
+5. **Working together:** chartreuse module with heading, intro line, three kinds of work in columns (title plus description, no numbers), and a closing line with links to email and LinkedIn (office hours removed).
 6. Footer and end bar.
 
 ### Teaching and workshops
