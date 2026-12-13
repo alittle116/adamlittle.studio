@@ -3,7 +3,7 @@
 // and a caption row with just the figure number (1.1, 1.2… in the order shown).
 // Photos come from src/content/pages/slideshow.yaml, shared with the About page strip.
 // Every few seconds the lamp flashes and the next slide drops in. Click or use the
-// arrow keys to advance by hand. Hover and focus pause it; reduced motion and no
+// arrow keys to advance by hand (the clock restarts, it doesn't pause). Keyboard focus pauses it; reduced motion and no
 // JavaScript show the first slide only (it still advances on click with JS).
 import { url } from '../lib/url';
 interface Props {
@@ -41,6 +41,8 @@ const { slides } = Astro.props;
 <style>
   .projector {
     position: relative;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
     /* Room for the two mounts behind, offset down and right. */
     padding: 0 12px 12px 0;
     cursor: pointer;
@@ -138,7 +140,6 @@ const { slides } = Astro.props;
     let i = 0;
     let timer = 0;
     let busy = false;
-    let hover = false;
     let focus = false;
 
     const show = (n: number, announce: boolean) => {
@@ -180,36 +181,32 @@ const { slides } = Astro.props;
     };
     const run = () => {
       stop();
-      if (reduce.matches || hover || focus || document.hidden) return;
+      if (reduce.matches || focus || document.hidden) return;
       timer = window.setTimeout(() => {
         show(i + 1, false);
         run();
       }, HOLD);
     };
 
+    // A click or key press changes the slide and restarts the 5-second clock; it never pauses.
     root.addEventListener('click', () => {
       show(i + 1, true);
+      run();
     });
     root.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         show(i + 1, true);
+        run();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         show(i - 1, true);
+        run();
       }
     });
-    root.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') {
-        hover = true;
-        stop();
-      }
-    });
-    root.addEventListener('pointerleave', () => {
-      hover = false;
-      run();
-    });
+    // Only keyboard focus pauses it (a mouse click also focuses it, but shouldn't pause).
     root.addEventListener('focusin', () => {
+      if (!root.matches(':focus-visible')) return;
       focus = true;
       stop();
     });

@@ -169,7 +169,8 @@ const figs: { src: string; alt: string }[] = slides || [];
       });
       viewport.addEventListener('pointerleave', () => { target = BASE; });
 
-      viewport.addEventListener('focusin', () => { hold = true; });
+      // Keyboard focus pauses it; a mouse click (which also focuses it) doesn't.
+      viewport.addEventListener('focusin', () => { hold = viewport.matches(':focus-visible'); });
       viewport.addEventListener('focusout', () => { hold = false; });
 
       // Keyboard: arrows move the row.
