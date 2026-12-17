@@ -18,7 +18,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   {blocks.map((b) => (
     <div class:list={[
       'blk', `blk-${b.type}`,
-      { 'blk-wide': wide(b), 'blk-close': closing(b), 'blk-plate-1': (b.type === 'plate' && (b.photos || 1) === 1) || b.type === 'embed' },
+      { 'blk-wide': wide(b), 'blk-close': closing(b), 'blk-plate-1': (b.type === 'plate' && (b.photos || 1) === 1) || b.type === 'embed' || b.type === 'youtube' },
     ]}>
       <div class="blk-main">
         {b.type === 'h2' && <h2 class="h2" id={slug(b.text)}>{b.text}</h2>}
@@ -32,6 +32,18 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
           <figure class="plate plate-1">
             <div class="embed" style={`aspect-ratio:${b.ratio || '1 / 1'}`}>
               <iframe src={b.src} title={b.title} loading="lazy" allow="fullscreen"></iframe>
+            </div>
+            <FigCaption number={b.number} caption={b.caption} credit={b.credit} />
+          </figure>
+        )}
+        {b.type === 'youtube' && (
+          <figure class="plate plate-1">
+            <div class="embed yt" style="aspect-ratio:16 / 9" data-yt={b.id} data-yt-title={b.title}>
+              <a class="yt-play" href={`https://www.youtube.com/watch?v=${b.id}`} target="_blank" rel="noopener">
+                {b.poster && <img src={url(b.poster)} alt="" loading="lazy" decoding="async" />}
+                <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor" /></svg></span>
+                <span class="yt-label"><span class="yt-title">{b.title}</span><span class="yt-note">Play video <span class="visually-hidden">(loads YouTube)</span></span></span>
+              </a>
             </div>
             <FigCaption number={b.number} caption={b.caption} credit={b.credit} />
           </figure>
@@ -139,3 +151,25 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     </div>
   ))}
 </div>
+
+<script>
+  // YouTube videos load only when someone presses play, from youtube-nocookie.com.
+  // Until then the page makes no request to YouTube or Google.
+  document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
+    const link = box.querySelector<HTMLAnchorElement>('.yt-play');
+    if (!link) return;
+    link.removeAttribute('target');
+    link.setAttribute('role', 'button');
+    link.setAttribute('aria-label', `Play video: ${box.dataset.ytTitle} (loads YouTube)`);
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+      f.title = box.dataset.ytTitle || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+      f.focus();
+    });
+  });
+</script>

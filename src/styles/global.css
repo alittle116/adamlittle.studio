@@ -1217,6 +1217,74 @@ blockquote.quote footer {
   border: 0;
   background: var(--paper);
 }
+/* YouTube: a poster with a play button until someone presses play. */
+.yt-play {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: center;
+}
+.yt-play img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.yt-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: var(--paper);
+  transition: background-color 150ms;
+}
+.yt-btn svg {
+  width: 28px;
+  height: 28px;
+  margin-left: 3px;
+}
+.yt-label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.yt-play img ~ .yt-label {
+  display: none;
+}
+.yt-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 28px;
+}
+.yt-note {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--gray);
+}
+@media (hover: hover) {
+  .yt-play:hover .yt-btn {
+    background: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yt-btn {
+    transition: none;
+  }
+}
 
 /* Multi-slide slideshows run the full window width: the current slide starts at column 1,
    the next one peeks in on the right, earlier ones show on the left. */
