@@ -6,8 +6,8 @@ back:
   label: Teaching and workshops
   href: /teaching
 label: 'Design Aesthetics 3: Generative Design · CODE 2012 · DAAP'
-question: What changes when designers use code to design systems instead of outputs?
-summary: 'I designed and taught a seven-week studio course at DAAP that introduced second-year design students to generative design: designing the systems and rules that produce visual work, rather than the work itself. Students made the systems with code in p5.js.'
+question: What changes when designers produce systems instead of outputs?
+summary: 'I taught a seven-week studio course at DAAP that introduced design students to generative design: designing the systems and rules that produce visual work, rather than the work itself. Students made the systems with code in p5.js.'
 hero:
   type: carousel
   caption: Posters for South Haven Blueberry Festival using generative designs created in p5.js.
@@ -49,13 +49,7 @@ blocks:
   caption: Designers define how colors relate to each other, and the system picks the colors for each person.
   credit: Google Design
 - type: h2
-  text: 'The final project: Dynamic campaign branding'
-- type: p
-  text: Each student chose an existing event, institution, or cause, such as a music festival, a film series, or a social campaign, and designed a generative system that produces visuals for a series of posters. Every poster had to be unique but instantly recognizable as part of the same campaign.
-- type: p
-  text: The systems also had to use at least one real input, like event dates or performer names, or respond to user interaction. The result is less a set of posters than a tool for making them, one that could keep producing new work for as long as the campaign runs.
-- type: h2
-  text: 'How we got there: Analog and digital explorations'
+  text: 'What we did: Analog and digital explorations'
 - type: p
   text: 'I built the course around four core concepts: randomness, repetition and pattern, interactivity, and working with data. Before students wrote any code, I started them with analog algorithms.'
 - type: h3
@@ -114,6 +108,12 @@ blocks:
   text: Students made interactive drawing machines that respond to other people’s mouse or keyboard input. Every drawing a visitor makes is different, but they all share the same visual personality.
 - type: h3
   text: 'Concept 4: Working with data'
+- type: p
+  text: This concept treated the world as material. Students learned to use data as an input to their systems and to consider how a generative system can reveal something in it that the numbers alone can’t. Instead of getting its own exercise, data became a requirement of the final project.
+- type: h2
+  text: 'The final project: Dynamic campaign branding'
+- type: p
+  text: Each student chose an existing event, institution, or cause, such as a music festival, a film series, or a social campaign, and designed a generative system that produces visuals for a series of posters. Every poster had to be unique but instantly recognizable as part of the same campaign.
 - type: plate
   photos: 3
   orientation: portrait
@@ -128,7 +128,7 @@ blocks:
   - src: /images/generative-design/06c.jpg
     alt: 'Step 3, mockup: the Abu Dhabi Grand Prix poster in a lit display case on a city sidewalk, with people walking past in a blur.'
 - type: p
-  text: 'Working with data didn’t get its own exercise. Instead, I made it the core of the final project: every poster system had to use at least one real input, such as event dates or performer names, so the data itself shapes what each poster looks like.'
+  text: The systems also had to use at least one real input, like event dates or performer names, or respond to user interaction. The result is less a set of posters than a tool for making them, one that could keep producing new work for as long as the campaign runs.
 - type: plate
   photos: 2
   orientation: portrait
