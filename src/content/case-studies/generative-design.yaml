@@ -38,8 +38,16 @@ hero:
     caption: Posters for the WEBN firework show using generative designs created in p5.js.
     credit: Brayden Petrelle
 blocks:
+- type: h2
+  text: Designing the rules, not the results
 - type: p
   text: Communication design has always been about systems. A grid sets the rules for how elements on a page relate before any page is designed. A brand identity comes with a manual, because no designer can anticipate every place it will appear. For digital products, we build component libraries and design systems, not static screens. And those systems are becoming generative, producing variations driven by people’s behaviors and data. Learning to design the system, not just the output, is becoming a core skill.
+- type: youtube
+  id: '-p-4xB05MFk'
+  title: 'Making Material You: Personal'
+  poster: /images/generative-design/video-poster.jpg
+  caption: Designers define how colors relate to each other, and the system picks the colors for each person.
+  credit: Google Design
 - type: h2
   text: 'The final project: Dynamic campaign branding'
 - type: p
