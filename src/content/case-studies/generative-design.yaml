@@ -45,6 +45,7 @@ blocks:
 - type: youtube
   id: '-p-4xB05MFk'
   title: 'Making Material You: Personal'
+  poster: /images/generative-design/video-poster.jpg
   caption: Designers define how colors relate to each other, and the system picks the colors for each person.
   credit: Google Design
 - type: h2
